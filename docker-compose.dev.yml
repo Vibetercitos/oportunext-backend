@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: oportunext-db-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-oportunext}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-oportunext}
+      POSTGRES_DB: ${DB_NAME:-oportunext}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - oportunext-db-dev-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-oportunext}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  oportunext-db-dev-data:
