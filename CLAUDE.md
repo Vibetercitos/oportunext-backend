@@ -56,6 +56,11 @@ infrastructure/
 | Estados de convocatoria: borrador, publicada, cerrada/vencida, dada de baja | `draft`, `published`, `closed`, `removed` |
 | Estados de postulación: enviada, en revisión, aceptada, rechazada, retirada | `submitted`, `in_review`, `accepted`, `rejected`, `withdrawn` |
 | Estados de denuncia: pendiente, desestimada, confirmada | `pending`, `dismissed`, `upheld` |
+| Categoría de convocatoria: educación, medio ambiente, salud, cultura, animales, alimentación | `education`, `environment`, `health`, `culture`, `animals`, `food` |
+| Modalidad: presencial, híbrida, virtual | `in_person`, `hybrid`, `remote` |
+| Ubicación, ubigeo (departamento, provincia, distrito) | `location` (`department`, `province`, `district`) |
+| Habilidades deseadas, requisitos, cupos, horario | `skills`, `requirements`, `slots`, `schedule` |
+| Origen de la baja: denuncia, administrador | `report`, `admin` |
 
 ## Especificaciones: OpenSpec (obligatorio antes de implementar)
 
