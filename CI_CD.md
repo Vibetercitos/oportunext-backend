@@ -25,6 +25,7 @@ Se ejecuta en cada push a `main`.
 
 1. Build y push de la imagen Docker a GitHub Container Registry (`ghcr.io`), etiquetada con `latest` y el SHA del commit.
 2. Job `migrate` — corre `npm run migration:run` contra la base de datos de producción, usando los secretos de conexión del environment. Se ejecuta **antes** del deploy y el pipeline se detiene si falla (nunca se despliega código nuevo sobre un esquema a medio migrar).
+   Después corre `npm run seed:admin`, que crea el primer administrador con `ADMIN_EMAIL` y `ADMIN_PASSWORD` si todavía no existe ninguno; si ya existe, no cambia nada.
 3. Job `deploy` (placeholder) — reemplazar según el destino real:
    - **VPS/servidor propio**: SSH + `docker compose pull && docker compose up -d`.
    - **Kubernetes**: `kubectl set image` o un paso de Helm/ArgoCD.
@@ -78,11 +79,14 @@ Definir en *Settings → Environments → production* del repo de GitHub:
 | Secreto | Descripción |
 |---|---|
 | `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME` | Conexión a la base de datos de producción (usados por el job `migrate` y por la app en runtime) |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Primer administrador, creado por `npm run seed:admin` en el job `migrate` (contraseña de al menos 10 caracteres) |
 | *(según destino de deploy)* | Credenciales SSH / kubeconfig / token del proveedor |
+
+La API además necesita en runtime las variables de `.env.example`: `JWT_SECRET` (al menos 32 caracteres), `CONSENT_VERSION`, `FRONTEND_URL`, `CORS_ORIGIN`, `TRUST_PROXY=true` detrás del proxy de Railway, y las de SMTP (`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`).
 
 `GITHUB_TOKEN` para `ghcr.io` ya lo provee GitHub Actions automáticamente.
 
 ## Local / Docker Compose
 
-- `docker-compose.dev.yml`: solo levanta Postgres, para desarrollar el Nest app con `npm run start:dev` en el host.
+- `docker-compose.dev.yml`: levanta Postgres y Mailpit (recibe los correos de desarrollo, interfaz en http://localhost:8025), para desarrollar el Nest app con `npm run start:dev` en el host.
 - `docker-compose.yml`: levanta Postgres + API en contenedores, pensado como referencia de producción/staging local.

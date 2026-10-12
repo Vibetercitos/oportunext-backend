@@ -49,7 +49,7 @@
 
 ## 8. Semilla del primer administrador
 
-- [ ] 8.1 Comando `npm run seed:admin` (lee `ADMIN_EMAIL` y `ADMIN_PASSWORD`), agregarlo al flujo de despliegue de `CI_CD.md` después de las migraciones, y verificar que ejecutarlo dos veces no crea un segundo administrador
+- [x] 8.1 Comando `npm run seed:admin` (lee `ADMIN_EMAIL` y `ADMIN_PASSWORD`), agregarlo al flujo de despliegue de `CI_CD.md` después de las migraciones, y verificar que ejecutarlo dos veces no crea un segundo administrador
 
 ## 9. Verificación de extremo a extremo
 

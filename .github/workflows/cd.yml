@@ -51,6 +51,12 @@ jobs:
       - name: Run pending migrations against production DB
         run: npm run migration:run
 
+      - name: Create the first admin if none exists
+        run: npm run seed:admin
+        env:
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+
   deploy:
     needs: migrate
     runs-on: ubuntu-latest

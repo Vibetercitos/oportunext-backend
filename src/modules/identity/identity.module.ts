@@ -96,7 +96,12 @@ const clock = Clock;
     { provide: organizations, useClass: TypeOrmOrganizationRepository },
     { provide: refreshTokens, useClass: TypeOrmRefreshTokenRepository },
     { provide: actionTokens, useClass: TypeOrmAccountActionTokenRepository },
-    { provide: hasher, useClass: BcryptPasswordHasher },
+    {
+      provide: hasher,
+      useFactory: (config: ConfigService<Env, true>) =>
+        new BcryptPasswordHasher(config.get('BCRYPT_COST', { infer: true })),
+      inject: [ConfigService],
+    },
     { provide: tokens, useClass: JwtTokenService },
     { provide: mailer, useClass: SmtpMailSender },
 

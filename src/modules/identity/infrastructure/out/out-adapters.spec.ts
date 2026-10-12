@@ -1,18 +1,12 @@
-import type { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
-import type { Env } from '../../../../shared/config/env.js';
 import { buildAccountLink } from './mail/account-links.js';
 import { BcryptPasswordHasher } from './security/bcrypt-password-hasher.js';
 import { JwtTokenService } from './security/jwt-token.service.js';
 
 const SECRET = 's'.repeat(40);
 
-function configWith(values: Partial<Env>): ConfigService<Env, true> {
-  return { get: (key: keyof Env) => values[key] } as ConfigService<Env, true>;
-}
-
 describe('BcryptPasswordHasher', () => {
-  const hasher = new BcryptPasswordHasher(configWith({ BCRYPT_COST: 4 }));
+  const hasher = new BcryptPasswordHasher(4);
 
   it('hash y verificación son consistentes', async () => {
     const hash = await hasher.hash('contrasena-segura');
