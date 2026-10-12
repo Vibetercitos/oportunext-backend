@@ -73,7 +73,7 @@ Comandos disponibles (`package.json`):
 
 ## Variables y secretos necesarios
 
-**Secreto de GitHub** (*Settings → Environments → production* del repo): solo **`RAILWAY_TOKEN`** — un token de proyecto generado desde el dashboard de Railway (*Project Settings → Tokens*), con acceso al proyecto `oportunext-backend`.
+**Secreto de GitHub** (*Settings → Environments → development* del repo): solo **`RAILWAY_TOKEN`** — un token de proyecto generado desde el dashboard de Railway (*Project Settings → Tokens*), con acceso al proyecto `oportunext-backend`.
 
 Todo lo demás (conexión a la base de datos, `JWT_SECRET`, `ADMIN_EMAIL`/`ADMIN_PASSWORD`, SMTP, `CORS_ORIGIN`, etc. — ver `.env.example` para la lista completa) son **variables del servicio en Railway**, no secretos de GitHub: `railway up` y `railway ssh` las inyectan automáticamente dentro del entorno donde corre el contenedor. Se administran con `railway variable set <KEY>=<VALUE> --service backend` o desde el dashboard.
 
