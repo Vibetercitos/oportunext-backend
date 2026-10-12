@@ -5,62 +5,23 @@ on:
     branches: [main]
 
 jobs:
-  build-and-push:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build and push image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: ghcr.io/${{ github.repository }}:latest,ghcr.io/${{ github.repository }}:${{ github.sha }}
-
-  migrate:
-    needs: build-and-push
+  deploy:
     runs-on: ubuntu-latest
     environment: production
     env:
-      DB_HOST: ${{ secrets.DB_HOST }}
-      DB_PORT: ${{ secrets.DB_PORT }}
-      DB_USERNAME: ${{ secrets.DB_USERNAME }}
-      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-      DB_NAME: ${{ secrets.DB_NAME }}
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: 'npm'
+      - name: Install Railway CLI
+        run: npm install -g @railway/cli
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run pending migrations against production DB
-        run: npm run migration:run
+      - name: Deploy to Railway
+        run: railway up --service backend --ci
 
       - name: Create the first admin if none exists
-        run: npm run seed:admin
-        env:
-          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
-          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
-
-  deploy:
-    needs: migrate
-    runs-on: ubuntu-latest
-    environment: production
-    steps:
-      - name: Deploy
-        run: echo "Add your deployment step here (e.g. SSH, Kubernetes, Render, Railway, Fly.io)"
+        # Runs inside the deployed container (via Railway's SSH gateway), the
+        # only place with access to the private network where Postgres lives
+        # (postgres.railway.internal is not reachable from this runner).
+        # Idempotent: does nothing if an admin already exists.
+        run: railway ssh --service backend -- node dist/modules/identity/infrastructure/in/cli/seed-admin.js

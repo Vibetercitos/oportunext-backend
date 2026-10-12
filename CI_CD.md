@@ -21,15 +21,14 @@ Job adicional `docker-build`: construye la imagen Docker (`Dockerfile`) para val
 
 ## CD — `cd.yml`
 
-Se ejecuta en cada push a `main`.
+Se ejecuta en cada push a `main`. Despliega a **Railway** (proyecto `oportunext-backend`, servicio `backend`, único entorno de desarrollo compartido por el equipo).
 
-1. Build y push de la imagen Docker a GitHub Container Registry (`ghcr.io`), etiquetada con `latest` y el SHA del commit.
-2. Job `migrate` — corre `npm run migration:run` contra la base de datos de producción, usando los secretos de conexión del environment. Se ejecuta **antes** del deploy y el pipeline se detiene si falla (nunca se despliega código nuevo sobre un esquema a medio migrar).
-   Después corre `npm run seed:admin`, que crea el primer administrador con `ADMIN_EMAIL` y `ADMIN_PASSWORD` si todavía no existe ninguno; si ya existe, no cambia nada.
-3. Job `deploy` (placeholder) — reemplazar según el destino real:
-   - **VPS/servidor propio**: SSH + `docker compose pull && docker compose up -d`.
-   - **Kubernetes**: `kubectl set image` o un paso de Helm/ArgoCD.
-   - **Render / Railway / Fly.io**: usar su CLI o integración por webhook.
+1. `railway up --service backend --ci` — sube el código y lo construye con el `Dockerfile` del repo, usando `RAILWAY_TOKEN` para autenticar.
+2. `railway ssh --service backend -- node dist/.../seed-admin.js` — crea el primer administrador si todavía no existe ninguno (usa `ADMIN_EMAIL`/`ADMIN_PASSWORD` ya configurados como variables del servicio en Railway, no como secretos de GitHub). Idempotente: si ya hay un admin, no hace nada.
+
+**Las migraciones no corren desde este pipeline.** `DB_MIGRATIONS_RUN=true` está seteado en el servicio de Railway, así que corren automáticamente al arrancar el contenedor (`TypeOrmModule.forRootAsync` en `app.module.ts`). Esto es seguro porque hay **una sola instancia** del backend en este entorno de desarrollo — con más de una instancia corriendo en paralelo, correr las migraciones al bootear genera condiciones de carrera y habría que volver a un paso explícito y secuencial (ver la nota de `migrationsRun` más abajo).
+
+**Por qué no hay un job `migrate` separado corriendo en el runner de GitHub Actions:** Postgres vive en la red privada de Railway (`postgres.railway.internal`), que **no es alcanzable desde internet** — ni desde un runner de GitHub Actions ni desde ninguna máquina fuera de Railway. Por la misma razón, `seed-admin` se ejecuta con `railway ssh` (dentro del contenedor ya desplegado, que sí tiene acceso a esa red), no como un paso suelto del runner.
 
 ## Sistema de migraciones
 
@@ -70,21 +69,13 @@ Comandos disponibles (`package.json`):
 - **Nunca editar una migración ya mergeada/desplegada.** Si el esquema está mal, se crea una migración nueva que corrige el anterior.
 - **Una migración por PR/feature**, no acumular varios cambios de esquema no relacionados en un solo archivo.
 - **Revisar siempre el SQL generado** — `migration:generate` puede proponer un `DROP COLUMN` si renombraste una columna en la entidad; en ese caso hay que editar la migración a mano para usar `RENAME COLUMN` y no perder datos.
-- **`migrationsRun` en la app está controlado por `DB_MIGRATIONS_RUN`** (por defecto `false`). En producción con múltiples instancias, correr las migraciones como paso explícito del deploy (ya configurado en `cd.yml`) en vez de dejar que cada instancia las corra al bootear — evita condiciones de carrera entre instancias arrancando en paralelo.
+- **`migrationsRun` en la app está controlado por `DB_MIGRATIONS_RUN`** (por defecto `false`, pero `true` en el servicio de Railway de este proyecto — ver la nota en la sección CD). Si en algún momento se agrega una segunda instancia del backend corriendo en paralelo, hay que volver a `false` y correr las migraciones como paso explícito (único) antes del deploy, para evitar condiciones de carrera entre instancias arrancando al mismo tiempo.
 
 ## Variables y secretos necesarios
 
-Definir en *Settings → Environments → production* del repo de GitHub:
+**Secreto de GitHub** (*Settings → Environments → production* del repo): solo **`RAILWAY_TOKEN`** — un token de proyecto generado desde el dashboard de Railway (*Project Settings → Tokens*), con acceso al proyecto `oportunext-backend`.
 
-| Secreto | Descripción |
-|---|---|
-| `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME` | Conexión a la base de datos de producción (usados por el job `migrate` y por la app en runtime) |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Primer administrador, creado por `npm run seed:admin` en el job `migrate` (contraseña de al menos 10 caracteres) |
-| *(según destino de deploy)* | Credenciales SSH / kubeconfig / token del proveedor |
-
-La API además necesita en runtime las variables de `.env.example`: `JWT_SECRET` (al menos 32 caracteres), `CONSENT_VERSION`, `FRONTEND_URL`, `CORS_ORIGIN`, `TRUST_PROXY=true` detrás del proxy de Railway, y las de SMTP (`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`).
-
-`GITHUB_TOKEN` para `ghcr.io` ya lo provee GitHub Actions automáticamente.
+Todo lo demás (conexión a la base de datos, `JWT_SECRET`, `ADMIN_EMAIL`/`ADMIN_PASSWORD`, SMTP, `CORS_ORIGIN`, etc. — ver `.env.example` para la lista completa) son **variables del servicio en Railway**, no secretos de GitHub: `railway up` y `railway ssh` las inyectan automáticamente dentro del entorno donde corre el contenedor. Se administran con `railway variable set <KEY>=<VALUE> --service backend` o desde el dashboard.
 
 ## Local / Docker Compose
 
