@@ -2,7 +2,11 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import request from 'supertest';
 import { DataSource } from 'typeorm';
 import { MailSenderPort } from '../../src/modules/identity/application/ports/mail-sender.port.js';
-import { FakeMailSender } from '../../src/modules/identity/application/testing/in-memory-adapters.js';
+import {
+  FakeMailSender,
+  type FixedClock,
+} from '../../src/modules/identity/application/testing/in-memory-adapters.js';
+import { Clock } from '../../src/shared/application/clock.port.js';
 import { SeedFirstAdmin } from '../../src/modules/identity/application/use-cases/seed-first-admin.use-case.js';
 import { createTestApp } from './create-test-app.js';
 import { truncateIdentityTables } from './database.js';
@@ -22,11 +26,17 @@ export interface IdentityTestApp {
 }
 
 /** Full app with the mail sender replaced by one that records the links. */
-export async function createIdentityTestApp(): Promise<IdentityTestApp> {
+export async function createIdentityTestApp(
+  options: { clock?: FixedClock } = {},
+): Promise<IdentityTestApp> {
   const mailer = new FakeMailSender();
   const app = await createTestApp({
-    override: (builder) =>
-      builder.overrideProvider(MailSenderPort).useValue(mailer),
+    override: (builder) => {
+      builder.overrideProvider(MailSenderPort).useValue(mailer);
+      if (options.clock)
+        builder.overrideProvider(Clock).useValue(options.clock);
+      return builder;
+    },
   });
   return {
     app,

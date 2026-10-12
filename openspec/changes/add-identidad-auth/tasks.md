@@ -53,11 +53,11 @@
 
 ## 9. Verificación de extremo a extremo
 
-- [ ] 9.1 Test e2e: registro → login → `GET /auth/me` → refresh (rotación) → logout → el refresh token ya no sirve, y verificar que pasa en CI (`npm run test:e2e`)
-- [ ] 9.2 Test e2e: reuso de un refresh token reemplazado dentro del margen no revoca la sesión, y fuera del margen revoca todas las sesiones, y verificar que pasa en CI
-- [ ] 9.3 Test e2e: alta de organización con gestor → definir primera contraseña → login del gestor con `orgId` en el token, y verificar que pasa en CI
-- [ ] 9.4 Test e2e: solicitar recuperación → restablecer contraseña → login con la nueva contraseña → el refresh token anterior ya no sirve, y verificar que pasa en CI
-- [ ] 9.5 Test e2e: desactivar una organización → su gestor con sesión abierta no puede renovar ni iniciar sesión, y verificar que pasa en CI
+- [x] 9.1 Test e2e: registro → login → `GET /auth/me` → refresh (rotación) → logout → el refresh token ya no sirve, y verificar que pasa en CI (`npm run test:e2e`)
+- [x] 9.2 Test e2e: reuso de un refresh token reemplazado dentro del margen no revoca la sesión, y fuera del margen revoca todas las sesiones, y verificar que pasa en CI
+- [x] 9.3 Test e2e: alta de organización con gestor → definir primera contraseña → login del gestor con `orgId` en el token, y verificar que pasa en CI
+- [x] 9.4 Test e2e: solicitar recuperación → restablecer contraseña → login con la nueva contraseña → el refresh token anterior ya no sirve, y verificar que pasa en CI
+- [x] 9.5 Test e2e: desactivar una organización → su gestor con sesión abierta no puede renovar ni iniciar sesión, y verificar que pasa en CI
 
 ## Workflow follow-up
 
