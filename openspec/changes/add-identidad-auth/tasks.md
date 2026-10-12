@@ -33,8 +33,8 @@
 
 ## 5. Persistencia (TypeORM)
 
-- [ ] 5.1 Modelos ORM en archivos `*.orm.entity.ts` y repositorios adaptadores (`TypeOrmUserRepository`, etc.) con mappers dominio ↔ persistencia que implementan los puertos del punto 2.2; la entidad ORM no implementa el puerto
-- [ ] 5.2 Migración `AddIdentidad` para `users` (con `consent_accepted_at` y `consent_version`), `organizations`, `refresh_tokens` (con `family_id` y `replaced_at`) y `account_action_tokens` (`npm run migration:generate -- src/migrations/AddIdentidad`), y verificar que `npm run migration:run` y `npm run migration:revert` aplican y revierten limpio contra Postgres local
+- [x] 5.1 Modelos ORM en archivos `*.orm.entity.ts` y repositorios adaptadores (`TypeOrmUserRepository`, etc.) con mappers dominio ↔ persistencia que implementan los puertos del punto 2.2; la entidad ORM no implementa el puerto
+- [x] 5.2 Migración `AddIdentity` para `users` (con `consent_accepted_at` y `consent_version`), `organizations`, `refresh_tokens` (con `family_id` y `replaced_at`) y `account_action_tokens` (`npm run migration:generate -- src/migrations/AddIdentity`), y verificar que `npm run migration:run` y `npm run migration:revert` aplican y revierten limpio contra Postgres local
 
 ## 6. Adaptadores de salida
 

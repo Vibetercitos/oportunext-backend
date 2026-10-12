@@ -158,7 +158,7 @@ Comando `npm run seed:admin`, que se ejecuta en el despliegue después de las mi
 
 ## Migration Plan
 
-1. Migración `AddIdentidad`: tablas `users` (incluye `consent_accepted_at` y `consent_version`), `organizations`, `refresh_tokens` (incluye `family_id` y `replaced_at`) y `account_action_tokens`.
+1. Migración `AddIdentity`: tablas `users` (incluye `consent_accepted_at` y `consent_version`), `organizations`, `refresh_tokens` (incluye `family_id` y `replaced_at`) y `account_action_tokens`.
 2. Despliegue: `npm run migration:run` y luego `npm run seed:admin`.
 3. Sin datos previos que migrar.
 4. Rollback: `npm run migration:revert`; no hay módulos que dependan de estas tablas todavía.
