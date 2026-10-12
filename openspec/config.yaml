@@ -1,0 +1,25 @@
+schema: spec-driven
+
+context: |
+  Proyecto: API backend de OportuNext (plataforma de voluntariados).
+  El contexto de producto completo (MVP, flujos, ADRs) vive en el repo
+  oportunext-arquitectura — no lo dupliques acá, enlázalo.
+
+  Arquitectura hexagonal (ports & adapters): el dominio no depende de
+  NestJS ni TypeORM. Los casos de uso definen puertos; los adaptadores
+  (controllers, repositorios TypeORM) los implementan.
+
+  Módulos de dominio del MVP 1: Identidad, Perfiles, Convocatorias,
+  Postulaciones, Moderación (solo denuncias, sin moderación previa).
+  Fuera del MVP 1: Matching IA, ingesta automática, métricas admin.
+
+  synchronize de TypeORM está desactivado siempre. Todo cambio de
+  esquema requiere una migración versionada en src/migrations/.
+
+  Escribe todos los artefactos (proposal.md, spec.md, design.md,
+  tasks.md) en español.
+
+rules:
+  tasks:
+    - Incluye siempre una tarea de migración de base de datos cuando el cambio modifica una entidad
+    - Incluye una tarea de tests (casos de uso en el dominio, no solo e2e)
