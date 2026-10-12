@@ -3,7 +3,10 @@
 ## 1. Módulo compartido de seguridad
 
 - [ ] 1.1 `SecurityModule` con guard global de autenticación (privado por defecto), decorador `@Public()`, guard y decorador `@Roles(...)`, y adaptador que convierte el token en un `Actor { userId, role, orgId }`; marcar `@Public()` el endpoint de estado del servicio, y verificar con tests e2e "Endpoint protegido sin token", "Endpoint público sin token", "Acceso autorizado" y "Acceso no autorizado por rol"
-- [ ] 1.2 Límite de intentos (`@nestjs/throttler`) en login, solicitud de recuperación y definición de contraseña, y verificar con test e2e "Ráfaga de intentos de login" (responde 429)
+- [ ] 1.2 Límite de intentos (`@nestjs/throttler`) en los endpoints marcados "limitado" en el contrato, con los valores iniciales del design configurables por variables de entorno, y verificar con test e2e "Ráfaga de intentos de login" (responde 429 con `TOO_MANY_REQUESTS` y `Retry-After`)
+- [ ] 1.3 Filtro global de errores con el formato `{ statusCode, code, message, fields? }` y `ValidationPipe` global que responde `VALIDATION_ERROR` con los campos rechazados, y verificar con tests e2e "Error de validación" y "Error inesperado" (500 sin traza)
+- [ ] 1.4 CORS limitado a `CORS_ORIGIN` y permitiendo `Authorization`, y verificar con test e2e que una petición desde otro origen no recibe encabezados CORS
+- [ ] 1.5 Variables nuevas en `.env.example` y validación al arrancar (`JWT_SECRET`, `CONSENT_VERSION`, `FRONTEND_URL`, `CORS_ORIGIN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SMTP_*`, `MAIL_FROM` y límites de intentos), y verificar que la aplicación no arranca si falta `JWT_SECRET`
 
 ## 2. Dominio y puertos
 
@@ -12,20 +15,21 @@
 
 ## 3. Casos de uso de `identidad` (con tests de dominio)
 
-- [ ] 3.1 "Registrar voluntario" (versión vigente del consentimiento, correo normalizado y único, política de contraseña, sin emitir tokens) y verificar con tests unitarios "Registro exitoso", "Correo ya registrado" y "Registro sin aceptar el consentimiento"
-- [ ] 3.2 "Iniciar sesión" (cuenta y organización activas, tiempo constante si el correo no existe, emite access y refresh token) y verificar con tests unitarios los 4 escenarios de "Inicio de sesión" y "Token de un gestor"
+- [ ] 3.1 "Registrar voluntario" (versión vigente del consentimiento, correo normalizado y único, política de contraseña, sin emitir tokens) y verificar con tests unitarios "Registro exitoso", "Correo ya registrado", "Registro sin aceptar el consentimiento" y "Versión del consentimiento que no es la vigente"
+- [ ] 3.2 "Iniciar sesión" (cuenta y organización activas, cuenta sin contraseña rechazada igual que credenciales inválidas, tiempo constante si el correo no existe, emite access y refresh token y devuelve `SessionUser`) y verificar con tests unitarios los 4 escenarios de "Inicio de sesión" y "Token de un gestor"
 - [ ] 3.3 "Renovar sesión" (rotación en la misma familia, vuelve a leer rol, organización y estado, margen de 30 segundos, reuso fuera del margen revoca todas las sesiones) y verificar con tests unitarios los 3 escenarios de "Renovación de sesión con rotación" y los 2 de "Reuso de un refresh token reemplazado"
-- [ ] 3.4 "Cerrar sesión" y verificar con tests unitarios "Logout exitoso" y "Access token emitido antes del logout"
-- [ ] 3.5 "Consultar sesión actual" y verificar con test unitario "Consulta con sesión válida"
-- [ ] 3.6 "Definir primera contraseña" (enlace de 72 horas, un solo uso) y verificar con tests unitarios "Definir la primera contraseña" y "Enlace vencido o ya usado"
-- [ ] 3.7 "Solicitar recuperación" y "Restablecer contraseña" (enlace de 30 minutos, respuesta uniforme, revoca todas las sesiones, sirve a cuentas sin contraseña) y verificar con tests unitarios los 4 escenarios de "Recuperación de contraseña"
-- [ ] 3.8 "Listar cuentas" y "Activar/desactivar cuenta" (sin administradores, desactivar revoca sesiones) y verificar con tests unitarios los 4 escenarios de "Gestión de cuentas por el administrador"
-- [ ] 3.9 "Crear primer administrador" (idempotente) y verificar con tests unitarios "Despliegue inicial" y "Semilla repetida"
+- [ ] 3.4 "Cerrar sesión" a partir del refresh token, sin access token e idempotente, y verificar con tests unitarios los 4 escenarios de "Cierre de sesión"
+- [ ] 3.5 "Consultar sesión actual" y verificar con tests unitarios "Consulta de un gestor" y "Consulta de un voluntario"
+- [ ] 3.6 "Verificar enlace" (vigente, sin usar y del tipo indicado, sin consumirlo) y verificar con tests unitarios "Enlace vigente" y "Enlace no válido"
+- [ ] 3.7 "Definir primera contraseña" (enlace `set_password` de 72 horas, un solo uso) y verificar con tests unitarios "Definir la primera contraseña" y "Enlace vencido o ya usado"
+- [ ] 3.8 "Solicitar recuperación" y "Restablecer contraseña" (enlace `password_reset` de 30 minutos, respuesta uniforme, revoca todas las sesiones, sirve a cuentas sin contraseña) y verificar con tests unitarios los 4 escenarios de "Recuperación de contraseña"
+- [ ] 3.9 "Listar cuentas" (paginado, filtro por rol, sin administradores) y "Activar/desactivar cuenta" (desactivar revoca sesiones, 404 si no existe o es administrador) y verificar con tests unitarios los escenarios de "Gestión de cuentas por el administrador"
+- [ ] 3.10 "Crear primer administrador" (idempotente) y verificar con tests unitarios "Despliegue inicial" y "Semilla repetida"
 
 ## 4. Casos de uso de `organizaciones` (con tests de dominio)
 
-- [ ] 4.1 "Dar de alta organización con su gestor" (atómico, envía el enlace de primera contraseña) y verificar con tests unitarios "Alta exitosa" y "Correo del gestor ya registrado"
-- [ ] 4.2 "Listar organizaciones" y "Activar/desactivar organización" (desactivar revoca las sesiones de sus gestores en la misma transacción) y verificar con tests unitarios "Listar organizaciones", "Desactivar una organización con un gestor conectado" y "Reactivar una organización"
+- [ ] 4.1 "Dar de alta organización con su gestor" (nombre y correo del gestor, atómico, envía el enlace de primera contraseña después de confirmar la transacción) y verificar con tests unitarios "Alta exitosa" y "Correo del gestor ya registrado"
+- [ ] 4.2 "Listar organizaciones" (paginado) y "Activar/desactivar organización" (desactivar revoca las sesiones de sus gestores en la misma transacción, 404 si no existe) y verificar con tests unitarios "Listar organizaciones", "Desactivar una organización con un gestor conectado", "Reactivar una organización" y "Organización inexistente"
 
 ## 5. Persistencia (TypeORM)
 
@@ -34,14 +38,14 @@
 
 ## 6. Adaptadores de salida
 
-- [ ] 6.1 `BcryptPasswordHasher` (costo 12, comparación contra un hash ficticio) y verificar con test unitario que hash y verificación son consistentes
+- [ ] 6.1 `BcryptPasswordHasher` con `bcryptjs` (costo 12, comparación contra un hash ficticio) y verificar con test unitario que hash y verificación son consistentes
 - [ ] 6.2 `JwtTokenService` (HS256 fijo, 15 minutos, `sub`, `role` y `orgId`, secreto desde `ConfigService`) y verificar con test unitario la emisión, la verificación y el rechazo de un token expirado, con firma inválida o con otro algoritmo
-- [ ] 6.3 Adaptador de correo para los enlaces de primera contraseña (72 horas) y de recuperación (30 minutos) y verificar con test unitario que arma el enlace correcto según el tipo
+- [ ] 6.3 `SmtpMailSender` (nodemailer) para los enlaces de primera contraseña (72 horas) y de recuperación (30 minutos), con el token en el fragmento (`${FRONTEND_URL}/set-password#token=...` y `/reset-password#token=...`), y Mailpit en `docker-compose.dev.yml`; verificar con test unitario que arma el enlace correcto según el tipo y, a mano, que el correo llega a Mailpit
 
 ## 7. Adaptadores de entrada (HTTP)
 
-- [ ] 7.1 `AuthController`: `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/logout`, `POST /auth/set-password`, `POST /auth/forgot-password`, `POST /auth/reset-password` (públicos) y `GET /auth/me`
-- [ ] 7.2 `AdminController` (solo `administrador`): `GET /admin/users`, `PATCH /admin/users/:id/status`, `POST /admin/organizations`, `GET /admin/organizations`, `PATCH /admin/organizations/:id/status`, y verificar con tests e2e "Acceso de otro rol" de ambas capabilities
+- [ ] 7.1 `AuthController` con los endpoints `/auth/*` de la tabla "Contrato de la API" (cuerpos, códigos de éxito y códigos de error), todos públicos salvo `GET /auth/me`, y verificar con tests e2e que cada endpoint responde los códigos de la tabla
+- [ ] 7.2 `AdminController` (solo `admin`) con los endpoints `/admin/*` de la tabla, y verificar con tests e2e la paginación y "Acceso de otro rol" de ambas capabilities
 
 ## 8. Semilla del primer administrador
 
@@ -59,4 +63,5 @@
 
 - Proponer `add-auditoria` (registro de quién y cuándo de activaciones, desactivaciones y bajas, ADR-016), compartido con `postulaciones` y `moderacion`.
 - Archivar el change (`/opsx:archive`) una vez revisado y mergeado, para que `identidad` y `organizaciones` queden en `openspec/specs/`.
-- En `oportunext-frontend`, `autenticacion` consume `identidad` y `panel-admin` consume `identidad` y `organizaciones`.
+- En `oportunext-frontend`, `autenticacion` consume `identidad` y `panel-admin` consume `identidad` y `organizaciones`. Cualquier cambio a la tabla "Contrato de la API" se avisa al frontend para actualizar sus handlers de MSW.
+- Elegir el proveedor SMTP de producción y cargar sus secretos en el environment `production` antes del primer despliegue.
