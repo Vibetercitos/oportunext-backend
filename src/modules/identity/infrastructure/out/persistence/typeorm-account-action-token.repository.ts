@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { DataSource, IsNull } from 'typeorm';
 import { currentEntityManager } from '../../../../../shared/infrastructure/typeorm-transaction-manager.js';
 import { AccountActionTokenRepositoryPort } from '../../../application/ports/account-action-token.repository.port.js';
@@ -14,7 +14,7 @@ import {
 
 @Injectable()
 export class TypeOrmAccountActionTokenRepository extends AccountActionTokenRepositoryPort {
-  constructor(private readonly dataSource: DataSource) {
+  constructor(@Inject(DataSource) private readonly dataSource: DataSource) {
     super();
   }
 

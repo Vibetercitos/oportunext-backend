@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { DataSource, QueryFailedError } from 'typeorm';
 import type {
   Page,
@@ -32,7 +32,7 @@ function isUniqueEmailViolation(error: unknown): boolean {
 
 @Injectable()
 export class TypeOrmUserRepository extends UserRepositoryPort {
-  constructor(private readonly dataSource: DataSource) {
+  constructor(@Inject(DataSource) private readonly dataSource: DataSource) {
     super();
   }
 

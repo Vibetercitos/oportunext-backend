@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { DataSource, In } from 'typeorm';
 import type {
   Page,
@@ -16,7 +16,7 @@ import { UserOrmEntity } from './user.orm.entity.js';
 
 @Injectable()
 export class TypeOrmOrganizationRepository extends OrganizationRepositoryPort {
-  constructor(private readonly dataSource: DataSource) {
+  constructor(@Inject(DataSource) private readonly dataSource: DataSource) {
     super();
   }
 

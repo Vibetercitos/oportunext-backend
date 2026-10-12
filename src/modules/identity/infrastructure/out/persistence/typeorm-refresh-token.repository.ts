@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { DataSource, In, IsNull } from 'typeorm';
 import { currentEntityManager } from '../../../../../shared/infrastructure/typeorm-transaction-manager.js';
 import { RefreshTokenRepositoryPort } from '../../../application/ports/refresh-token.repository.port.js';
@@ -8,7 +8,7 @@ import { RefreshTokenOrmEntity } from './refresh-token.orm.entity.js';
 
 @Injectable()
 export class TypeOrmRefreshTokenRepository extends RefreshTokenRepositoryPort {
-  constructor(private readonly dataSource: DataSource) {
+  constructor(@Inject(DataSource) private readonly dataSource: DataSource) {
     super();
   }
 

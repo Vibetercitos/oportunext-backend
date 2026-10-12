@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { currentEntityManager } from '../../../../../shared/infrastructure/typeorm-transaction-manager.js';
 import { ProfileRepositoryPort } from '../../../application/ports/profile.repository.port.js';
@@ -8,7 +8,7 @@ import { ProfileOrmEntity } from './profile.orm.entity.js';
 
 @Injectable()
 export class TypeOrmProfileRepository extends ProfileRepositoryPort {
-  constructor(private readonly dataSource: DataSource) {
+  constructor(@Inject(DataSource) private readonly dataSource: DataSource) {
     super();
   }
 

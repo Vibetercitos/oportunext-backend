@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { DataSource, type EntityManager } from 'typeorm';
 import { TransactionManager } from '../application/transaction-manager.port.js';
 
@@ -11,7 +11,7 @@ const transactionStorage = new AsyncLocalStorage<EntityManager>();
  */
 @Injectable()
 export class TypeOrmTransactionManager extends TransactionManager {
-  constructor(private readonly dataSource: DataSource) {
+  constructor(@Inject(DataSource) private readonly dataSource: DataSource) {
     super();
   }
 
