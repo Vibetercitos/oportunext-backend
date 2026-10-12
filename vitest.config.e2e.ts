@@ -15,6 +15,8 @@ export default defineConfig({
     env: {
       NODE_ENV: 'test',
       JWT_SECRET: 'e2e-secret-with-at-least-32-characters',
+      // Cost 4 keeps the e2e fast; production uses 12.
+      BCRYPT_COST: '4',
       CONSENT_VERSION: '2026-10',
       FRONTEND_URL: 'http://localhost:5173',
       CORS_ORIGIN: 'http://localhost:5173',

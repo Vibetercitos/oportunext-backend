@@ -22,6 +22,8 @@ export const envSchema = z.object({
   DB_MIGRATIONS_RUN: booleanString,
 
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must have at least 32 characters'),
+  /** bcrypt cost factor; 12 in production, lower only in tests. */
+  BCRYPT_COST: z.coerce.number().int().min(4).max(15).default(12),
   CONSENT_VERSION: z.string().min(1),
   FRONTEND_URL: z.url(),
   /** Comma-separated list of origins allowed by CORS. */

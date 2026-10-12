@@ -38,9 +38,9 @@
 
 ## 6. Adaptadores de salida
 
-- [ ] 6.1 `BcryptPasswordHasher` con `bcryptjs` (costo 12, comparación contra un hash ficticio) y verificar con test unitario que hash y verificación son consistentes
-- [ ] 6.2 `JwtTokenService` (HS256 fijo, 15 minutos, `sub`, `role` y `orgId`, secreto desde `ConfigService`) y verificar con test unitario la emisión, la verificación y el rechazo de un token expirado, con firma inválida o con otro algoritmo
-- [ ] 6.3 `SmtpMailSender` (nodemailer) para los enlaces de primera contraseña (72 horas) y de recuperación (30 minutos), con el token en el fragmento (`${FRONTEND_URL}/set-password#token=...` y `/reset-password#token=...`), y Mailpit en `docker-compose.dev.yml`; verificar con test unitario que arma el enlace correcto según el tipo y, a mano, que el correo llega a Mailpit
+- [x] 6.1 `BcryptPasswordHasher` con `bcryptjs` (costo 12, comparación contra un hash ficticio) y verificar con test unitario que hash y verificación son consistentes
+- [x] 6.2 `JwtTokenService` (HS256 fijo, 15 minutos, `sub`, `role` y `orgId`, secreto desde `ConfigService`) y verificar con test unitario la emisión, la verificación y el rechazo de un token expirado, con firma inválida o con otro algoritmo
+- [x] 6.3 `SmtpMailSender` (nodemailer) para los enlaces de primera contraseña (72 horas) y de recuperación (30 minutos), con el token en el fragmento (`${FRONTEND_URL}/set-password#token=...` y `/reset-password#token=...`), y Mailpit en `docker-compose.dev.yml`; verificar con test unitario que arma el enlace correcto según el tipo y, a mano, que el correo llega a Mailpit
 
 ## 7. Adaptadores de entrada (HTTP)
 
