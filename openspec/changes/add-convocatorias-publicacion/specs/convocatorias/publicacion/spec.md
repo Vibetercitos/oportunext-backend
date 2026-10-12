@@ -47,7 +47,7 @@ El sistema SHALL dejar de mostrar una convocatoria en búsqueda, mapa y "cerca d
 - **THEN** el sistema deja de incluirla en los resultados de búsqueda, mapa y "cerca de mí"
 
 ### Requirement: Baja de una convocatoria
-El sistema SHALL permitir dar de baja una convocatoria publicada, dejándola fuera de la búsqueda, el mapa y "cerca de mí", y SHALL registrar el motivo para que el gestor lo vea. La baja puede originarse en una denuncia confirmada (capability `moderacion`) o en una acción directa del administrador (capability `identidad`, panel de administración).
+El sistema SHALL permitir dar de baja una convocatoria publicada, dejándola fuera de la búsqueda, el mapa y "cerca de mí", y SHALL registrar el motivo para que el gestor lo vea. La baja puede originarse en una denuncia confirmada (capability `moderacion`) o en una acción directa del administrador desde el panel de administración (también capability `moderacion`).
 
 #### Scenario: Convocatoria dada de baja
 - **WHEN** una convocatoria pasa a estado *dada de baja*, por el motivo que sea
