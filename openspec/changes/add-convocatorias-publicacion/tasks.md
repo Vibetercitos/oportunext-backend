@@ -13,11 +13,11 @@
 
 ## 3. Casos de uso (con tests de dominio)
 
-- [ ] 3.1 "Crear borrador" y "Editar" (solo gestores de la organización dueña; una convocatoria publicada se revalida), y verificar con tests unitarios "Guardar un borrador incompleto", "Gestor edita su propia convocatoria", "Gestor intenta editar una convocatoria de otra organización", "Convocatoria inexistente" y "Convocatoria cerrada o dada de baja"
-- [ ] 3.2 "Publicar", y verificar con tests unitarios "Publicación exitosa", "Datos obligatorios incompletos", "Fechas o cupos inválidos", "Categoría fuera de la lista", "Convocatoria virtual sin ubicación", "Coordenadas fuera del Perú" y "Distrito inexistente"
-- [ ] 3.3 "Geocodificar dirección", y verificar con tests unitarios "Dirección encontrada" y "Dirección no encontrada"
-- [ ] 3.4 "Firmar subida", "Confirmar imagen" y "Quitar imagen", y verificar con tests unitarios "Agregar la imagen principal", "Imagen no permitida" y "Galería llena"
-- [ ] 3.5 "Mis convocatorias", "Listado del administrador" y "Dar de baja" (puerto público), y verificar con tests unitarios "Ver mis convocatorias", "Convocatoria vencida", "Convocatoria dada de baja" y "Baja de una convocatoria que no está publicada"
+- [x] 3.1 "Crear borrador" y "Editar" (solo gestores de la organización dueña; una convocatoria publicada se revalida), y verificar con tests unitarios "Guardar un borrador incompleto", "Gestor edita su propia convocatoria", "Gestor intenta editar una convocatoria de otra organización", "Convocatoria inexistente" y "Convocatoria cerrada o dada de baja"
+- [x] 3.2 "Publicar", y verificar con tests unitarios "Publicación exitosa", "Datos obligatorios incompletos", "Fechas o cupos inválidos", "Categoría fuera de la lista", "Convocatoria virtual sin ubicación", "Coordenadas fuera del Perú" y "Distrito inexistente"
+- [x] 3.3 "Geocodificar dirección", y verificar con tests unitarios "Dirección encontrada" y "Dirección no encontrada"
+- [x] 3.4 "Firmar subida", "Confirmar imagen" y "Quitar imagen", y verificar con tests unitarios "Agregar la imagen principal", "Imagen no permitida" y "Galería llena"
+- [x] 3.5 "Mis convocatorias", "Listado del administrador" y "Dar de baja" (puerto público), y verificar con tests unitarios "Ver mis convocatorias", "Convocatoria vencida", "Convocatoria dada de baja" y "Baja de una convocatoria que no está publicada"
 
 ## 4. Persistencia (TypeORM)
 
