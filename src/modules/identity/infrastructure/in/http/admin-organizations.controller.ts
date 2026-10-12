@@ -4,6 +4,7 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Inject,
   Param,
   Patch,
   Post,
@@ -33,8 +34,11 @@ import {
 @Controller('admin/organizations')
 export class AdminOrganizationsController {
   constructor(
+    @Inject(CreateOrganization)
     private readonly createOrganization: CreateOrganization,
+    @Inject(ListOrganizations)
     private readonly listOrganizations: ListOrganizations,
+    @Inject(ChangeOrganizationStatus)
     private readonly changeOrganizationStatus: ChangeOrganizationStatus,
   ) {}
 

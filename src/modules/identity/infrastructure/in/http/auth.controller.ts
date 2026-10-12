@@ -4,6 +4,7 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Inject,
   Post,
 } from '@nestjs/common';
 import type { Actor } from '../../../../../shared/domain/actor.js';
@@ -47,15 +48,19 @@ import {
 @Controller('auth')
 export class AuthController {
   constructor(
+    @Inject(RegisterVolunteer)
     private readonly registerVolunteer: RegisterVolunteer,
-    private readonly login: Login,
-    private readonly refreshSession: RefreshSession,
-    private readonly logout: Logout,
+    @Inject(Login) private readonly login: Login,
+    @Inject(RefreshSession) private readonly refreshSession: RefreshSession,
+    @Inject(Logout) private readonly logout: Logout,
+    @Inject(GetCurrentSession)
     private readonly getCurrentSession: GetCurrentSession,
-    private readonly verifyLink: VerifyLink,
+    @Inject(VerifyLink) private readonly verifyLink: VerifyLink,
+    @Inject(SetInitialPassword)
     private readonly setInitialPassword: SetInitialPassword,
+    @Inject(RequestPasswordReset)
     private readonly requestPasswordReset: RequestPasswordReset,
-    private readonly resetPassword: ResetPassword,
+    @Inject(ResetPassword) private readonly resetPassword: ResetPassword,
   ) {}
 
   @Public()

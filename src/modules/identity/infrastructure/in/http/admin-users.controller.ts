@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Param, Patch, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Inject,
+  Param,
+  Patch,
+  Query,
+} from '@nestjs/common';
 import type { Page } from '../../../../../shared/application/pagination.js';
 import { Roles } from '../../../../../shared/security/decorators.js';
 import type { UserListItem } from '../../../application/ports/user.repository.port.js';
@@ -19,7 +27,8 @@ import {
 @Controller('admin/users')
 export class AdminUsersController {
   constructor(
-    private readonly listUsers: ListUsers,
+    @Inject(ListUsers) private readonly listUsers: ListUsers,
+    @Inject(ChangeUserStatus)
     private readonly changeUserStatus: ChangeUserStatus,
   ) {}
 

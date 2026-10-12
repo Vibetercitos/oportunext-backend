@@ -5,6 +5,7 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Inject,
   Param,
   Post,
   Put,
@@ -42,21 +43,24 @@ import {
 @Controller('perfil')
 export class ProfileController {
   constructor(
-    private readonly getOwnProfile: GetOwnProfile,
-    private readonly saveOwnProfile: SaveOwnProfile,
+    @Inject(GetOwnProfile) private readonly getOwnProfile: GetOwnProfile,
+    @Inject(SaveOwnProfile) private readonly saveOwnProfile: SaveOwnProfile,
+    @Inject(RequestProfileFileUpload)
     private readonly requestUpload: RequestProfileFileUpload,
-    private readonly confirmCv: ConfirmProfileCv,
+    @Inject(ConfirmProfileCv) private readonly confirmCv: ConfirmProfileCv,
+    @Inject(ConfirmProfileImage)
     private readonly confirmImage: ConfirmProfileImage,
+    @Inject(DeleteProfileImage)
     private readonly deleteImage: DeleteProfileImage,
   ) {}
 
   @Get()
-  get(@CurrentActor() actor: Actor): Promise<OwnerProfileView> {
+  getProfile(@CurrentActor() actor: Actor): Promise<OwnerProfileView> {
     return this.getOwnProfile.execute(actor);
   }
 
   @Put()
-  save(
+  saveProfile(
     @CurrentActor() actor: Actor,
     @Body({ schema: saveProfileSchema }) body: SaveProfileBody,
   ): Promise<OwnerProfileView> {
@@ -100,8 +104,7 @@ export class ProfileController {
   }
 
   @Delete('imagenes/:imageId')
-  @HttpCode(HttpStatus.OK)
-  removeImage(
+  deleteProfileImage(
     @CurrentActor() actor: Actor,
     @Param('imageId') imageId: string,
   ): Promise<OwnerProfileView> {

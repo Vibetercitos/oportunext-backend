@@ -4,6 +4,7 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Inject,
   Param,
   Patch,
   Post,
@@ -23,10 +24,14 @@ import type { ApplicantWithProfileView } from '../../../application/use-cases/li
 @Controller()
 export class ApplicationController {
   constructor(
-    private readonly applyUseCase: ApplyUseCase,
+    @Inject(ApplyUseCase) private readonly applyUseCase: ApplyUseCase,
+    @Inject(ListOwnApplicationsUseCase)
     private readonly listOwnUseCase: ListOwnApplicationsUseCase,
+    @Inject(WithdrawApplicationUseCase)
     private readonly withdrawUseCase: WithdrawApplicationUseCase,
+    @Inject(ListApplicantsUseCase)
     private readonly listApplicantsUseCase: ListApplicantsUseCase,
+    @Inject(ChangeApplicationStatusUseCase)
     private readonly changeStatusUseCase: ChangeApplicationStatusUseCase,
   ) {}
 
