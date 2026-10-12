@@ -26,19 +26,19 @@
 
 ## 5. Adaptadores de salida
 
-- [ ] 5.1 `NominatimGeocoder`: consulta estructurada y libre, cola de 1 petición por segundo, `User-Agent` obligatorio, caché en `geocoding_cache`, tiempo máximo de 5 segundos e interruptor `GEOCODING_PROVIDER`; verificar con tests unitarios (con `fetch` simulado) la cola, la caché de aciertos y de fallos, y que un error devuelve `null`
-- [ ] 5.2 `CloudinaryImageStorage` con el SDK `cloudinary`: firma con carpeta, `public_id` y formatos; comprobación por la Admin API (carpeta, formato y tamaño); URL de entrega con `f_auto,q_auto`; borrado; y 503 si faltan credenciales. Verificar con tests unitarios que la firma coincide con la de Cloudinary y que una imagen fuera de su carpeta se rechaza
-- [ ] 5.3 Adaptadores falsos de geocodificación y de imágenes para los tests e2e, y variables nuevas en `.env.example` y en la validación del entorno
+- [x] 5.1 `NominatimGeocoder`: consulta estructurada y libre, cola de 1 petición por segundo, `User-Agent` obligatorio, caché en `geocoding_cache`, tiempo máximo de 5 segundos e interruptor `GEOCODING_PROVIDER`; verificar con tests unitarios (con `fetch` simulado) la cola, la caché de aciertos y de fallos, y que un error devuelve `null`
+- [x] 5.2 `CloudinaryImageStorage` con el SDK `cloudinary`: firma con carpeta, `public_id` y formatos; comprobación por la Admin API (carpeta, formato y tamaño); URL de entrega con `f_auto,q_auto`; borrado; y 503 si faltan credenciales. Verificar con tests unitarios que la firma coincide con la de Cloudinary y que una imagen fuera de su carpeta se rechaza
+- [x] 5.3 Adaptadores falsos de geocodificación y de imágenes para los tests e2e, y variables nuevas en `.env.example` y en la validación del entorno
 
 ## 6. Adaptadores de entrada (HTTP)
 
-- [ ] 6.1 `OpportunityController` y `AdminOpportunityController` con los endpoints de la tabla «Contrato de la API» y su validación Zod, más la política de límite `geocode` en el `RateLimitGuard`; verificar con tests e2e que cada endpoint responde los códigos de la tabla, incluido "Acceso de otro rol"
+- [x] 6.1 `OpportunityController` y `AdminOpportunityController` con los endpoints de la tabla «Contrato de la API» y su validación Zod, más la política de límite `geocode` en el `RateLimitGuard`; verificar con tests e2e que cada endpoint responde los códigos de la tabla, incluido "Acceso de otro rol"
 
 ## 7. Verificación de extremo a extremo
 
-- [ ] 7.1 Test e2e: crear un borrador → agregar la imagen principal → publicar una convocatoria presencial en Cusco → aparece en "mis convocatorias" como `published`, con distrito y coordenadas, y verificar que pasa en CI (`npm run test:e2e`)
-- [ ] 7.2 Test e2e: un gestor de otra organización no puede editar, publicar ni cambiar imágenes (403), y verificar que pasa en CI
-- [ ] 7.3 Test e2e: una convocatoria con la fecha de cierre vencida aparece como `closed` y no se puede editar (409); una dada de baja por el puerto público muestra el motivo al gestor, y verificar que pasa en CI
+- [x] 7.1 Test e2e: crear un borrador → agregar la imagen principal → publicar una convocatoria presencial en Cusco → aparece en "mis convocatorias" como `published`, con distrito y coordenadas, y verificar que pasa en CI (`npm run test:e2e`)
+- [x] 7.2 Test e2e: un gestor de otra organización no puede editar, publicar ni cambiar imágenes (403), y verificar que pasa en CI
+- [x] 7.3 Test e2e: una convocatoria con la fecha de cierre vencida aparece como `closed` y no se puede editar (409); una dada de baja por el puerto público muestra el motivo al gestor, y verificar que pasa en CI
 
 ## Workflow follow-up
 

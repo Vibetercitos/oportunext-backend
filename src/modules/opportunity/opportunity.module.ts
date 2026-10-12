@@ -1,0 +1,154 @@
+import {
+  type FactoryProvider,
+  type InjectionToken,
+  Module,
+} from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Clock } from '../../shared/application/clock.port.js';
+import type { Env } from '../../shared/config/env.js';
+import { LocationPort } from '../location/application/ports/location.port.js';
+import { LocationModule } from '../location/location.module.js';
+import { OpportunityAccess } from './application/opportunity-access.js';
+import { OpportunityPresenter } from './application/opportunity-presenter.js';
+import { GeocodingPort } from './application/ports/geocoding.port.js';
+import { OpportunityImageStoragePort } from './application/ports/opportunity-image-storage.port.js';
+import {
+  OpportunityPort,
+  OpportunityRemovalPort,
+} from './application/ports/opportunity.port.js';
+import { OpportunityQueryPort } from './application/ports/opportunity.query.port.js';
+import { OpportunityRepositoryPort } from './application/ports/opportunity.repository.port.js';
+import { GeocodeAddress } from './application/use-cases/geocode-address.use-case.js';
+import {
+  CreateOpportunity,
+  GetOwnOpportunity,
+  PublishOpportunity,
+  UpdateOpportunity,
+} from './application/use-cases/opportunity-editing.use-cases.js';
+import {
+  ConfirmImage,
+  RemoveImage,
+  RequestImageUpload,
+} from './application/use-cases/opportunity-images.use-cases.js';
+import {
+  ListAllOpportunities,
+  ListOwnOpportunities,
+} from './application/use-cases/opportunity-listing.use-cases.js';
+import {
+  OpportunityDirectory,
+  RemoveOpportunity,
+} from './application/use-cases/opportunity-public-ports.js';
+import { AdminOpportunitiesController } from './infrastructure/in/http/admin-opportunities.controller.js';
+import { OpportunityController } from './infrastructure/in/http/opportunity.controller.js';
+import { GeocodingCacheOrmEntity } from './infrastructure/out/geocoding/geocoding-cache.orm.entity.js';
+import {
+  DisabledGeocoder,
+  GeocodingCacheStore,
+  NominatimGeocoder,
+} from './infrastructure/out/geocoding/nominatim-geocoder.js';
+import { TypeOrmGeocodingCache } from './infrastructure/out/geocoding/typeorm-geocoding-cache.js';
+import {
+  OpportunityImageOrmEntity,
+  OpportunityOrmEntity,
+} from './infrastructure/out/persistence/opportunity.orm.entity.js';
+import { TypeOrmOpportunityQuery } from './infrastructure/out/persistence/typeorm-opportunity.query.js';
+import { TypeOrmOpportunityRepository } from './infrastructure/out/persistence/typeorm-opportunity.repository.js';
+import { CloudinaryImageStorage } from './infrastructure/out/storage/cloudinary-image-storage.js';
+
+/** Use cases are plain classes: the module builds them with their ports. */
+function useCase<T>(
+  type: new (...args: any[]) => T,
+  inject: InjectionToken[],
+): FactoryProvider<T> {
+  return {
+    provide: type,
+    useFactory: (...deps: unknown[]) => new type(...deps),
+    inject,
+  };
+}
+
+const opportunities = OpportunityRepositoryPort;
+const queries = OpportunityQueryPort;
+const storage = OpportunityImageStoragePort;
+const access = OpportunityAccess;
+const presenter = OpportunityPresenter;
+const clock = Clock;
+
+/**
+ * Opportunities of `convocatorias/publicacion`. Exports only its public
+ * ports: other modules never write the `opportunities` table (ADR-005).
+ */
+@Module({
+  imports: [
+    TypeOrmModule.forFeature([
+      OpportunityOrmEntity,
+      OpportunityImageOrmEntity,
+      GeocodingCacheOrmEntity,
+    ]),
+    LocationModule,
+  ],
+  controllers: [OpportunityController, AdminOpportunitiesController],
+  providers: [
+    { provide: opportunities, useClass: TypeOrmOpportunityRepository },
+    { provide: queries, useClass: TypeOrmOpportunityQuery },
+    { provide: GeocodingCacheStore, useClass: TypeOrmGeocodingCache },
+    {
+      provide: GeocodingPort,
+      useFactory: (
+        config: ConfigService<Env, true>,
+        cache: GeocodingCacheStore,
+      ) =>
+        config.get('GEOCODING_PROVIDER', { infer: true }) === 'nominatim'
+          ? new NominatimGeocoder(
+              {
+                baseUrl: config.get('GEOCODING_BASE_URL', { infer: true }),
+                userAgent: config.get('GEOCODING_USER_AGENT', { infer: true })!,
+              },
+              cache,
+            )
+          : new DisabledGeocoder(),
+      inject: [ConfigService, GeocodingCacheStore],
+    },
+    {
+      provide: storage,
+      useFactory: (config: ConfigService<Env, true>) => {
+        const cloudName = config.get('CLOUDINARY_CLOUD_NAME', { infer: true });
+        const apiKey = config.get('CLOUDINARY_API_KEY', { infer: true });
+        const apiSecret = config.get('CLOUDINARY_API_SECRET', { infer: true });
+        return new CloudinaryImageStorage(
+          cloudName && apiKey && apiSecret
+            ? { cloudName, apiKey, apiSecret }
+            : null,
+        );
+      },
+      inject: [ConfigService],
+    },
+    useCase(OpportunityAccess, [opportunities, LocationPort]),
+    useCase(OpportunityPresenter, [queries, storage]),
+    useCase(CreateOpportunity, [opportunities, access, presenter, clock]),
+    useCase(UpdateOpportunity, [opportunities, access, presenter, clock]),
+    useCase(PublishOpportunity, [opportunities, access, presenter, clock]),
+    useCase(GetOwnOpportunity, [access, presenter, clock]),
+    useCase(ListOwnOpportunities, [queries, presenter, clock]),
+    useCase(ListAllOpportunities, [queries, presenter, clock]),
+    useCase(GeocodeAddress, [LocationPort, GeocodingPort]),
+    useCase(RequestImageUpload, [access, storage, clock]),
+    useCase(ConfirmImage, [opportunities, access, storage, presenter, clock]),
+    useCase(RemoveImage, [opportunities, access, storage, presenter, clock]),
+    {
+      provide: OpportunityPort,
+      useFactory: (repository: OpportunityRepositoryPort, systemClock: Clock) =>
+        new OpportunityDirectory(repository, systemClock),
+      inject: [opportunities, clock],
+    },
+    {
+      provide: OpportunityRemovalPort,
+      useFactory: (repository: OpportunityRepositoryPort, systemClock: Clock) =>
+        new RemoveOpportunity(repository, systemClock),
+      inject: [opportunities, clock],
+    },
+  ],
+  exports: [OpportunityPort, OpportunityRemovalPort],
+})
+export class OpportunityModule {}

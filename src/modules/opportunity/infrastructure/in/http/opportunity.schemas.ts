@@ -1,0 +1,80 @@
+import { z } from 'zod';
+import {
+  DEFAULT_PAGE_SIZE,
+  MAX_PAGE_SIZE,
+} from '../../../../../shared/application/pagination.js';
+import {
+  IMAGE_KINDS,
+  OPPORTUNITY_STATUSES,
+} from '../../../domain/opportunity.js';
+
+/**
+ * Request schemas of the API contract (design.md, "Contrato de la API").
+ * They check shape and size; limits, lists and publication rules live in the
+ * domain, which answers with the same VALIDATION_ERROR format.
+ */
+
+const text = (max: number) => z.string().max(max).nullable().optional();
+
+const locationSchema = z
+  .object({
+    districtCode: text(10),
+    address: text(1000),
+    lat: z.number().finite().nullable().optional(),
+    lng: z.number().finite().nullable().optional(),
+  })
+  .nullable()
+  .optional();
+
+const editableFields = {
+  title: z.string().max(1000).optional(),
+  description: text(20000),
+  requirements: text(10000),
+  category: text(50),
+  skills: z.array(z.string().max(200)).max(100).optional(),
+  modality: text(50),
+  schedule: text(1000),
+  startDate: text(20),
+  endDate: text(20),
+  slots: z.number().nullable().optional(),
+  location: locationSchema,
+};
+
+export const updateOpportunitySchema = z.object(editableFields);
+export type OpportunityBody = z.infer<typeof updateOpportunitySchema>;
+
+export const createOpportunitySchema = z.object({
+  ...editableFields,
+  title: z.string().max(1000),
+});
+
+export const opportunityIdSchema = z.uuid();
+
+export const listOpportunitiesQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(MAX_PAGE_SIZE)
+    .default(DEFAULT_PAGE_SIZE),
+  status: z.enum(OPPORTUNITY_STATUSES).optional(),
+});
+export type ListOpportunitiesQuery = z.infer<
+  typeof listOpportunitiesQuerySchema
+>;
+
+export const geocodeSchema = z.object({
+  address: z.string().trim().min(1).max(200),
+  districtCode: z.string().regex(/^\d{6}$/),
+});
+export type GeocodeBody = z.infer<typeof geocodeSchema>;
+
+export const uploadSignatureSchema = z.object({ kind: z.enum(IMAGE_KINDS) });
+export type UploadSignatureBody = z.infer<typeof uploadSignatureSchema>;
+
+export const confirmImageSchema = z.object({
+  kind: z.enum(IMAGE_KINDS),
+  publicId: z.string().min(1).max(255),
+});
+export type ConfirmImageBody = z.infer<typeof confirmImageSchema>;

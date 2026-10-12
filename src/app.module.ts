@@ -10,6 +10,7 @@ import { AllExceptionsFilter } from './shared/http/all-exceptions.filter.js';
 import { createValidationPipe } from './shared/http/validation.pipe.js';
 import { IdentityModule } from './modules/identity/identity.module.js';
 import { LocationModule } from './modules/location/location.module.js';
+import { OpportunityModule } from './modules/opportunity/opportunity.module.js';
 import { ProfileModule } from './modules/profile/profile.module.js';
 import { SharedModule } from './shared/infrastructure/shared.module.js';
 import { SecurityModule } from './shared/security/security.module.js';
@@ -53,6 +54,7 @@ const ext = __filename.endsWith('.ts') ? 'ts' : 'js';
     SecurityModule,
     IdentityModule,
     LocationModule,
+    OpportunityModule,
     ProfileModule,
   ],
   controllers: [HealthController],
