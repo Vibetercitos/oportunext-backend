@@ -8,8 +8,8 @@
 
 ## 2. Dominio y puertos de `opportunity`
 
-- [ ] 2.1 Entidad `Opportunity` sin imports de `@nestjs/*` ni del ORM: borrador, reglas de publicación (campos obligatorios, fechas, cupos, ubicación dentro del Perú), estado `closed` calculado en `America/Lima`, edición solo en `draft` o `published`, imágenes (una principal y hasta 6 de galería) y baja con motivo y origen; verificar con tests unitarios por cada regla
-- [ ] 2.2 Puertos en `application/ports`: `OpportunityRepositoryPort`, `OpportunityQueryPort` (listados con el nombre de la organización), `GeocodingPort`, `OpportunityImageStoragePort`, y los públicos `OpportunityPort` y `OpportunityRemovalPort`
+- [x] 2.1 Entidad `Opportunity` sin imports de `@nestjs/*` ni del ORM: borrador, reglas de publicación (campos obligatorios, fechas, cupos, ubicación dentro del Perú), estado `closed` calculado en `America/Lima`, edición solo en `draft` o `published`, imágenes (una principal y hasta 6 de galería) y baja con motivo y origen; verificar con tests unitarios por cada regla
+- [x] 2.2 Puertos en `application/ports`: `OpportunityRepositoryPort`, `OpportunityQueryPort` (listados con el nombre de la organización), `GeocodingPort`, `OpportunityImageStoragePort`, y los públicos `OpportunityPort` y `OpportunityRemovalPort`
 
 ## 3. Casos de uso (con tests de dominio)
 
