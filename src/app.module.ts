@@ -8,6 +8,8 @@ import { type Env, validateEnv } from './shared/config/env.js';
 import { HealthController } from './shared/health/health.controller.js';
 import { AllExceptionsFilter } from './shared/http/all-exceptions.filter.js';
 import { createValidationPipe } from './shared/http/validation.pipe.js';
+import { IdentityModule } from './modules/identity/identity.module.js';
+import { SharedModule } from './shared/infrastructure/shared.module.js';
 import { SecurityModule } from './shared/security/security.module.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -45,7 +47,9 @@ const ext = __filename.endsWith('.ts') ? 'ts' : 'js';
         };
       },
     }),
+    SharedModule,
     SecurityModule,
+    IdentityModule,
   ],
   controllers: [HealthController],
   providers: [

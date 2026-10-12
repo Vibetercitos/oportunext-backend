@@ -44,8 +44,8 @@
 
 ## 7. Adaptadores de entrada (HTTP)
 
-- [ ] 7.1 `AuthController` con los endpoints `/auth/*` de la tabla "Contrato de la API" (cuerpos, códigos de éxito y códigos de error), todos públicos salvo `GET /auth/me`, y verificar con tests e2e que cada endpoint responde los códigos de la tabla
-- [ ] 7.2 `AdminController` (solo `admin`) con los endpoints `/admin/*` de la tabla, y verificar con tests e2e la paginación y "Acceso de otro rol" de ambas capabilities
+- [x] 7.1 `AuthController` con los endpoints `/auth/*` de la tabla "Contrato de la API" (cuerpos, códigos de éxito y códigos de error), todos públicos salvo `GET /auth/me`, y verificar con tests e2e que cada endpoint responde los códigos de la tabla
+- [x] 7.2 `AdminController` (solo `admin`) con los endpoints `/admin/*` de la tabla, y verificar con tests e2e la paginación y "Acceso de otro rol" de ambas capabilities
 
 ## 8. Semilla del primer administrador
 
