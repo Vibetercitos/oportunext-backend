@@ -31,7 +31,7 @@ OportuNext tiene 3 roles (voluntario, gestor, administrador) que necesitan regis
 
 ## Impact
 
-- **Backend**: un solo módulo hexagonal `identidad` implementa las dos capabilities. Un módulo compartido de seguridad (guard global de autenticación y de roles) lo usan todos los módulos. Migraciones de usuarios, organizaciones, refresh tokens y tokens de acción de cuenta.
+- **Backend**: un solo módulo hexagonal, `identity` (`src/modules/identity`), implementa las dos capabilities. Un módulo compartido de seguridad (guard global de autenticación y de roles) lo usan todos los módulos. Migraciones de usuarios, organizaciones, refresh tokens y tokens de acción de cuenta.
 - **Otros módulos**: los casos de uso reciben un `Actor` (`userId`, `role`, `orgId`) en lugar de leer el token. `convocatorias/busqueda` deja fuera las convocatorias de organizaciones desactivadas (ver `add-convocatorias-busqueda`).
 - **Infraestructura**: proveedor de correo para los enlaces (ya previsto en la arquitectura del MVP 1) y variables de entorno para el secreto JWT, la versión del consentimiento y la semilla del administrador. No usa Redis.
 - **Frontend** (`oportunext-frontend`): `autenticacion` consume `identidad`; `panel-admin` consume `identidad` y `organizaciones`.

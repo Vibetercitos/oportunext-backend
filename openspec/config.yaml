@@ -29,6 +29,8 @@ context: |
     lecturas para listados pueden usar un JOIN de solo lectura en un
     adaptador de consulta.
   - Todo endpoint es privado por defecto; los públicos usan @Public().
+  - Código en inglés (carpetas, archivos, clases, rutas de la API, tablas y
+    columnas, valores de enums); la documentación, en español. Glosario en CLAUDE.md.
 
 rules:
   tasks:

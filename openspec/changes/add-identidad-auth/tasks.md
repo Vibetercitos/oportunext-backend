@@ -40,8 +40,8 @@
 
 ## 7. Adaptadores de entrada (HTTP)
 
-- [ ] 7.1 `AuthController`: `POST /auth/registro`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/logout`, `POST /auth/set-password`, `POST /auth/forgot-password`, `POST /auth/reset-password` (públicos) y `GET /auth/me`
-- [ ] 7.2 `AdminController` (solo `administrador`): `GET /admin/usuarios`, `PATCH /admin/usuarios/:id/estado`, `POST /admin/organizaciones`, `GET /admin/organizaciones`, `PATCH /admin/organizaciones/:id/estado`, y verificar con tests e2e "Acceso de otro rol" de ambas capabilities
+- [ ] 7.1 `AuthController`: `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/logout`, `POST /auth/set-password`, `POST /auth/forgot-password`, `POST /auth/reset-password` (públicos) y `GET /auth/me`
+- [ ] 7.2 `AdminController` (solo `administrador`): `GET /admin/users`, `PATCH /admin/users/:id/status`, `POST /admin/organizations`, `GET /admin/organizations`, `PATCH /admin/organizations/:id/status`, y verificar con tests e2e "Acceso de otro rol" de ambas capabilities
 
 ## 8. Semilla del primer administrador
 

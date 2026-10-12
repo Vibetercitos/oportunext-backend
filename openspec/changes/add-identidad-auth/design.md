@@ -2,7 +2,7 @@
 
 ## Context
 
-Ver `proposal.md` (Why). Es el primer módulo del backend (Iteración 0) y debe respetar las decisiones ya tomadas: arquitectura hexagonal con las convenciones de `openspec/config.yaml`, `synchronize` siempre desactivado (toda tabla nueva va por migración) y Redis reservado solo para la cola de notificaciones (`mvp1-alcance-y-flujos.md`, sección 6). Las capabilities `identidad` y `organizaciones` se especifican por separado, pero las implementa **un solo módulo de código**, `identidad`.
+Ver `proposal.md` (Why). Es el primer módulo del backend (Iteración 0) y debe respetar las decisiones ya tomadas: arquitectura hexagonal con las convenciones de `openspec/config.yaml`, `synchronize` siempre desactivado (toda tabla nueva va por migración) y Redis reservado solo para la cola de notificaciones (`mvp1-alcance-y-flujos.md`, sección 6). Las capabilities `identidad` y `organizaciones` se especifican por separado, pero las implementa **un solo módulo de código**, `identity` (`src/modules/identity`).
 
 ## Goals / Non-Goals
 
@@ -21,7 +21,7 @@ Ver `proposal.md` (Why). Es el primer módulo del backend (Iteración 0) y debe 
 ## Decisions
 
 ### Un módulo de código, dos capabilities
-`identidad` (cuentas y sesión) y `organizaciones` (alta y estado de organizaciones) tienen specs separadas, pero comparten el módulo `identidad`.
+`identidad` (cuentas y sesión) y `organizaciones` (alta y estado de organizaciones) tienen specs separadas, pero comparten el módulo `identity`.
 
 **Por qué:** desactivar una organización revoca las sesiones de sus gestores y el login revisa el estado de la organización. Dentro del mismo módulo es una sola transacción, sin puertos entre módulos ni cambios en el C4. Si las organizaciones llegan a autogestionarse (DA-08), el módulo se puede separar sin cambiar las specs.
 
