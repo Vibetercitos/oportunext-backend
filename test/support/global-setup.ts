@@ -6,5 +6,8 @@ import { execSync } from 'node:child_process';
  * natively.
  */
 export default function setup(): void {
-  execSync('npm run migration:run', { stdio: 'inherit' });
+  execSync(
+    'node --loader ts-node/esm ./node_modules/typeorm/cli.js -d src/database/data-source.ts migration:run',
+    { stdio: 'inherit' },
+  );
 }

@@ -1,7 +1,10 @@
 import { Profile } from '../domain/profile.js';
 import { ProfileAccessService } from './profile-access.service.js';
 import { ProfilePresenter } from './profile-presenter.js';
-import { ProfileFileStoragePort } from './ports/profile-file-storage.port.js';
+import {
+  ProfileFileStoragePort,
+  type ProfileUploadTarget,
+} from './ports/profile-file-storage.port.js';
 import { ProfileRepositoryPort } from './ports/profile.repository.port.js';
 
 class MemoryProfiles extends ProfileRepositoryPort {
@@ -19,7 +22,7 @@ class MemoryProfiles extends ProfileRepositoryPort {
 }
 
 class FakeStorage extends ProfileFileStoragePort {
-  async createUploadTarget() {
+  async createUploadTarget(): Promise<ProfileUploadTarget> {
     throw new Error('not needed');
   }
 

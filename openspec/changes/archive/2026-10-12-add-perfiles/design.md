@@ -141,36 +141,32 @@ El backend valida y normaliza antes de persistir:
 - `availability`: debe pertenecer al catálogo acordado.
 - Strings vacíos se tratan como ausentes.
 
-### Contrato HTTP
-Todos los endpoints de autogestión están protegidos por autenticación y rol `voluntario`.
+### Contrato de la API
+Esta sección es la fuente de verdad del contrato con `oportunext-frontend`: sus handlers de MSW la siguen.
 
-`GET /perfil` responde el perfil del usuario autenticado. Si todavía no existe, responde un perfil vacío asociado al usuario con `isComplete = false` y `missingFields` con los campos faltantes.
+**Convenciones:**
+- Cuerpos en JSON con campos en camelCase. Las tablas usan snake_case y los mappers traducen.
+- El access token viaja en `Authorization: Bearer <token>`.
+- Roles autorizados: `volunteer` para autogestión; `manager` y `admin` acceden en vista de solo lectura según sus permisos en `postulaciones` y soporte.
+- El perfil (`ProfileView`) se devuelve formateado con `hasCv`, `isComplete` y `missingFields`.
+- Errores: `{ statusCode, code, message, fields? }`, donde `fields` es `[{ field, message }]` y aparece en `VALIDATION_ERROR`.
 
-`PUT /perfil` crea o actualiza el perfil del usuario autenticado:
+**Endpoints:**
 
-```json
-{
-  "firstName": "Ana Maria",
-  "lastName": "Torres Ruiz",
-  "documentType": "dni",
-  "documentNumber": "12345678",
-  "birthDate": "1998-04-12",
-  "department": "Lima",
-  "province": "Lima",
-  "district": "Miraflores",
-  "skills": [
-    { "label": "Fotografia", "source": "catalog" },
-    { "label": "Organizacion de rifas", "source": "free_text" }
-  ],
-  "interests": ["educacion", "medio_ambiente"],
-  "experience": "He apoyado campanas comunitarias.",
-  "bio": "Me interesa colaborar en proyectos educativos.",
-  "availability": "weekends"
-}
-```
+| Endpoint | Acceso | Cuerpo / query | Éxito | Errores propios |
+|---|---|---|---|---|
+| `GET /perfil` | `volunteer` | — | 200 `ProfileView` | 401 `UNAUTHENTICATED`, 403 `FORBIDDEN` |
+| `PUT /perfil` | `volunteer` | `{ firstName, lastName, documentType, documentNumber, birthDate?, department?, province?, district?, skills?, interests?, experience?, bio?, availability? }` | 200 `ProfileView` | 400 `VALIDATION_ERROR`, 401 `UNAUTHENTICATED`, 403 `FORBIDDEN` |
+| `POST /perfil/cv/upload-url` | `volunteer` | `{ fileName, contentType, sizeBytes }` | 200 `{ uploadUrl, key, expiresInSeconds, requiredHeaders }` | 400 `INVALID_FILE_TYPE`, 400 `FILE_TOO_LARGE`, 401 `UNAUTHENTICATED` |
+| `POST /perfil/cv/confirmar` | `volunteer` | `{ key }` | 200 `ProfileView` | 400 `FILE_NOT_FOUND`, 400 `INVALID_FILE_KEY`, 401 `UNAUTHENTICATED` |
+| `POST /perfil/imagenes/upload-url` | `volunteer` | `{ type: 'profile' \| 'banner' \| 'gallery', fileName, contentType, sizeBytes }` | 200 `{ uploadUrl, key, expiresInSeconds, requiredHeaders }` | 400 `INVALID_IMAGE_TYPE`, 400 `FILE_TOO_LARGE`, 401 `UNAUTHENTICATED` |
+| `POST /perfil/imagenes/confirmar` | `volunteer` | `{ type: 'profile' \| 'banner' \| 'gallery', key }` | 200 `ProfileView` | 400 `FILE_NOT_FOUND`, 400 `INVALID_FILE_KEY`, 401 `UNAUTHENTICATED` |
+| `DELETE /perfil/imagenes/:imageId` | `volunteer` | — | 200 `ProfileView` | 404 `NOT_FOUND`, 401 `UNAUTHENTICATED` |
 
-La respuesta de `GET /perfil` y `PUT /perfil` incluye:
+Detalle de estructuras:
 
+- `GET /perfil` responde el perfil del usuario autenticado. Si todavía no existe, responde un perfil vacío asociado al usuario con `isComplete = false` y `missingFields` indicando los campos faltantes.
+- La respuesta de `GET /perfil` y `PUT /perfil` (`ProfileView`) incluye:
 ```json
 {
   "id": "perfil-id",
@@ -198,16 +194,6 @@ La respuesta de `GET /perfil` y `PUT /perfil` incluye:
   "missingFields": []
 }
 ```
-
-`POST /perfil/cv/upload-url` recibe `fileName`, `contentType` y `sizeBytes`; responde `uploadUrl`, `key`, `expiresInSeconds` y `requiredHeaders`.
-
-`POST /perfil/cv/confirmar` recibe `{ "key": "perfiles/user-id/cv/generated-id.pdf" }` y responde el perfil actualizado.
-
-Para imágenes se usa el mismo patrón con endpoints separados:
-
-- `POST /perfil/imagenes/upload-url`
-- `POST /perfil/imagenes/confirmar`
-- `DELETE /perfil/imagenes/{imageId}`
 
 ### Vistas por rol
 El módulo debe distinguir vistas:

@@ -21,7 +21,7 @@
 
 - [x] 3.1 Entidad TypeORM `PerfilOrmEntity` con relación 1:1 a `UserOrmEntity`
 - [x] 3.2 Persistir datos personales, ubicación, habilidades, intereses, experiencia, bio, disponibilidad, `cvKey`, `profilePhotoKey`, `bannerPhotoKey` y `galleryPhotoKeys`
-- [ ] 3.3 Migración TypeORM para tabla `perfiles` y verificación con `migration:run` + `migration:revert`
+- [x] 3.3 Migración TypeORM para tabla `perfiles` y verificación con `migration:run` + `migration:revert`
 
 ## 4. Adaptadores de salida
 
@@ -43,11 +43,11 @@
 
 ## 7. Verificación de extremo a extremo
 
-- [ ] 7.1 Test e2e: guardar perfil con mínimos duros
-- [ ] 7.2 Test e2e: perfil completo devuelve `isComplete = true`
-- [ ] 7.3 Test e2e: perfil incompleto devuelve `isComplete = false` y `missingFields`
-- [ ] 7.4 Test e2e: subir/reemplazar CV y reflejar solo el vigente
-- [ ] 7.5 Test e2e: gestor autorizado ve perfil sin número de documento
+- [x] 7.1 Test e2e: guardar perfil con mínimos duros
+- [x] 7.2 Test e2e: perfil completo devuelve `isComplete = true`
+- [x] 7.3 Test e2e: perfil incompleto devuelve `isComplete = false` y `missingFields`
+- [x] 7.4 Test e2e: subir/reemplazar CV y reflejar solo el vigente
+- [x] 7.5 Test e2e: gestor autorizado ve perfil sin número de documento
 
 > Nota: los tests e2e están escritos, pero su ejecución local requiere autorización explícita porque el setup corre migraciones y trunca tablas en PostgreSQL local.
 
