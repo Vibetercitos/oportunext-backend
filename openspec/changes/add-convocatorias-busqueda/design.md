@@ -26,6 +26,11 @@ Este change define su propio `ConvocatoriaBusquedaRepositoryPort` (consultas de 
 
 **Por qué:** mismo criterio que la geocodificación en `convocatorias/publicacion` — es una decisión de infraestructura ya marcada como abierta en el documento fuente, no bloquea poder construir el resto de la capability con un adaptador de prueba.
 
+### Visibilidad según el estado de la organización con un JOIN de solo lectura
+La consulta de búsqueda une `convocatorias` con `organizations` solo para leer `is_active`, siguiendo la convención del proyecto: las lecturas para listados pueden usar un JOIN de solo lectura en un adaptador de consulta; las escrituras van por el puerto del otro módulo.
+
+**Por qué:** es una condición de filtrado, no una regla de negocio de otro módulo; un puerto por cada filtro agregaría llamadas y complicaría la paginación.
+
 ## Riesgos / Trade-offs
 
 - **[Riesgo]** Full-text search sin índice adecuado se vuelve lento a medida que crecen las convocatorias → **[Mitigación]** índice GIN sobre las columnas de texto relevantes (ya previsto como ADR-009 en la arquitectura).

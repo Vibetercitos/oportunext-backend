@@ -17,5 +17,16 @@ services:
       timeout: 5s
       retries: 5
 
+  # Receives every email sent in development: web UI at http://localhost:8025.
+  # Change MAILPIT_SMTP_PORT / MAILPIT_UI_PORT if those ports are taken (and
+  # SMTP_PORT in .env to match).
+  mailpit:
+    image: axllent/mailpit:v1.31.2
+    container_name: oportunext-mailpit-dev
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+
 volumes:
   oportunext-db-dev-data:

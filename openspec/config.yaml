@@ -19,7 +19,21 @@ context: |
   Escribe todos los artefactos (proposal.md, spec.md, design.md,
   tasks.md) en español.
 
+  Convenciones hexagonales (aplican a todos los changes):
+  - Puertos como clases abstractas en application/ports.
+  - Cada puerto de persistencia lo implementa un repositorio adaptador con
+    mapper; la entidad TypeORM es solo el modelo de la tabla (archivo
+    *.orm.entity.ts). Los archivos de dominio no usan el sufijo .entity.ts.
+  - Los casos de uso reciben un Actor (userId, role, orgId); nunca leen el JWT.
+  - Escrituras en datos de otro módulo solo por su puerto público. Las
+    lecturas para listados pueden usar un JOIN de solo lectura en un
+    adaptador de consulta.
+  - Todo endpoint es privado por defecto; los públicos usan @Public().
+  - Código en inglés (carpetas, archivos, clases, rutas de la API, tablas y
+    columnas, valores de enums); la documentación, en español. Glosario en CLAUDE.md.
+
 rules:
   tasks:
     - Incluye siempre una tarea de migración de base de datos cuando el cambio modifica una entidad
     - Incluye una tarea de tests (casos de uso en el dominio, no solo e2e)
+    - La persistencia se implementa con un repositorio adaptador y un mapper; la entidad ORM no implementa el puerto

@@ -2,7 +2,7 @@
 
 ## 1. Dominio y puertos
 
-- [ ] 1.1 Crear entidad de dominio `Convocatoria` con sus transiciones de estado válidas (publicada → cerrada_vencida, publicada ↔ oculta_por_denuncias, * → dada_de_baja) y verificar con test unitario que una transición inválida lanza error de dominio
+- [ ] 1.1 Crear entidad de dominio `Convocatoria` con sus transiciones de estado válidas (publicada → cerrada_vencida, publicada → dada_de_baja) y verificar con test unitario que una transición inválida lanza error de dominio
 - [ ] 1.2 Definir los puertos `ConvocatoriaRepositoryPort` y `GeocodingPort`
 
 ## 2. Casos de uso (con tests de dominio)

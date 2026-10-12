@@ -26,10 +26,12 @@ Fuera del MVP 1 (quedan para después): Matching IA, ingesta automática de conv
 ## Desarrollo local
 
 ```bash
+nvm use                                           # Node 24, la versión de .nvmrc
 cp .env.example .env
-docker compose -f docker-compose.dev.yml up -d   # levanta Postgres
+docker compose -f docker-compose.dev.yml up -d   # levanta Postgres y Mailpit (correos en http://localhost:8025)
 npm install
 npm run migration:run                             # aplica migraciones pendientes
+npm run seed:admin                                # crea el primer administrador (ADMIN_EMAIL / ADMIN_PASSWORD)
 npm run start:dev
 ```
 

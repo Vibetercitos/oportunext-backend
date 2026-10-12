@@ -8,10 +8,11 @@ Depende de `convocatorias/publicacion` (reutiliza el caso de uso `DarDeBajaConvo
 
 **Goals:**
 - Que "dar de baja por denuncia" y "dar de baja directa del administrador" compartan la misma operación de `convocatorias/publicacion`, con solo el origen distinto.
-- Que el conteo de denuncias pendientes para el ocultamiento automático sea consistente aunque lleguen varias denuncias casi al mismo tiempo.
+- Que ninguna cantidad de denuncias, por sí sola, saque de circulación una convocatoria: la decisión siempre es del administrador.
 
 **Non-Goals:**
-- Notificar al gestor por correo cuando su convocatoria es denunciada u oculta (el spec solo exige que lo vea en pantalla al entrar, no un correo — eso quedaría para un change futuro si se pide).
+- Notificar al gestor por correo cuando su convocatoria es denunciada (el spec solo exige que vea el motivo en pantalla si se da de baja; un correo quedaría para un change futuro si se pide).
+- Ocultar una convocatoria automáticamente al acumular denuncias.
 
 ## Decisions
 
@@ -20,14 +21,17 @@ Depende de `convocatorias/publicacion` (reutiliza el caso de uso `DarDeBajaConvo
 
 **Por qué:** mantiene el límite hexagonal — moderación es dueña de "quién denunció qué y por qué", convocatorias sigue siendo dueña de su propio estado. La resolución de una denuncia llama al caso de uso de baja de `convocatorias/publicacion`, no escribe esa tabla directamente.
 
-### Ocultamiento automático contado con el mismo índice único de la denuncia
-El conteo de "3 denuncias pendientes" se hace con un `COUNT` transaccional después de insertar la denuncia (dentro de la misma transacción que garantiza la unicidad `(convocatoria_id, voluntario_id)`), no con un contador desnormalizado aparte.
+### Sin ocultamiento automático por denuncias acumuladas
+Una convocatoria denunciada sigue visible hasta que el administrador confirma una denuncia o la da de baja. Las denuncias solo alimentan la bandeja del administrador.
 
-**Por qué:** un contador desnormalizado (`pendingReportsCount` en `convocatorias`) podría desincronizarse si una denuncia se inserta sin actualizar el contador en la misma transacción. Contar directamente sobre `denuncias` dentro de la transacción de inserción es más simple y no puede desincronizarse, al costo de un `COUNT` adicional por denuncia (aceptable al volumen del piloto).
+**Por qué:** el registro de voluntarios no verifica el correo, así que una sola persona podría crear varias cuentas y ocultar cualquier convocatoria al alcanzar el umbral. Sin ocultamiento automático, crear cuentas falsas solo agrega denuncias a la bandeja; no tiene efecto sobre la convocatoria.
+
+**Alternativa descartada:** ocultar con 3 denuncias pendientes y exigir correo verificado para denunciar. Cerraría la vía de abuso, pero obligaría a cambiar `identidad`, `moderacion` y dos specs del frontend. Se puede retomar después del piloto junto con la verificación de correo.
 
 ## Riesgos / Trade-offs
 
-- **[Riesgo]** Dos denuncias casi simultáneas podrían ambas ver "2 pendientes" antes del ocultamiento y ninguna dispare la tercera → **[Mitigación]** el `COUNT` + la decisión de ocultar corren dentro de la misma transacción que inserta la denuncia, con el nivel de aislamiento por defecto de Postgres (read committed) alcanza porque el índice único ya serializa inserciones de la misma convocatoria por voluntarios distintos uno a la vez a nivel de fila, no de tabla — si en pruebas de carga se detecta una condición de carrera real, se puede subir a `SELECT ... FOR UPDATE` sobre la convocatoria.
+- **[Riesgo]** Una convocatoria problemática sigue visible hasta que el administrador revisa sus denuncias → **[Mitigación]** solo publican organizaciones piloto dadas de alta por el administrador, y la meta de revisión de denuncias es de 48 horas.
+- **[Riesgo]** Denuncias malintencionadas → **[Mitigación]** una denuncia por voluntario y convocatoria, y la decisión final siempre es humana.
 
 ## Migration Plan
 

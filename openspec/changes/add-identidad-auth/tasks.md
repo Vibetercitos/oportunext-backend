@@ -1,52 +1,67 @@
 # Tasks
 
-## 1. Dominio y puertos
+## 1. Módulo compartido de seguridad
 
-- [ ] 1.1 Crear entidades de dominio `User` y `Organization` (sin decoradores de NestJS/TypeORM) y verificar que compilan sin importar nada de `@nestjs/*` ni `typeorm`
-- [ ] 1.2 Definir los puertos `PasswordHasherPort`, `TokenServicePort` (firmar/verificar access token), `RefreshTokenRepositoryPort`, `AccountActionTokenRepositoryPort` y `MailSenderPort` como interfaces de dominio, y verificar que los casos de uso del punto 2 solo dependen de estas interfaces
+- [x] 1.1 `SecurityModule` con guard global de autenticación (privado por defecto), decorador `@Public()`, guard y decorador `@Roles(...)`, y adaptador que convierte el token en un `Actor { userId, role, orgId }`; marcar `@Public()` el endpoint de estado del servicio, y verificar con tests e2e "Endpoint protegido sin token", "Endpoint público sin token", "Acceso autorizado" y "Acceso no autorizado por rol"
+- [x] 1.2 Límite de intentos (`@nestjs/throttler`) en los endpoints marcados "limitado" en el contrato, con los valores iniciales del design configurables por variables de entorno, y verificar con test e2e "Ráfaga de intentos de login" (responde 429 con `TOO_MANY_REQUESTS` y `Retry-After`)
+- [x] 1.3 Filtro global de errores con el formato `{ statusCode, code, message, fields? }` y validación global con Zod (`StandardSchemaValidationPipe` de Nest 12) que responde `VALIDATION_ERROR` con los campos rechazados, y verificar con tests e2e "Error de validación" y "Error inesperado" (500 sin traza)
+- [x] 1.4 CORS limitado a `CORS_ORIGIN` y permitiendo `Authorization`, y verificar con test e2e que una petición desde otro origen no recibe encabezados CORS
+- [x] 1.5 Variables nuevas en `.env.example` y validación al arrancar (`JWT_SECRET`, `CONSENT_VERSION`, `FRONTEND_URL`, `CORS_ORIGIN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SMTP_*`, `MAIL_FROM` y límites de intentos), y verificar que la aplicación no arranca si falta `JWT_SECRET`
 
-## 2. Casos de uso (con tests de dominio)
+## 2. Dominio y puertos
 
-- [ ] 2.1 Caso de uso "Registrar voluntario" (valida consentimiento, correo único, hashea contraseña) y verificar con tests unitarios los escenarios "registro exitoso", "correo ya registrado", "sin aceptar consentimiento" del spec `identidad`
-- [ ] 2.2 Caso de uso "Crear cuenta de gestor/administrador" (sin contraseña, dispara token de set-password) y verificar con test unitario el escenario "Administrador crea un gestor"
-- [ ] 2.3 Caso de uso "Login" (valida credenciales, cuenta activa, emite access + refresh token) y verificar con tests unitarios "login exitoso", "credenciales inválidas", "cuenta desactivada"
-- [ ] 2.4 Caso de uso "Set password" (consume token de un solo uso, define contraseña) y verificar con tests unitarios "primera definición de contraseña", "enlace expirado o ya usado"
-- [ ] 2.5 Caso de uso "Forgot password" + "Reset password" (emite token de recuperación, luego lo consume y revoca refresh tokens activos) y verificar con tests unitarios los 3 escenarios del spec
-- [ ] 2.6 Caso de uso "Refresh token" (valida token no revocado/expirado, emite nuevo access token) y verificar con tests unitarios "refresh exitoso", "refresh token revocado o expirado"
-- [ ] 2.7 Caso de uso "Logout" (revoca el refresh token usado) y caso de uso "Revocar sesiones de una cuenta" (usado por Set 2.3 cuenta desactivada e Identidad/F14) y verificar con tests unitarios ambos escenarios del spec
+- [x] 2.1 Entidades de dominio `User` y `Organization` y value objects `Email` (normaliza) y `Password` (política de 10 caracteres a 72 bytes), sin imports de `@nestjs/*` ni `typeorm` y en archivos sin sufijo `.entity.ts`, y verificar con tests unitarios "Contraseña demasiado corta" y "Mismo correo con distinta escritura"
+- [x] 2.2 Puertos como clases abstractas en `application/ports`: `UserRepositoryPort`, `OrganizationRepositoryPort`, `RefreshTokenRepositoryPort`, `AccountActionTokenRepositoryPort`, `PasswordHasherPort`, `TokenServicePort` y `MailSenderPort`
 
-## 3. Persistencia (TypeORM)
+## 3. Casos de uso de `identidad` (con tests de dominio)
 
-- [ ] 3.1 Entidades TypeORM `UserOrmEntity`, `OrganizationOrmEntity`, `RefreshTokenOrmEntity`, `AccountActionTokenOrmEntity` (`type`: `set_password` | `password_reset`) implementando los puertos de persistencia del punto 1.2
-- [ ] 3.2 Migración TypeORM para las 4 tablas nuevas (`npm run migration:generate -- src/migrations/AddIdentidad`) y verificar con `npm run migration:run` + `npm run migration:revert` que aplica y revierte limpio contra Postgres local
+- [x] 3.1 "Registrar voluntario" (versión vigente del consentimiento, correo normalizado y único, política de contraseña, sin emitir tokens) y verificar con tests unitarios "Registro exitoso", "Correo ya registrado", "Registro sin aceptar el consentimiento" y "Versión del consentimiento que no es la vigente"
+- [x] 3.2 "Iniciar sesión" (cuenta y organización activas, cuenta sin contraseña rechazada igual que credenciales inválidas, tiempo constante si el correo no existe, emite access y refresh token y devuelve `SessionUser`) y verificar con tests unitarios los 4 escenarios de "Inicio de sesión" y "Token de un gestor"
+- [x] 3.3 "Renovar sesión" (rotación en la misma familia, vuelve a leer rol, organización y estado, margen de 30 segundos, reuso fuera del margen revoca todas las sesiones) y verificar con tests unitarios los 3 escenarios de "Renovación de sesión con rotación" y los 2 de "Reuso de un refresh token reemplazado"
+- [x] 3.4 "Cerrar sesión" a partir del refresh token, sin access token e idempotente, y verificar con tests unitarios los 4 escenarios de "Cierre de sesión"
+- [x] 3.5 "Consultar sesión actual" y verificar con tests unitarios "Consulta de un gestor" y "Consulta de un voluntario"
+- [x] 3.6 "Verificar enlace" (vigente, sin usar y del tipo indicado, sin consumirlo) y verificar con tests unitarios "Enlace vigente" y "Enlace no válido"
+- [x] 3.7 "Definir primera contraseña" (enlace `set_password` de 72 horas, un solo uso) y verificar con tests unitarios "Definir la primera contraseña" y "Enlace vencido o ya usado"
+- [x] 3.8 "Solicitar recuperación" y "Restablecer contraseña" (enlace `password_reset` de 30 minutos, respuesta uniforme, revoca todas las sesiones, sirve a cuentas sin contraseña) y verificar con tests unitarios los 4 escenarios de "Recuperación de contraseña"
+- [x] 3.9 "Listar cuentas" (paginado, filtro por rol, sin administradores) y "Activar/desactivar cuenta" (desactivar revoca sesiones, 404 si no existe o es administrador) y verificar con tests unitarios los escenarios de "Gestión de cuentas por el administrador"
+- [x] 3.10 "Crear primer administrador" (idempotente) y verificar con tests unitarios "Despliegue inicial" y "Semilla repetida"
 
-## 4. Adaptadores de salida
+## 4. Casos de uso de `organizaciones` (con tests de dominio)
 
-- [ ] 4.1 `BcryptPasswordHasher` (cost factor 12) implementando `PasswordHasherPort` y verificar con test unitario que hash/verify son consistentes y que un hash no es reversible a texto plano en el test
-- [ ] 4.2 `JwtTokenService` implementando `TokenServicePort` (firma HS256, TTL 15 min, secreto desde `ConfigService`) y verificar con test unitario la emisión/verificación y el rechazo de un token expirado o con firma inválida
-- [ ] 4.3 Adaptador de envío de correo para set-password y forgot-password (reutilizando el proveedor de correo ya previsto en la arquitectura del MVP 1) y verificar con test unitario que arma el enlace correcto por tipo de token
+- [x] 4.1 "Dar de alta organización con su gestor" (nombre y correo del gestor, atómico, envía el enlace de primera contraseña después de confirmar la transacción) y verificar con tests unitarios "Alta exitosa" y "Correo del gestor ya registrado"
+- [x] 4.2 "Listar organizaciones" (paginado) y "Activar/desactivar organización" (desactivar revoca las sesiones de sus gestores en la misma transacción, 404 si no existe) y verificar con tests unitarios "Listar organizaciones", "Desactivar una organización con un gestor conectado", "Reactivar una organización" y "Organización inexistente"
 
-## 5. Adaptadores de entrada (HTTP)
+## 5. Persistencia (TypeORM)
 
-- [ ] 5.1 `AuthController`: `POST /auth/registro`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/logout`, `POST /auth/set-password`, `POST /auth/forgot-password`, `POST /auth/reset-password`, conectados a los casos de uso del punto 2
-- [ ] 5.2 Guard de autenticación (verifica access token) + decorator `@Roles(...)` + guard de autorización por rol, reutilizable por los módulos futuros, y verificar con tests e2e los escenarios "acceso autorizado", "acceso no autorizado por rol", "petición sin token o con token inválido"
-- [ ] 5.3 Rate limiting (NestJS Throttler) en `login`, `forgot-password` y `set-password`/`reset-password`, y verificar con test e2e que una ráfaga de intentos por encima del límite responde 429
+- [x] 5.1 Modelos ORM en archivos `*.orm.entity.ts` y repositorios adaptadores (`TypeOrmUserRepository`, etc.) con mappers dominio ↔ persistencia que implementan los puertos del punto 2.2; la entidad ORM no implementa el puerto
+- [x] 5.2 Migración `AddIdentity` para `users` (con `consent_accepted_at` y `consent_version`), `organizations`, `refresh_tokens` (con `family_id` y `replaced_at`) y `account_action_tokens` (`npm run migration:generate -- src/migrations/AddIdentity`), y verificar que `npm run migration:run` y `npm run migration:revert` aplican y revierten limpio contra Postgres local
 
-## 6. Panel de administración (organizaciones y usuarios)
+## 6. Adaptadores de salida
 
-- [ ] 6.1 Caso de uso "Dar de alta organización piloto y gestor" y verificar con test unitario el escenario "Alta de organización y gestor"
-- [ ] 6.2 Casos de uso "Listar organizaciones", "Activar/desactivar organización" y verificar con tests unitarios los 3 escenarios del requirement "Panel de administración — organizaciones"
-- [ ] 6.3 Casos de uso "Listar usuarios", "Activar/desactivar usuario" y verificar con tests unitarios los 2 escenarios del requirement "Panel de administración — usuarios"
-- [ ] 6.4 `AdminController`: `POST /admin/organizaciones`, `GET /admin/organizaciones`, `PATCH /admin/organizaciones/:id/estado`, `GET /admin/usuarios`, `PATCH /admin/usuarios/:id/estado`, protegidos con el guard de roles (solo `administrador`) y verificar con test e2e el escenario "Acceso denegado a otro rol"
+- [x] 6.1 `BcryptPasswordHasher` con `bcryptjs` (costo 12, comparación contra un hash ficticio) y verificar con test unitario que hash y verificación son consistentes
+- [x] 6.2 `JwtTokenService` (HS256 fijo, 15 minutos, `sub`, `role` y `orgId`, secreto desde `ConfigService`) y verificar con test unitario la emisión, la verificación y el rechazo de un token expirado, con firma inválida o con otro algoritmo
+- [x] 6.3 `SmtpMailSender` (nodemailer) para los enlaces de primera contraseña (72 horas) y de recuperación (30 minutos), con el token en el fragmento (`${FRONTEND_URL}/set-password#token=...` y `/reset-password#token=...`), y Mailpit en `docker-compose.dev.yml`; verificar con test unitario que arma el enlace correcto según el tipo y, a mano, que el correo llega a Mailpit
 
-## 7. Verificación de extremo a extremo
+## 7. Adaptadores de entrada (HTTP)
 
-- [ ] 7.1 Test e2e del flujo completo: registro de voluntario → login → refresh → logout → el refresh token ya no sirve, y verificar que pasa en CI (`npm run test:e2e`)
-- [ ] 7.2 Test e2e del flujo de cuenta creada por admin: crear gestor → set password con el enlace → login, y verificar que pasa en CI
-- [ ] 7.3 Test e2e del flujo de recuperación: forgot-password → reset-password → login con la nueva contraseña → el refresh token emitido antes del reset ya no sirve, y verificar que pasa en CI
-- [ ] 7.4 Test e2e del flujo de admin: dar de alta organización y gestor → desactivar la organización → el gestor no puede iniciar sesión, y verificar que pasa en CI
+- [x] 7.1 `AuthController` con los endpoints `/auth/*` de la tabla "Contrato de la API" (cuerpos, códigos de éxito y códigos de error), todos públicos salvo `GET /auth/me`, y verificar con tests e2e que cada endpoint responde los códigos de la tabla
+- [x] 7.2 `AdminController` (solo `admin`) con los endpoints `/admin/*` de la tabla, y verificar con tests e2e la paginación y "Acceso de otro rol" de ambas capabilities
+
+## 8. Semilla del primer administrador
+
+- [x] 8.1 Comando `npm run seed:admin` (lee `ADMIN_EMAIL` y `ADMIN_PASSWORD`), agregarlo al flujo de despliegue de `CI_CD.md` después de las migraciones, y verificar que ejecutarlo dos veces no crea un segundo administrador
+
+## 9. Verificación de extremo a extremo
+
+- [x] 9.1 Test e2e: registro → login → `GET /auth/me` → refresh (rotación) → logout → el refresh token ya no sirve, y verificar que pasa en CI (`npm run test:e2e`)
+- [x] 9.2 Test e2e: reuso de un refresh token reemplazado dentro del margen no revoca la sesión, y fuera del margen revoca todas las sesiones, y verificar que pasa en CI
+- [x] 9.3 Test e2e: alta de organización con gestor → definir primera contraseña → login del gestor con `orgId` en el token, y verificar que pasa en CI
+- [x] 9.4 Test e2e: solicitar recuperación → restablecer contraseña → login con la nueva contraseña → el refresh token anterior ya no sirve, y verificar que pasa en CI
+- [x] 9.5 Test e2e: desactivar una organización → su gestor con sesión abierta no puede renovar ni iniciar sesión, y verificar que pasa en CI
 
 ## Workflow follow-up
 
-- Archivar el change (`/opsx:archive` o `openspec archive add-identidad-auth`) una vez revisado y mergeado, para que `identidad` quede en `openspec/specs/` como la spec principal.
-- Proponer el change equivalente en `oportunext-frontend` (`autenticacion`) consumiendo estos endpoints.
+- Proponer `add-auditoria` (registro de quién y cuándo de activaciones, desactivaciones y bajas, ADR-016), compartido con `postulaciones` y `moderacion`.
+- Archivar el change (`/opsx:archive`) una vez revisado y mergeado, para que `identidad` y `organizaciones` queden en `openspec/specs/`.
+- En `oportunext-frontend`, `autenticacion` consume `identidad` y `panel-admin` consume `identidad` y `organizaciones`. Cualquier cambio a la tabla "Contrato de la API" se avisa al frontend para actualizar sus handlers de MSW.
+- Elegir el proveedor SMTP de producción y cargar sus secretos en el environment `production` antes del primer despliegue.

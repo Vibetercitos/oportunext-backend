@@ -42,7 +42,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version-file: .nvmrc
           cache: 'npm'
 
       - name: Install dependencies
@@ -50,6 +50,12 @@ jobs:
 
       - name: Run pending migrations against production DB
         run: npm run migration:run
+
+      - name: Create the first admin if none exists
+        run: npm run seed:admin
+        env:
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
 
   deploy:
     needs: migrate
