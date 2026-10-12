@@ -72,7 +72,7 @@ Las imágenes se guardan en la tabla `opportunity_images` (tipo `cover` o `galle
 Las respuestas incluyen `organization: { id, name }`, leído con un JOIN de solo lectura sobre `organizations` en el adaptador de consulta (ADR-005).
 
 ### División territorial desde `ubigeo-peru-aumentado`
-Una migración de datos inserta los 25 departamentos, 196 provincias y 1893 distritos del repositorio `jmcastagnetto/ubigeo-peru-aumentado` (licencia MIT; atribución en el encabezado de la migración), con nombres en formato título y el punto central de cada distrito. Los 19 distritos sin coordenadas usan el punto central de su provincia.
+Una migración de datos inserta los 25 departamentos, 196 provincias y 1892 distritos del repositorio `jmcastagnetto/ubigeo-peru-aumentado` (licencia MIT; atribución en el encabezado de la migración), con nombres en formato título y el punto central de cada distrito. Los 18 distritos sin coordenadas usan el punto central de su provincia. El distrito de San Antonio (Mariscal Nieto, Moquegua) no tiene código INEI en la fuente y queda fuera hasta tener uno confiable.
 
 ### Contrato de la API
 Mismas convenciones que `identidad` (JSON en camelCase, errores `{ statusCode, code, message, fields? }`, listados `{ items, total, page, pageSize }`). Fechas como `YYYY-MM-DD`.

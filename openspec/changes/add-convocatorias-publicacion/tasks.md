@@ -2,9 +2,9 @@
 
 ## 1. División territorial (módulo `location`)
 
-- [ ] 1.1 Migración de datos `AddLocations` con los departamentos, provincias y distritos de `ubigeo-peru-aumentado` (MIT, con atribución) y el punto central de cada distrito, y verificar que `npm run migration:run` y `npm run migration:revert` aplican y revierten limpio, con 25, 196 y 1893 filas
-- [ ] 1.2 Dominio, `LocationRepositoryPort` y `LocationPort` público (distrito por código o por nombres, con el punto central de su provincia cuando no tiene uno propio), y verificar con test unitario "Distrito sin coordenadas propias"
-- [ ] 1.3 `LocationController` con los endpoints `/locations/*` del contrato, y verificar con tests e2e "Provincias de un departamento" y "Departamento o provincia inexistente"
+- [x] 1.1 Migración de datos `AddLocations` con los departamentos, provincias y distritos de `ubigeo-peru-aumentado` (MIT, con atribución) y el punto central de cada distrito, y verificar que `npm run migration:run` y `npm run migration:revert` aplican y revierten limpio, con 25, 196 y 1892 filas
+- [x] 1.2 Dominio, `LocationRepositoryPort` y `LocationPort` público (distrito por código o por nombres, con el punto central de su provincia cuando no tiene uno propio), y verificar con test unitario "Distrito sin coordenadas propias"
+- [x] 1.3 `LocationController` con los endpoints `/locations/*` del contrato, y verificar con tests e2e "Provincias de un departamento" y "Departamento o provincia inexistente"
 
 ## 2. Dominio y puertos de `opportunity`
 
