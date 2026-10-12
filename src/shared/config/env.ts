@@ -8,6 +8,11 @@ const booleanString = z
 const positiveInt = (fallback: number) =>
   z.coerce.number().int().positive().default(fallback);
 
+const optionalNonEmpty = z
+  .string()
+  .optional()
+  .transform((value) => (value && value.trim().length > 0 ? value : undefined));
+
 export const envSchema = z.object({
   NODE_ENV: z
     .enum(['development', 'test', 'production'])
@@ -44,6 +49,12 @@ export const envSchema = z.object({
   THROTTLE_FORGOT_PASSWORD_TTL_SECONDS: positiveInt(900),
   THROTTLE_PASSWORD_LINK_LIMIT: positiveInt(10),
   THROTTLE_PASSWORD_LINK_TTL_SECONDS: positiveInt(60),
+
+  PROFILE_STORAGE_DRIVER: z.enum(['memory', 's3']).default('memory'),
+  AWS_REGION: optionalNonEmpty,
+  AWS_ACCESS_KEY_ID: optionalNonEmpty,
+  AWS_SECRET_ACCESS_KEY: optionalNonEmpty,
+  AWS_S3_PROFILE_BUCKET: optionalNonEmpty,
 });
 
 export type Env = z.infer<typeof envSchema>;
