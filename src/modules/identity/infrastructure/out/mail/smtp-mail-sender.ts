@@ -64,6 +64,28 @@ export class SmtpMailSender extends MailSenderPort {
     return this.send(to, token, PASSWORD_RESET);
   }
 
+  async sendNotificationEmail(
+    to: string,
+    subject: string,
+    text: string,
+  ): Promise<void> {
+    try {
+      await this.transporter.sendMail({
+        from: this.from,
+        to,
+        subject,
+        text,
+        html: `<p>${text}</p>`,
+      });
+    } catch (error) {
+      this.logger.error(
+        'Could not send the notification email',
+        error instanceof Error ? error.stack : String(error),
+      );
+      throw error;
+    }
+  }
+
   private async send(
     to: string,
     token: string,

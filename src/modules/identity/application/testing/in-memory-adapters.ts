@@ -310,6 +310,8 @@ export class FakeMailSender extends MailSenderPort {
     if (this.failing) throw new Error('SMTP down');
   }
 
+  async sendNotificationEmail(): Promise<void> {}
+
   lastTo(to: string): SentMail | undefined {
     return this.sent.filter((mail) => mail.to === to).at(-1);
   }

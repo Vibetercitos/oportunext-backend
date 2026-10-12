@@ -26,6 +26,15 @@ El orden es: insertar en `notificaciones_enviadas` (falla si ya existe) → reci
 
 **Por qué:** si fuera al revés (enviar primero, registrar después), un fallo justo después de enviar pero antes de registrar causaría un reenvío en el reintento — exactamente el bug que el requirement prohíbe. Insertar primero puede, en el peor caso, registrar un envío que después falla al mandarse (no se reintentaría), lo cual es el trade-off más seguro entre "duplicar" y "no reintentar un fallo real".
 
+### Contrato de la API / Eventos
+Esta sección es la fuente de verdad del contrato de eventos consumidos por `notificaciones`.
+
+**Evento Consumido:** `PostulacionCambioEstado` (`application.status_changed`)
+
+| Evento / Acción | Origen | Payload | Resultado | Idempotency Key |
+|---|---|---|---|---|
+| `application.status_changed` | `ApplicationModule` | `{ applicationId, opportunityId, volunteerId, previousStatus, newStatus, changedAt }` | Envío de correo al voluntario con el nuevo estado | `sha256(applicationId + ':' + newStatus)` |
+
 ## Riesgos / Trade-offs
 
 - **[Riesgo]** Con el orden elegido (insertar antes de enviar), si el envío de correo falla después de insertar la fila de idempotencia, ese correo nunca se reintenta → **[Mitigación]** aceptado para el MVP 1: es preferible nunca duplicar un correo a arriesgar duplicarlo; se puede revisar si en producción se detectan fallos de envío frecuentes (ej. agregando un estado `fallido` reintentable manualmente).

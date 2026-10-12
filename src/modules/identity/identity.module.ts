@@ -175,5 +175,6 @@ const clock = Clock;
       clock,
     ]),
   ],
+  exports: [UserRepositoryPort, MailSenderPort],
 })
 export class IdentityModule {}
