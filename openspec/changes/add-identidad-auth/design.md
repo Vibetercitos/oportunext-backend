@@ -2,7 +2,7 @@
 
 ## Context
 
-Primer módulo de dominio del backend (Iteración 0). No hay nada de lo que depender todavía dentro del proyecto, pero sí hay decisiones de arquitectura ya tomadas que este módulo debe respetar: hexagonal estricta (dominio sin NestJS/TypeORM), `synchronize` siempre desactivado (toda tabla nueva va por migración), y Redis reservado solo para la cola de notificaciones de BullMQ (ver `mvp.md`) — no asumir que está libre para otros usos como cache de sesión.
+Primer módulo de dominio del backend (Iteración 0). No hay nada de lo que depender todavía dentro del proyecto, pero sí hay decisiones de arquitectura ya tomadas que este módulo debe respetar: hexagonal estricta (dominio sin NestJS/TypeORM), `synchronize` siempre desactivado (toda tabla nueva va por migración), y Redis reservado solo para la cola de notificaciones de BullMQ (sección 6 de `mvp1-alcance-y-flujos.md`) — no asumir que está libre para otros usos como cache de sesión.
 
 ## Goals / Non-Goals
 
@@ -22,7 +22,7 @@ Access token: JWT firmado (HS256), payload mínimo (`sub`, `role`, `exp`), TTL c
 
 **Por qué:** el access token corto y stateless evita tener que consultar la base de datos en cada petición protegida (el guard solo verifica la firma). El refresh token sí necesita ser revocable (logout, desactivación de cuenta, reset de contraseña), así que vive en Postgres en vez de ser un JWT — un JWT de refresh no se puede invalidar sin mantener igual una lista de revocados.
 
-**Alternativa descartada:** refresh token también como JWT con blacklist en Redis. Se descarta para el MVP 1 porque Redis está reservado para la cola de notificaciones (decisión ya tomada en `mvp.md`) y sumar otro uso ahí es una decisión de infraestructura que no corresponde a este change. Postgres ya es la base de datos del proyecto; una tabla más con un índice por `tokenHash` es más que suficiente a la escala del piloto (≤100 voluntarios + pocas organizaciones).
+**Alternativa descartada:** refresh token también como JWT con blacklist en Redis. Se descarta para el MVP 1 porque `mvp1-alcance-y-flujos.md` (sección 6, "Impacto en la arquitectura") ya fija que Redis es "solo la cola de notificaciones", y sumarle otro uso es una decisión de infraestructura que no corresponde a este change. Postgres ya es la base de datos del proyecto; una tabla más con un índice por `tokenHash` es más que suficiente a la escala de un piloto con un número acotado de organizaciones piloto y sus voluntarios (ver roles en la sección 2 del mismo documento).
 
 ### La "blacklist" es la tabla de refresh tokens revocados, no una blacklist de access tokens
 "Logout" y "desactivar cuenta" revocan el refresh token (`revokedAt` seteado); no implementan una blacklist de access tokens en tiempo real.
