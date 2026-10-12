@@ -103,7 +103,12 @@ const clock = Clock;
       inject: [ConfigService],
     },
     { provide: tokens, useClass: JwtTokenService },
-    { provide: mailer, useClass: SmtpMailSender },
+    {
+      provide: mailer,
+      useFactory: (config: ConfigService<Env, true>) =>
+        new SmtpMailSender(config),
+      inject: [ConfigService],
+    },
 
     // Application services and use cases.
     useCase(SessionIssuer, [refreshTokens, tokens, clock]),
