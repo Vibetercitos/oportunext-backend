@@ -105,3 +105,43 @@ El sistema SHALL permitir cerrar sesión revocando el refresh token usado, de fo
 #### Scenario: Desactivación de cuenta revoca sus sesiones
 - **WHEN** el administrador desactiva una cuenta
 - **THEN** el sistema revoca los refresh tokens activos de esa cuenta, de forma que no pueda renovar su sesión aunque el access token todavía no haya expirado
+
+### Requirement: Alta de una organización piloto
+El sistema SHALL permitir que un administrador dé de alta una organización piloto junto con la cuenta de su gestor.
+
+#### Scenario: Alta de organización y gestor
+- **WHEN** un administrador da de alta una organización piloto y los datos de su gestor
+- **THEN** el sistema crea la organización activa y la cuenta del gestor sin contraseña, disparando el flujo de set password
+
+### Requirement: Panel de administración — organizaciones
+El sistema SHALL permitir que el administrador liste las organizaciones con su estado y sus gestores, y SHALL permitir activar o desactivar una organización. Una organización desactivada no puede publicar convocatorias nuevas ni sus gestores iniciar sesión, y sus convocatorias publicadas dejan de ser visibles mientras esté desactivada.
+
+#### Scenario: Listar organizaciones
+- **WHEN** un administrador pide la lista de organizaciones
+- **THEN** el sistema la devuelve con el estado de cada una y sus gestores
+
+#### Scenario: Desactivar una organización
+- **WHEN** el administrador desactiva una organización
+- **THEN** sus gestores no pueden iniciar sesión y sus convocatorias publicadas dejan de ser visibles en búsqueda, mapa y "cerca de mí"
+
+#### Scenario: Reactivar una organización
+- **WHEN** el administrador reactiva una organización desactivada
+- **THEN** sus gestores vuelven a poder iniciar sesión y sus convocatorias publicadas vuelven a ser visibles
+
+### Requirement: Panel de administración — usuarios
+El sistema SHALL permitir que el administrador liste los usuarios (voluntarios y gestores) con su estado, y SHALL permitir activar o desactivar una cuenta.
+
+#### Scenario: Listar usuarios
+- **WHEN** un administrador pide la lista de usuarios
+- **THEN** el sistema la devuelve con el estado de cada uno
+
+#### Scenario: Desactivar un usuario
+- **WHEN** el administrador desactiva la cuenta de un usuario
+- **THEN** ese usuario no puede iniciar sesión hasta ser reactivado
+
+### Requirement: Acceso al panel de administración restringido al rol administrador
+El sistema SHALL denegar el acceso a las operaciones del panel de administración (organizaciones, usuarios) a cualquier usuario que no tenga el rol `administrador`.
+
+#### Scenario: Acceso denegado a otro rol
+- **WHEN** un voluntario o gestor intenta usar una operación del panel de administración
+- **THEN** el sistema deniega el acceso

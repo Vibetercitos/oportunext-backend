@@ -32,11 +32,19 @@
 - [ ] 5.2 Guard de autenticación (verifica access token) + decorator `@Roles(...)` + guard de autorización por rol, reutilizable por los módulos futuros, y verificar con tests e2e los escenarios "acceso autorizado", "acceso no autorizado por rol", "petición sin token o con token inválido"
 - [ ] 5.3 Rate limiting (NestJS Throttler) en `login`, `forgot-password` y `set-password`/`reset-password`, y verificar con test e2e que una ráfaga de intentos por encima del límite responde 429
 
-## 6. Verificación de extremo a extremo
+## 6. Panel de administración (organizaciones y usuarios)
 
-- [ ] 6.1 Test e2e del flujo completo: registro de voluntario → login → refresh → logout → el refresh token ya no sirve, y verificar que pasa en CI (`npm run test:e2e`)
-- [ ] 6.2 Test e2e del flujo de cuenta creada por admin: crear gestor → set password con el enlace → login, y verificar que pasa en CI
-- [ ] 6.3 Test e2e del flujo de recuperación: forgot-password → reset-password → login con la nueva contraseña → el refresh token emitido antes del reset ya no sirve, y verificar que pasa en CI
+- [ ] 6.1 Caso de uso "Dar de alta organización piloto y gestor" y verificar con test unitario el escenario "Alta de organización y gestor"
+- [ ] 6.2 Casos de uso "Listar organizaciones", "Activar/desactivar organización" y verificar con tests unitarios los 3 escenarios del requirement "Panel de administración — organizaciones"
+- [ ] 6.3 Casos de uso "Listar usuarios", "Activar/desactivar usuario" y verificar con tests unitarios los 2 escenarios del requirement "Panel de administración — usuarios"
+- [ ] 6.4 `AdminController`: `POST /admin/organizaciones`, `GET /admin/organizaciones`, `PATCH /admin/organizaciones/:id/estado`, `GET /admin/usuarios`, `PATCH /admin/usuarios/:id/estado`, protegidos con el guard de roles (solo `administrador`) y verificar con test e2e el escenario "Acceso denegado a otro rol"
+
+## 7. Verificación de extremo a extremo
+
+- [ ] 7.1 Test e2e del flujo completo: registro de voluntario → login → refresh → logout → el refresh token ya no sirve, y verificar que pasa en CI (`npm run test:e2e`)
+- [ ] 7.2 Test e2e del flujo de cuenta creada por admin: crear gestor → set password con el enlace → login, y verificar que pasa en CI
+- [ ] 7.3 Test e2e del flujo de recuperación: forgot-password → reset-password → login con la nueva contraseña → el refresh token emitido antes del reset ya no sirve, y verificar que pasa en CI
+- [ ] 7.4 Test e2e del flujo de admin: dar de alta organización y gestor → desactivar la organización → el gestor no puede iniciar sesión, y verificar que pasa en CI
 
 ## Workflow follow-up
 

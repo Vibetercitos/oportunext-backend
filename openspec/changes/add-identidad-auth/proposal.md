@@ -14,11 +14,15 @@ OportuNext tiene 3 roles (voluntario, gestor, administrador) que necesitan regis
 - Refresh token: renovar el access token sin pedir credenciales de nuevo.
 - Logout con blacklist de tokens: invalidar un refresh token (y opcionalmente el access token vigente) antes de su expiración natural.
 - Activación/desactivación de cuentas por el administrador (F14) se apoya en este módulo: una cuenta desactivada no puede completar login ni refrescar su token.
+- Alta de organización piloto y su gestor por el administrador (A1).
+- Panel de administración — organizaciones: listar, activar/desactivar (F14).
+- Panel de administración — usuarios: listar, activar/desactivar (F14).
+- Acceso al panel de administración restringido al rol `administrador`.
 
 ## Capabilities
 
 ### New Capabilities
-- `identidad`: registro, login, roles, set password, forgot password, refresh token y blacklist (logout/revocación) para los 3 roles de OportuNext.
+- `identidad`: registro, login, roles, set password, forgot password, refresh token, blacklist (logout/revocación), y el panel de administración de organizaciones y usuarios (F14), para los 3 roles de OportuNext.
 
 ### Modified Capabilities
 (ninguna — es la primera capability del proyecto)

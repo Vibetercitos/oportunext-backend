@@ -46,6 +46,11 @@ Una sola tabla `account_action_tokens` (`userId`, `tokenHash`, `type`: `set_pass
 
 **Por qué:** el MVP 1 no tiene roles dinámicos ni un usuario con más de un rol — una tabla de roles/permisos sería una abstracción sin caso de uso real todavía.
 
+### Estado activo/inactivo como columna booleana en usuario y organización
+`isActive: boolean` en `User` y en `Organization`, en vez de un historial de estados.
+
+**Por qué:** el requirement solo pide poder activar/desactivar (reversible, sin flujo de aprobación de varios pasos — ver `mvp1-alcance-y-flujos.md` sección 3.4). Un booleano es suficiente; un historial de cambios de estado sería trazabilidad adicional no pedida por el spec para el MVP 1 (se puede cubrir después con un log de auditoría genérico, igual que el acceso a CVs).
+
 ## Riesgos / Trade-offs
 
 - **[Riesgo]** Fuerza bruta sobre login y forgot-password → **[Mitigación]** rate limiting por IP/cuenta en esos endpoints (NestJS Throttler), fuera del detalle de este spec pero a incluir en tasks.
