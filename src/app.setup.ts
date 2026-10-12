@@ -14,7 +14,7 @@ export function configureApp(app: NestExpressApplication): void {
       .get('CORS_ORIGIN', { infer: true })
       .split(',')
       .map((origin) => origin.trim()),
-    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     exposedHeaders: ['Retry-After'],
     credentials: false,
