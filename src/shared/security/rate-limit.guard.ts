@@ -1,9 +1,12 @@
-import { type ExecutionContext, Injectable } from '@nestjs/common';
+import { Inject, type ExecutionContext, Injectable } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 import {
   ThrottlerException,
   ThrottlerGuard,
   type ThrottlerLimitDetail,
+  type ThrottlerModuleOptions,
   type ThrottlerRequest,
+  ThrottlerStorage,
 } from '@nestjs/throttler';
 import { RATE_LIMIT_KEY, type RateLimitPolicy } from './decorators.js';
 
@@ -14,6 +17,14 @@ import { RATE_LIMIT_KEY, type RateLimitPolicy } from './decorators.js';
  */
 @Injectable()
 export class RateLimitGuard extends ThrottlerGuard {
+  constructor(
+    @Inject('THROTTLER:MODULE_OPTIONS') options: ThrottlerModuleOptions,
+    @Inject(ThrottlerStorage) storageService: ThrottlerStorage,
+    @Inject(Reflector) reflector: Reflector,
+  ) {
+    super(options, storageService, reflector);
+  }
+
   protected override async shouldSkip(
     context: ExecutionContext,
   ): Promise<boolean> {
