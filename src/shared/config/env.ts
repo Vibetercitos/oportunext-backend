@@ -55,6 +55,10 @@ export const envSchema = z.object({
   AWS_ACCESS_KEY_ID: optionalNonEmpty,
   AWS_SECRET_ACCESS_KEY: optionalNonEmpty,
   AWS_S3_PROFILE_BUCKET: optionalNonEmpty,
+
+  /** First admin, seeded on boot if set and none exists yet (see main.ts). */
+  ADMIN_EMAIL: optionalNonEmpty,
+  ADMIN_PASSWORD: optionalNonEmpty,
 });
 
 export type Env = z.infer<typeof envSchema>;

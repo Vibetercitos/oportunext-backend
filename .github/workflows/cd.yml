@@ -7,7 +7,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: production
+    environment: development
     env:
       RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
     steps:
@@ -17,11 +17,9 @@ jobs:
         run: npm install -g @railway/cli
 
       - name: Deploy to Railway
+        # Migrations (DB_MIGRATIONS_RUN=true) and the first-admin seed
+        # (ADMIN_EMAIL/ADMIN_PASSWORD) both run automatically on container
+        # boot (see app.module.ts / main.ts) — Postgres is only reachable
+        # from inside Railway's private network, not from this runner, so
+        # nothing that touches the database can run as a separate CI step.
         run: railway up --service backend --ci
-
-      - name: Create the first admin if none exists
-        # Runs inside the deployed container (via Railway's SSH gateway), the
-        # only place with access to the private network where Postgres lives
-        # (postgres.railway.internal is not reachable from this runner).
-        # Idempotent: does nothing if an admin already exists.
-        run: railway ssh --service backend -- node dist/modules/identity/infrastructure/in/cli/seed-admin.js
