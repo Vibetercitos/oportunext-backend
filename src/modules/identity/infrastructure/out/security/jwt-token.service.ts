@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import type { AccessTokenPayload } from '../../../../../shared/security/access-token.js';
 import {
@@ -17,7 +17,7 @@ const OPAQUE_TOKEN_BYTES = 32;
  */
 @Injectable()
 export class JwtTokenService extends TokenServicePort {
-  constructor(private readonly jwt: JwtService) {
+  constructor(@Inject(JwtService) private readonly jwt: JwtService) {
     super();
   }
 

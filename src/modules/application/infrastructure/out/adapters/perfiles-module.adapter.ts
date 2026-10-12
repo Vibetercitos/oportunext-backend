@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { ProfileAccessService } from '../../../../profile/application/profile-access.service.js';
 import { ProfileRepositoryPort } from '../../../../profile/application/ports/profile.repository.port.js';
 import type {
@@ -9,7 +9,9 @@ import type {
 @Injectable()
 export class PerfilesModuleAdapter implements PerfilLookupPort {
   constructor(
+    @Inject(ProfileRepositoryPort)
     private readonly profileRepo: ProfileRepositoryPort,
+    @Inject(ProfileAccessService)
     private readonly profileAccess: ProfileAccessService,
   ) {}
 
