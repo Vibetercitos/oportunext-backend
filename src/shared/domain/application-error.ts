@@ -40,3 +40,12 @@ export class NotFoundError extends ApplicationError {
     super(`${resource} not found`);
   }
 }
+
+export class UnauthenticatedError extends ApplicationError {
+  readonly kind = 'unauthenticated';
+  readonly code = 'UNAUTHENTICATED';
+
+  constructor() {
+    super('Unauthorized');
+  }
+}

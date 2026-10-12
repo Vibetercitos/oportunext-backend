@@ -15,21 +15,21 @@
 
 ## 3. Casos de uso de `identidad` (con tests de dominio)
 
-- [ ] 3.1 "Registrar voluntario" (versión vigente del consentimiento, correo normalizado y único, política de contraseña, sin emitir tokens) y verificar con tests unitarios "Registro exitoso", "Correo ya registrado", "Registro sin aceptar el consentimiento" y "Versión del consentimiento que no es la vigente"
-- [ ] 3.2 "Iniciar sesión" (cuenta y organización activas, cuenta sin contraseña rechazada igual que credenciales inválidas, tiempo constante si el correo no existe, emite access y refresh token y devuelve `SessionUser`) y verificar con tests unitarios los 4 escenarios de "Inicio de sesión" y "Token de un gestor"
-- [ ] 3.3 "Renovar sesión" (rotación en la misma familia, vuelve a leer rol, organización y estado, margen de 30 segundos, reuso fuera del margen revoca todas las sesiones) y verificar con tests unitarios los 3 escenarios de "Renovación de sesión con rotación" y los 2 de "Reuso de un refresh token reemplazado"
-- [ ] 3.4 "Cerrar sesión" a partir del refresh token, sin access token e idempotente, y verificar con tests unitarios los 4 escenarios de "Cierre de sesión"
-- [ ] 3.5 "Consultar sesión actual" y verificar con tests unitarios "Consulta de un gestor" y "Consulta de un voluntario"
-- [ ] 3.6 "Verificar enlace" (vigente, sin usar y del tipo indicado, sin consumirlo) y verificar con tests unitarios "Enlace vigente" y "Enlace no válido"
-- [ ] 3.7 "Definir primera contraseña" (enlace `set_password` de 72 horas, un solo uso) y verificar con tests unitarios "Definir la primera contraseña" y "Enlace vencido o ya usado"
-- [ ] 3.8 "Solicitar recuperación" y "Restablecer contraseña" (enlace `password_reset` de 30 minutos, respuesta uniforme, revoca todas las sesiones, sirve a cuentas sin contraseña) y verificar con tests unitarios los 4 escenarios de "Recuperación de contraseña"
-- [ ] 3.9 "Listar cuentas" (paginado, filtro por rol, sin administradores) y "Activar/desactivar cuenta" (desactivar revoca sesiones, 404 si no existe o es administrador) y verificar con tests unitarios los escenarios de "Gestión de cuentas por el administrador"
-- [ ] 3.10 "Crear primer administrador" (idempotente) y verificar con tests unitarios "Despliegue inicial" y "Semilla repetida"
+- [x] 3.1 "Registrar voluntario" (versión vigente del consentimiento, correo normalizado y único, política de contraseña, sin emitir tokens) y verificar con tests unitarios "Registro exitoso", "Correo ya registrado", "Registro sin aceptar el consentimiento" y "Versión del consentimiento que no es la vigente"
+- [x] 3.2 "Iniciar sesión" (cuenta y organización activas, cuenta sin contraseña rechazada igual que credenciales inválidas, tiempo constante si el correo no existe, emite access y refresh token y devuelve `SessionUser`) y verificar con tests unitarios los 4 escenarios de "Inicio de sesión" y "Token de un gestor"
+- [x] 3.3 "Renovar sesión" (rotación en la misma familia, vuelve a leer rol, organización y estado, margen de 30 segundos, reuso fuera del margen revoca todas las sesiones) y verificar con tests unitarios los 3 escenarios de "Renovación de sesión con rotación" y los 2 de "Reuso de un refresh token reemplazado"
+- [x] 3.4 "Cerrar sesión" a partir del refresh token, sin access token e idempotente, y verificar con tests unitarios los 4 escenarios de "Cierre de sesión"
+- [x] 3.5 "Consultar sesión actual" y verificar con tests unitarios "Consulta de un gestor" y "Consulta de un voluntario"
+- [x] 3.6 "Verificar enlace" (vigente, sin usar y del tipo indicado, sin consumirlo) y verificar con tests unitarios "Enlace vigente" y "Enlace no válido"
+- [x] 3.7 "Definir primera contraseña" (enlace `set_password` de 72 horas, un solo uso) y verificar con tests unitarios "Definir la primera contraseña" y "Enlace vencido o ya usado"
+- [x] 3.8 "Solicitar recuperación" y "Restablecer contraseña" (enlace `password_reset` de 30 minutos, respuesta uniforme, revoca todas las sesiones, sirve a cuentas sin contraseña) y verificar con tests unitarios los 4 escenarios de "Recuperación de contraseña"
+- [x] 3.9 "Listar cuentas" (paginado, filtro por rol, sin administradores) y "Activar/desactivar cuenta" (desactivar revoca sesiones, 404 si no existe o es administrador) y verificar con tests unitarios los escenarios de "Gestión de cuentas por el administrador"
+- [x] 3.10 "Crear primer administrador" (idempotente) y verificar con tests unitarios "Despliegue inicial" y "Semilla repetida"
 
 ## 4. Casos de uso de `organizaciones` (con tests de dominio)
 
-- [ ] 4.1 "Dar de alta organización con su gestor" (nombre y correo del gestor, atómico, envía el enlace de primera contraseña después de confirmar la transacción) y verificar con tests unitarios "Alta exitosa" y "Correo del gestor ya registrado"
-- [ ] 4.2 "Listar organizaciones" (paginado) y "Activar/desactivar organización" (desactivar revoca las sesiones de sus gestores en la misma transacción, 404 si no existe) y verificar con tests unitarios "Listar organizaciones", "Desactivar una organización con un gestor conectado", "Reactivar una organización" y "Organización inexistente"
+- [x] 4.1 "Dar de alta organización con su gestor" (nombre y correo del gestor, atómico, envía el enlace de primera contraseña después de confirmar la transacción) y verificar con tests unitarios "Alta exitosa" y "Correo del gestor ya registrado"
+- [x] 4.2 "Listar organizaciones" (paginado) y "Activar/desactivar organización" (desactivar revoca las sesiones de sus gestores en la misma transacción, 404 si no existe) y verificar con tests unitarios "Listar organizaciones", "Desactivar una organización con un gestor conectado", "Reactivar una organización" y "Organización inexistente"
 
 ## 5. Persistencia (TypeORM)
 
