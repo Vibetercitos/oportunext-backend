@@ -21,8 +21,8 @@
 
 ## 4. Persistencia (TypeORM)
 
-- [ ] 4.1 Modelos ORM en `*.orm.entity.ts` y repositorio adaptador con mapper que implementan `OpportunityRepositoryPort` y `OpportunityQueryPort` (JOIN de solo lectura a `organizations`); la entidad ORM no implementa el puerto. Verificar con prueba de integración contra Postgres que el mapper conserva todos los campos y las imágenes
-- [ ] 4.2 Migración `AddOpportunities` (tipos enum, `opportunities`, `opportunity_images`, `geocoding_cache` e índices), y verificar que `npm run migration:run` y `npm run migration:revert` aplican y revierten limpio
+- [x] 4.1 Modelos ORM en `*.orm.entity.ts` y repositorio adaptador con mapper que implementan `OpportunityRepositoryPort` y `OpportunityQueryPort` (JOIN de solo lectura a `organizations`); la entidad ORM no implementa el puerto. Verificar con prueba de integración contra Postgres que el mapper conserva todos los campos y las imágenes
+- [x] 4.2 Migración `AddOpportunities` (tipos enum, `opportunities`, `opportunity_images`, `geocoding_cache` e índices), y verificar que `npm run migration:run` y `npm run migration:revert` aplican y revierten limpio
 
 ## 5. Adaptadores de salida
 

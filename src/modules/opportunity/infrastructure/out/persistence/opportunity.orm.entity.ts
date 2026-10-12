@@ -1,0 +1,207 @@
+import {
+  Column,
+  Entity,
+  Index,
+  JoinColumn,
+  ManyToOne,
+  OneToMany,
+  PrimaryColumn,
+} from 'typeorm';
+import { OrganizationOrmEntity } from '../../../../identity/infrastructure/out/persistence/organization.orm.entity.js';
+import {
+  coordinateTransformer,
+  DistrictOrmEntity,
+} from '../../../../location/infrastructure/out/persistence/location.orm.entity.js';
+import {
+  IMAGE_KINDS,
+  type ImageKind,
+  OPPORTUNITY_CATEGORIES,
+  OPPORTUNITY_MODALITIES,
+  type OpportunityCategory,
+  type OpportunityModality,
+  REMOVAL_ORIGINS,
+  type RemovalOrigin,
+  STORED_STATUSES,
+  type StoredStatus,
+} from '../../../domain/opportunity.js';
+
+const coordinate = (name: string) =>
+  Column({
+    name,
+    type: 'numeric',
+    precision: 9,
+    scale: 6,
+    nullable: true,
+    transformer: coordinateTransformer,
+  });
+
+/**
+ * The relations to `organizations` and `location_districts` only protect
+ * integrity and allow read-only JOINs; this module never writes those tables.
+ */
+@Entity('opportunities')
+@Index('IDX_opportunities_organization_created', [
+  'organizationId',
+  'createdAt',
+])
+@Index('IDX_opportunities_status_end_date', ['status', 'endDate'])
+export class OpportunityOrmEntity {
+  @PrimaryColumn({ type: 'uuid', primaryKeyConstraintName: 'PK_opportunities' })
+  id: string;
+
+  @Column({ name: 'organization_id', type: 'uuid' })
+  organizationId: string;
+
+  @ManyToOne(() => OrganizationOrmEntity, { onDelete: 'RESTRICT' })
+  @JoinColumn({
+    name: 'organization_id',
+    foreignKeyConstraintName: 'FK_opportunities_organization',
+  })
+  organization?: OrganizationOrmEntity;
+
+  @Column({ name: 'created_by', type: 'uuid' })
+  createdBy: string;
+
+  @Column({
+    type: 'enum',
+    enum: STORED_STATUSES,
+    enumName: 'opportunity_status',
+  })
+  status: StoredStatus;
+
+  @Column({ type: 'varchar', length: 120 })
+  title: string;
+
+  @Column({ type: 'varchar', length: 5000, nullable: true })
+  description: string | null;
+
+  @Column({ type: 'varchar', length: 2000, nullable: true })
+  requirements: string | null;
+
+  @Column({
+    type: 'enum',
+    enum: OPPORTUNITY_CATEGORIES,
+    enumName: 'opportunity_category',
+    nullable: true,
+  })
+  category: OpportunityCategory | null;
+
+  @Column({ type: 'jsonb', default: () => "'[]'" })
+  skills: string[];
+
+  @Column({
+    type: 'enum',
+    enum: OPPORTUNITY_MODALITIES,
+    enumName: 'opportunity_modality',
+    nullable: true,
+  })
+  modality: OpportunityModality | null;
+
+  @Column({ type: 'varchar', length: 120, nullable: true })
+  schedule: string | null;
+
+  @Column({ name: 'start_date', type: 'date', nullable: true })
+  startDate: string | null;
+
+  @Column({ name: 'end_date', type: 'date', nullable: true })
+  endDate: string | null;
+
+  @Column({ type: 'smallint', nullable: true })
+  slots: number | null;
+
+  @Column({ name: 'district_code', type: 'char', length: 6, nullable: true })
+  districtCode: string | null;
+
+  @ManyToOne(() => DistrictOrmEntity, { onDelete: 'RESTRICT' })
+  @JoinColumn({
+    name: 'district_code',
+    foreignKeyConstraintName: 'FK_opportunities_district',
+  })
+  district?: DistrictOrmEntity;
+
+  @Column({ type: 'varchar', length: 200, nullable: true })
+  address: string | null;
+
+  @coordinate('latitude')
+  latitude: number | null;
+
+  @coordinate('longitude')
+  longitude: number | null;
+
+  @Column({
+    name: 'removal_reason',
+    type: 'varchar',
+    length: 500,
+    nullable: true,
+  })
+  removalReason: string | null;
+
+  @Column({
+    name: 'removal_origin',
+    type: 'enum',
+    enum: REMOVAL_ORIGINS,
+    enumName: 'opportunity_removal_origin',
+    nullable: true,
+  })
+  removalOrigin: RemovalOrigin | null;
+
+  @Column({ name: 'removed_by', type: 'uuid', nullable: true })
+  removedBy: string | null;
+
+  @Column({ name: 'removed_at', type: 'timestamptz', nullable: true })
+  removedAt: Date | null;
+
+  @Column({ name: 'published_at', type: 'timestamptz', nullable: true })
+  publishedAt: Date | null;
+
+  @Column({ name: 'created_at', type: 'timestamptz' })
+  createdAt: Date;
+
+  @Column({ name: 'updated_at', type: 'timestamptz' })
+  updatedAt: Date;
+
+  @OneToMany(() => OpportunityImageOrmEntity, (image) => image.opportunity)
+  images?: OpportunityImageOrmEntity[];
+}
+
+@Entity('opportunity_images')
+@Index('UQ_opportunity_images_cover', ['opportunityId'], {
+  unique: true,
+  where: `"kind" = 'cover'`,
+})
+export class OpportunityImageOrmEntity {
+  @PrimaryColumn({
+    type: 'uuid',
+    primaryKeyConstraintName: 'PK_opportunity_images',
+  })
+  id: string;
+
+  @Index('IDX_opportunity_images_opportunity')
+  @Column({ name: 'opportunity_id', type: 'uuid' })
+  opportunityId: string;
+
+  @ManyToOne(() => OpportunityOrmEntity, (opportunity) => opportunity.images, {
+    onDelete: 'CASCADE',
+  })
+  @JoinColumn({
+    name: 'opportunity_id',
+    foreignKeyConstraintName: 'FK_opportunity_images_opportunity',
+  })
+  opportunity?: OpportunityOrmEntity;
+
+  @Column({
+    type: 'enum',
+    enum: IMAGE_KINDS,
+    enumName: 'opportunity_image_kind',
+  })
+  kind: ImageKind;
+
+  @Column({ name: 'public_id', type: 'varchar', length: 255 })
+  publicId: string;
+
+  @Column({ type: 'smallint' })
+  position: number;
+
+  @Column({ name: 'created_at', type: 'timestamptz' })
+  createdAt: Date;
+}
