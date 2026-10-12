@@ -22,5 +22,5 @@ El objetivo del MVP 1 es validar que centralizar convocatorias y poder filtrarla
 
 ## Impact
 
-- **Backend**: depende de los datos que crea `convocatorias/publicacion` y, para "cerca de mí" sin permiso del navegador, del distrito guardado en `perfiles`.
+- **Backend**: depende de los datos que crea `convocatorias/publicacion` y, para "cerca de mí" sin permiso del navegador, del distrito guardado en `perfiles`. También lee el estado de la organización (capability `organizaciones`) para excluir las convocatorias de organizaciones desactivadas.
 - Requiere búsqueda full-text y cálculo de distancias en PostgreSQL — proveedor de mapas y extensión de distancia (PostGIS vs. `cube`/`earthdistance`) son decisiones técnicas ya marcadas como pendientes en `mvp1-alcance-y-flujos.md` (sección 6); no bloquean este spec porque son detalle de implementación.

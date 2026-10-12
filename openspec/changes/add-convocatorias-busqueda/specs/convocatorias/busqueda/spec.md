@@ -10,8 +10,19 @@ Dejar que un voluntario encuentre convocatorias publicadas y vigentes por texto,
 El sistema SHALL incluir en la búsqueda, el mapa y "cerca de mí" únicamente convocatorias en estado *publicada* y no vencidas.
 
 #### Scenario: Convocatoria dada de baja o vencida excluida
-- **WHEN** una convocatoria está *dada de baja*, oculta por denuncias o vencida
+- **WHEN** una convocatoria está *dada de baja* o vencida
 - **THEN** no aparece en los resultados de búsqueda, mapa ni "cerca de mí"
+
+### Requirement: Convocatorias de organizaciones desactivadas no son visibles
+El sistema SHALL excluir de la búsqueda, el mapa, "cerca de mí" y el detalle las convocatorias de una organización desactivada, y SHALL volver a incluirlas cuando la organización se reactiva.
+
+#### Scenario: Organización desactivada
+- **WHEN** el administrador desactiva una organización con convocatorias publicadas
+- **THEN** esas convocatorias dejan de aparecer en la búsqueda, el mapa, "cerca de mí" y el detalle
+
+#### Scenario: Organización reactivada
+- **WHEN** el administrador reactiva la organización
+- **THEN** sus convocatorias publicadas y vigentes vuelven a aparecer
 
 ### Requirement: Búsqueda por texto y filtros
 El sistema SHALL permitir buscar convocatorias por texto libre y filtrar por área, modalidad, horario y fecha, combinando varios filtros a la vez.

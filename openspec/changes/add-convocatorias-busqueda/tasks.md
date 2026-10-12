@@ -6,7 +6,7 @@
 
 ## 2. Casos de uso (con tests de dominio)
 
-- [ ] 2.1 Caso de uso "Buscar convocatorias" (texto + filtros de área, modalidad, horario, fecha, solo publicadas y vigentes) y verificar con tests unitarios "búsqueda sin filtros", "varios filtros combinados", "convocatoria dada de baja o vencida excluida"
+- [ ] 2.1 Caso de uso "Buscar convocatorias" (texto + filtros de área, modalidad, horario, fecha, solo publicadas y vigentes) y verificar con tests unitarios "búsqueda sin filtros", "varios filtros combinados", "convocatoria dada de baja o vencida excluida", "organización desactivada" y "organización reactivada"
 - [ ] 2.2 Caso de uso "Filtrar por ubicación" (departamento/provincia/distrito + incluir virtuales) y verificar con tests unitarios "filtro por departamento" y "virtuales excluidas por defecto"
 - [ ] 2.3 Caso de uso "Cerca de mí" (con/sin ubicación del navegador, radio, excluye virtuales) y verificar con tests unitarios los 4 escenarios del requirement
 - [ ] 2.4 Caso de uso "Detalle de convocatoria" y verificar con test unitario "ver el detalle"

@@ -6,7 +6,7 @@ Instrucciones de proyecto para cualquier asistente de IA (Claude Code u otro) qu
 
 API backend de **OportuNext**, plataforma que centraliza convocatorias de voluntariado (búsqueda por área, modalidad, horario y ubicación, postulación, seguimiento) para el curso *Taller de Aplicaciones Sociales* (UNMSM, Grupo 4).
 
-El contexto de producto completo — hipótesis, alcance del MVP, flujos, criterios de aceptación, ADRs y diagramas C4 — vive en el repo hermano [`oportunext-arquitectura`](https://github.com/Vibetercitos/oportunext-arquitectura) (`docs/mvp.md`, `docs/mvp1-alcance-y-flujos.md`, `plataforma-voluntariados.dsl`). Este repo es solo la API; no dupliques esa documentación acá, enlázala.
+El contexto de producto completo — hipótesis, alcance del MVP, flujos, criterios de aceptación, ADRs y diagramas C4 — vive en el repo hermano [`oportunext-arquitectura`](https://github.com/Vibetercitos/oportunext-arquitectura) (`docs/mvp1-alcance-y-flujos.md`, `docs/erd.md`, `docs/adr/`, `plataforma-voluntariados.dsl`). Este repo es solo la API; no dupliques esa documentación acá, enlázala.
 
 ## Stack y arquitectura
 
@@ -14,6 +14,26 @@ El contexto de producto completo — hipótesis, alcance del MVP, flujos, criter
 - PostgreSQL vía TypeORM. **`synchronize` está desactivado siempre** — todo cambio de esquema pasa por una migración versionada en `src/migrations/` (ver [`CI_CD.md`](./CI_CD.md) para el flujo completo).
 - Módulos de dominio del MVP 1: Identidad, Perfiles, Convocatorias, Postulaciones, Moderación (solo denuncias, sin moderación previa).
 - Desplegado en Railway (Postgres + API conectados por red privada).
+
+## Convenciones de arquitectura hexagonal
+
+Cada módulo de dominio (`src/modules/<modulo>/`) sigue esta estructura:
+
+```
+domain/            # entidades y value objects; sin @nestjs/* ni typeorm; archivos sin sufijo .entity.ts
+application/
+  ports/           # puertos como clases abstractas
+  use-cases/       # reciben un Actor (userId, role, orgId), nunca el JWT
+infrastructure/
+  in/              # controllers, procesadores de colas, handlers de eventos
+  out/             # repositorios adaptadores + mappers; modelos ORM en *.orm.entity.ts
+<modulo>.module.ts # cableado puerto -> adaptador
+```
+
+- La entidad TypeORM es solo el modelo de la tabla: el puerto lo implementa un repositorio adaptador con mapper.
+- Escrituras en datos de otro módulo: solo por su puerto público. Lecturas para listados: se permite un JOIN de solo lectura en un adaptador de consulta.
+- Seguridad en `SecurityModule` compartido: todo endpoint es privado por defecto; los públicos usan `@Public()`, y los roles se declaran con `@Roles(...)`.
+- `app.module.ts` carga como entidad TypeORM todo `*.entity.ts`: por eso los archivos de dominio no usan ese sufijo.
 
 ## Especificaciones: OpenSpec (obligatorio antes de implementar)
 
