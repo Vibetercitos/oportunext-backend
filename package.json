@@ -42,6 +42,7 @@
     "@nestjs/throttler": "^6.7.1",
     "@nestjs/typeorm": "^12.0.2",
     "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
     "dotenv": "^18.0.7",
     "nodemailer": "^10.0.12",
     "pg": "^8.23.1",

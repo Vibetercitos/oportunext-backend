@@ -58,6 +58,11 @@ const seconds = (value: number) => value * 1000;
               config.get('THROTTLE_PASSWORD_LINK_LIMIT', { infer: true }),
               config.get('THROTTLE_PASSWORD_LINK_TTL_SECONDS', { infer: true }),
             ),
+            policy(
+              'geocode',
+              config.get('THROTTLE_GEOCODE_LIMIT', { infer: true }),
+              config.get('THROTTLE_GEOCODE_TTL_SECONDS', { infer: true }),
+            ),
           ],
         };
       },

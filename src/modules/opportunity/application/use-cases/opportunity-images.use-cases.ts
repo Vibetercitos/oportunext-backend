@@ -71,7 +71,7 @@ export class ConfirmImage {
       publicId: input.publicId,
     });
     if (!upload || !isAllowed(upload)) {
-      if (upload) await this.storage.delete(upload.publicId);
+      if (upload) await this.deleteQuietly(upload.publicId);
       throw new ValidationError([
         {
           field: 'publicId',
@@ -89,7 +89,7 @@ export class ConfirmImage {
     return this.presenter.find(id, now);
   }
 
-  /** The opportunity no longer points to it; a failed delete only leaves a file behind. */
+  /** Nothing points to the file; a failed delete only leaves it behind. */
   private async deleteQuietly(publicId: string): Promise<void> {
     try {
       await this.storage.delete(publicId);

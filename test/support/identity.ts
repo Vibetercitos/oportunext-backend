@@ -1,4 +1,5 @@
 import type { NestExpressApplication } from '@nestjs/platform-express';
+import type { TestingModuleBuilder } from '@nestjs/testing';
 import request from 'supertest';
 import { DataSource } from 'typeorm';
 import { MailSenderPort } from '../../src/modules/identity/application/ports/mail-sender.port.js';
@@ -27,7 +28,11 @@ export interface IdentityTestApp {
 
 /** Full app with the mail sender replaced by one that records the links. */
 export async function createIdentityTestApp(
-  options: { clock?: FixedClock } = {},
+  options: {
+    clock?: FixedClock;
+    /** Replaces more providers, e.g. the adapters of another module. */
+    override?: (builder: TestingModuleBuilder) => TestingModuleBuilder;
+  } = {},
 ): Promise<IdentityTestApp> {
   const mailer = new FakeMailSender();
   const app = await createTestApp({
@@ -35,7 +40,7 @@ export async function createIdentityTestApp(
       builder.overrideProvider(MailSenderPort).useValue(mailer);
       if (options.clock)
         builder.overrideProvider(Clock).useValue(options.clock);
-      return builder;
+      return options.override ? options.override(builder) : builder;
     },
   });
   return {

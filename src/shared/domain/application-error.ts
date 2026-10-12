@@ -4,7 +4,12 @@
  * so these layers never depend on HTTP.
  */
 export type ErrorKind =
-  'validation' | 'unauthenticated' | 'forbidden' | 'not_found' | 'conflict';
+  | 'validation'
+  | 'unauthenticated'
+  | 'forbidden'
+  | 'not_found'
+  | 'conflict'
+  | 'unavailable';
 
 export interface FieldError {
   field: string;
@@ -57,5 +62,15 @@ export class ForbiddenError extends ApplicationError {
 
   constructor() {
     super('Forbidden');
+  }
+}
+
+/** An external service the request needs is not configured or not reachable. */
+export class ServiceUnavailableError extends ApplicationError {
+  readonly kind = 'unavailable';
+  readonly code = 'SERVICE_UNAVAILABLE';
+
+  constructor(service: string) {
+    super(`${service} is not available`);
   }
 }

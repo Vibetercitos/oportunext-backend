@@ -29,4 +29,18 @@ describe('validateEnv', () => {
       /JWT_SECRET/,
     );
   });
+
+  it('exige GEOCODING_USER_AGENT cuando Nominatim está activo', () => {
+    expect(validateEnv(validEnv).GEOCODING_PROVIDER).toBe('disabled');
+    expect(() =>
+      validateEnv({ ...validEnv, GEOCODING_PROVIDER: 'nominatim' }),
+    ).toThrow(/GEOCODING_USER_AGENT/);
+    expect(
+      validateEnv({
+        ...validEnv,
+        GEOCODING_PROVIDER: 'nominatim',
+        GEOCODING_USER_AGENT: 'OportuNext/1.0 (contacto@oportunext.pe)',
+      }).GEOCODING_PROVIDER,
+    ).toBe('nominatim');
+  });
 });

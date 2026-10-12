@@ -53,7 +53,7 @@ El endpoint tiene su propio límite de intentos (`THROTTLE_GEOCODE_LIMIT`, 10 po
 
 ### Imágenes en Cloudinary con subida firmada
 `OpportunityImageStoragePort` (firmar subida, comprobar una imagen subida, URL de entrega, borrar). El adaptador `CloudinaryImageStorage` usa el SDK oficial `cloudinary`:
-1. `POST /opportunities/:id/images/upload-signature` devuelve la URL de subida de Cloudinary y los campos firmados: carpeta `oportunext/opportunities/<id>`, `public_id` único, formatos `jpg`, `png` y `webp`, y la marca de tiempo. La firma usa el API secret, que nunca sale del backend.
+1. `POST /opportunities/:id/images/upload-signature` devuelve la URL de subida de Cloudinary y los campos firmados: `public_id` único con la carpeta de la convocatoria como prefijo (`oportunext/opportunities/<id>/<uuid>`), `asset_folder` con esa misma carpeta, formatos `jpg`, `png` y `webp`, y la marca de tiempo. La cuenta usa carpetas dinámicas, por eso se firman `public_id` y `asset_folder` en vez del parámetro `folder`. La firma usa el API secret, que nunca sale del backend, y Cloudinary rechaza con 401 cualquier campo alterado.
 2. El navegador sube el archivo directamente a Cloudinary.
 3. `POST /opportunities/:id/images` con el `publicId` hace que el backend lo consulte en la Admin API: debe existir, estar en la carpeta de esa convocatoria, tener un formato permitido y pesar hasta 5 MB. Si no cumple, se borra y se responde 400.
 4. La entrega es la URL pública `res.cloudinary.com` con `f_auto,q_auto,c_limit,w_1600`.
@@ -89,7 +89,7 @@ Mismas convenciones que `identidad` (JSON en camelCase, errores `{ statusCode, c
 | `GET /opportunities/mine` | `manager` | `?status&page&pageSize` | 200 página de `Opportunity` | 400 |
 | `GET /opportunities/mine/:id` | `manager` dueño | — | 200 `Opportunity` | 403, 404 |
 | `POST /opportunities/geocode` | `manager`, limitado | `{ address, districtCode }` | 200 `{ location: { lat, lng } \| null }` | 400, 429 `TOO_MANY_REQUESTS` |
-| `POST /opportunities/:id/images/upload-signature` | `manager` dueño | `{ kind: 'cover' \| 'gallery' }` | 200 `{ uploadUrl, fields: { api_key, timestamp, signature, folder, public_id, allowed_formats } }` | 400 (galería llena), 403, 404, 409, 503 `SERVICE_UNAVAILABLE` |
+| `POST /opportunities/:id/images/upload-signature` | `manager` dueño | `{ kind: 'cover' \| 'gallery' }` | 200 `{ uploadUrl, fields: { api_key, timestamp, signature, public_id, asset_folder, allowed_formats } }` | 400 (galería llena), 403, 404, 409, 503 `SERVICE_UNAVAILABLE` |
 | `POST /opportunities/:id/images` | `manager` dueño | `{ kind, publicId }` | 200 `Opportunity` | 400 `VALIDATION_ERROR`, 403, 404, 409 |
 | `DELETE /opportunities/:id/images/:imageId` | `manager` dueño | — | 200 `Opportunity` | 403, 404, 409 |
 | `GET /admin/opportunities` | `admin` | `?status&page&pageSize` | 200 página de `Opportunity` | 403 |
@@ -113,7 +113,7 @@ Mismas convenciones que `identidad` (JSON en camelCase, errores `{ statusCode, c
 1. `AddLocations`: tablas `location_departments`, `location_provinces` y `location_districts`, con los datos del INEI.
 2. `AddOpportunities`: tipos enum, tablas `opportunities`, `opportunity_images` y `geocoding_cache`, e índices por organización y por estado y fecha de cierre.
 3. Despliegue: `npm run migration:run`. Rollback: `npm run migration:revert`, en orden inverso; no hay módulos que dependan todavía de estas tablas.
-4. Variables nuevas: `GEOCODING_PROVIDER`, `GEOCODING_USER_AGENT`, `THROTTLE_GEOCODE_LIMIT`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` y `CLOUDINARY_API_SECRET`.
+4. Variables nuevas: `GEOCODING_PROVIDER` (`disabled` por defecto), `GEOCODING_USER_AGENT`, `GEOCODING_BASE_URL`, `THROTTLE_GEOCODE_LIMIT`, `THROTTLE_GEOCODE_TTL_SECONDS`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` y `CLOUDINARY_API_SECRET`.
 
 ## Open Questions
 

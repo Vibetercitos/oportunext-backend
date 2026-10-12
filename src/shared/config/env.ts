@@ -13,53 +13,77 @@ const optionalNonEmpty = z
   .optional()
   .transform((value) => (value && value.trim().length > 0 ? value : undefined));
 
-export const envSchema = z.object({
-  NODE_ENV: z
-    .enum(['development', 'test', 'production'])
-    .default('development'),
-  PORT: positiveInt(3000),
+export const envSchema = z
+  .object({
+    NODE_ENV: z
+      .enum(['development', 'test', 'production'])
+      .default('development'),
+    PORT: positiveInt(3000),
 
-  DB_HOST: z.string().min(1).default('localhost'),
-  DB_PORT: positiveInt(5432),
-  DB_USERNAME: z.string().min(1).default('oportunext'),
-  DB_PASSWORD: z.string().min(1).default('oportunext'),
-  DB_NAME: z.string().min(1).default('oportunext'),
-  DB_MIGRATIONS_RUN: booleanString,
+    DB_HOST: z.string().min(1).default('localhost'),
+    DB_PORT: positiveInt(5432),
+    DB_USERNAME: z.string().min(1).default('oportunext'),
+    DB_PASSWORD: z.string().min(1).default('oportunext'),
+    DB_NAME: z.string().min(1).default('oportunext'),
+    DB_MIGRATIONS_RUN: booleanString,
 
-  JWT_SECRET: z.string().min(32, 'JWT_SECRET must have at least 32 characters'),
-  /** bcrypt cost factor; 12 in production, lower only in tests. */
-  BCRYPT_COST: z.coerce.number().int().min(4).max(15).default(12),
-  CONSENT_VERSION: z.string().min(1),
-  FRONTEND_URL: z.url(),
-  /** Comma-separated list of origins allowed by CORS. */
-  CORS_ORIGIN: z.string().min(1),
-  /** Set to true behind a reverse proxy (Railway) so req.ip is the client. */
-  TRUST_PROXY: booleanString,
+    JWT_SECRET: z
+      .string()
+      .min(32, 'JWT_SECRET must have at least 32 characters'),
+    /** bcrypt cost factor; 12 in production, lower only in tests. */
+    BCRYPT_COST: z.coerce.number().int().min(4).max(15).default(12),
+    CONSENT_VERSION: z.string().min(1),
+    FRONTEND_URL: z.url(),
+    /** Comma-separated list of origins allowed by CORS. */
+    CORS_ORIGIN: z.string().min(1),
+    /** Set to true behind a reverse proxy (Railway) so req.ip is the client. */
+    TRUST_PROXY: booleanString,
 
-  SMTP_HOST: z.string().min(1),
-  SMTP_PORT: positiveInt(1025),
-  SMTP_SECURE: booleanString,
-  SMTP_USER: z.string().optional(),
-  SMTP_PASSWORD: z.string().optional(),
-  MAIL_FROM: z.string().min(1),
+    SMTP_HOST: z.string().min(1),
+    SMTP_PORT: positiveInt(1025),
+    SMTP_SECURE: booleanString,
+    SMTP_USER: z.string().optional(),
+    SMTP_PASSWORD: z.string().optional(),
+    MAIL_FROM: z.string().min(1),
 
-  THROTTLE_LOGIN_LIMIT: positiveInt(5),
-  THROTTLE_LOGIN_TTL_SECONDS: positiveInt(60),
-  THROTTLE_FORGOT_PASSWORD_LIMIT: positiveInt(3),
-  THROTTLE_FORGOT_PASSWORD_TTL_SECONDS: positiveInt(900),
-  THROTTLE_PASSWORD_LINK_LIMIT: positiveInt(10),
-  THROTTLE_PASSWORD_LINK_TTL_SECONDS: positiveInt(60),
+    THROTTLE_LOGIN_LIMIT: positiveInt(5),
+    THROTTLE_LOGIN_TTL_SECONDS: positiveInt(60),
+    THROTTLE_FORGOT_PASSWORD_LIMIT: positiveInt(3),
+    THROTTLE_FORGOT_PASSWORD_TTL_SECONDS: positiveInt(900),
+    THROTTLE_PASSWORD_LINK_LIMIT: positiveInt(10),
+    THROTTLE_PASSWORD_LINK_TTL_SECONDS: positiveInt(60),
+    THROTTLE_GEOCODE_LIMIT: positiveInt(10),
+    THROTTLE_GEOCODE_TTL_SECONDS: positiveInt(60),
 
-  PROFILE_STORAGE_DRIVER: z.enum(['memory', 's3']).default('memory'),
-  AWS_REGION: optionalNonEmpty,
-  AWS_ACCESS_KEY_ID: optionalNonEmpty,
-  AWS_SECRET_ACCESS_KEY: optionalNonEmpty,
-  AWS_S3_PROFILE_BUCKET: optionalNonEmpty,
+    PROFILE_STORAGE_DRIVER: z.enum(['memory', 's3']).default('memory'),
+    AWS_REGION: optionalNonEmpty,
+    AWS_ACCESS_KEY_ID: optionalNonEmpty,
+    AWS_SECRET_ACCESS_KEY: optionalNonEmpty,
+    AWS_S3_PROFILE_BUCKET: optionalNonEmpty,
 
-  /** First admin, seeded on boot if set and none exists yet (see main.ts). */
-  ADMIN_EMAIL: optionalNonEmpty,
-  ADMIN_PASSWORD: optionalNonEmpty,
-});
+    /** Nominatim (OpenStreetMap) or nothing: managers then place the marker by hand. */
+    GEOCODING_PROVIDER: z.enum(['nominatim', 'disabled']).default('disabled'),
+    /** Required by the Nominatim usage policy: application name and contact. */
+    GEOCODING_USER_AGENT: optionalNonEmpty,
+    GEOCODING_BASE_URL: z.url().default('https://nominatim.openstreetmap.org'),
+
+    /** Public opportunity images (ADR-017); without them uploads answer 503. */
+    CLOUDINARY_CLOUD_NAME: optionalNonEmpty,
+    CLOUDINARY_API_KEY: optionalNonEmpty,
+    CLOUDINARY_API_SECRET: optionalNonEmpty,
+
+    /** First admin, seeded on boot if set and none exists yet (see main.ts). */
+    ADMIN_EMAIL: optionalNonEmpty,
+    ADMIN_PASSWORD: optionalNonEmpty,
+  })
+  .refine(
+    (env) =>
+      env.GEOCODING_PROVIDER !== 'nominatim' || !!env.GEOCODING_USER_AGENT,
+    {
+      path: ['GEOCODING_USER_AGENT'],
+      message: 'Required when GEOCODING_PROVIDER is nominatim',
+    },
+  );
 
 export type Env = z.infer<typeof envSchema>;
 

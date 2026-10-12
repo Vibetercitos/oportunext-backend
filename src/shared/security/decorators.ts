@@ -21,6 +21,7 @@ export const RATE_LIMIT_POLICIES = [
   'login',
   'forgotPassword',
   'passwordLink',
+  'geocode',
 ] as const;
 
 export type RateLimitPolicy = (typeof RATE_LIMIT_POLICIES)[number];
