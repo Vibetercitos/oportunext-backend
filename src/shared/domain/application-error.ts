@@ -49,3 +49,13 @@ export class UnauthenticatedError extends ApplicationError {
     super('Unauthorized');
   }
 }
+
+/** Resource-level authorization a role-only guard cannot decide (e.g. "your own organization"). */
+export class ForbiddenError extends ApplicationError {
+  readonly kind = 'forbidden';
+  readonly code = 'FORBIDDEN';
+
+  constructor() {
+    super('Forbidden');
+  }
+}

@@ -71,6 +71,93 @@ describe('Organization', () => {
       Organization.create({ id: 'o1', name: '  ', now: new Date() }),
     ).toThrow(ValidationError);
   });
+
+  describe('updateProfile', () => {
+    function organization() {
+      return Organization.create({
+        id: 'o1',
+        name: 'Techo Perú',
+        now: at('2026-10-12T10:00:00Z'),
+      });
+    }
+
+    it('acepta todos los campos vacíos: el perfil es opcional', () => {
+      const org = organization();
+      org.updateProfile({});
+      expect(org.toProps()).toMatchObject({
+        description: null,
+        category: null,
+        department: null,
+        province: null,
+        district: null,
+        socialLinks: [],
+      });
+    });
+
+    it('normaliza espacios y descarta enlaces sociales duplicados', () => {
+      const org = organization();
+      org.updateProfile({
+        description: '  Brindamos apoyo  comunitario  ',
+        category: ' Educación ',
+        department: ' Lima ',
+        province: ' Lima ',
+        district: ' Miraflores ',
+        socialLinks: [' https://x.com/techo ', 'https://x.com/techo', ' '],
+      });
+      expect(org.toProps()).toMatchObject({
+        description: 'Brindamos apoyo comunitario',
+        category: 'Educación',
+        department: 'Lima',
+        province: 'Lima',
+        district: 'Miraflores',
+        socialLinks: ['https://x.com/techo'],
+      });
+    });
+
+    it('rechaza una categoría de un solo caracter', () => {
+      const org = organization();
+      expect(() => org.updateProfile({ category: 'A' })).toThrow(
+        ValidationError,
+      );
+    });
+
+    it('rechaza más de 10 enlaces sociales', () => {
+      const org = organization();
+      expect(() =>
+        org.updateProfile({
+          socialLinks: Array.from({ length: 11 }, (_, i) => `https://x.com/${i}`),
+        }),
+      ).toThrow(ValidationError);
+    });
+  });
+
+  describe('logo y galería', () => {
+    function organization() {
+      return Organization.create({
+        id: 'o1',
+        name: 'Techo Perú',
+        now: at('2026-10-12T10:00:00Z'),
+      });
+    }
+
+    it('setLogoKey reemplaza el logo anterior', () => {
+      const org = organization();
+      org.setLogoKey('organizations/o1/logo/a.webp');
+      org.setLogoKey('organizations/o1/logo/b.webp');
+      expect(org.toProps().logoKey).toBe('organizations/o1/logo/b.webp');
+    });
+
+    it('addGalleryKey acumula imágenes hasta el máximo de 12', () => {
+      const org = organization();
+      for (let i = 0; i < 12; i++) {
+        org.addGalleryKey(`organizations/o1/gallery/${i}.webp`);
+      }
+      expect(org.toProps().galleryKeys).toHaveLength(12);
+      expect(() =>
+        org.addGalleryKey('organizations/o1/gallery/13.webp'),
+      ).toThrow(ValidationError);
+    });
+  });
 });
 
 describe('RefreshToken', () => {

@@ -66,6 +66,33 @@ export const createOrganizationSchema = z.object({
 
 export const idSchema = z.uuid();
 
+export const organizationProfileSchema = z.object({
+  description: z.string().trim().max(1000).nullable().optional(),
+  category: z.string().trim().min(2).max(60).nullable().optional(),
+  department: z.string().trim().min(1).max(80).nullable().optional(),
+  province: z.string().trim().min(1).max(80).nullable().optional(),
+  district: z.string().trim().min(1).max(80).nullable().optional(),
+  socialLinks: z.array(z.string().trim().min(1).max(300)).max(10).optional(),
+});
+export type OrganizationProfileBody = z.infer<typeof organizationProfileSchema>;
+
+export const organizationUploadRequestSchema = z.object({
+  type: z.enum(['logo', 'gallery']),
+  fileName: z.string().trim().min(1).max(255),
+  contentType: z.string().trim().min(1).max(120),
+  sizeBytes: z.number().int().positive(),
+});
+export type OrganizationUploadRequestBody = z.infer<
+  typeof organizationUploadRequestSchema
+>;
+
+export const confirmOrganizationFileSchema = z.object({
+  key: z.string().trim().min(1).max(500),
+});
+export type ConfirmOrganizationFileBody = z.infer<
+  typeof confirmOrganizationFileSchema
+>;
+
 export type RegisterBody = z.infer<typeof registerSchema>;
 export type LoginBody = z.infer<typeof loginSchema>;
 export type RefreshTokenBody = z.infer<typeof refreshTokenSchema>;

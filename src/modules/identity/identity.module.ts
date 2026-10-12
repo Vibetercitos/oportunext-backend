@@ -8,10 +8,14 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Clock } from '../../shared/application/clock.port.js';
 import { TransactionManager } from '../../shared/application/transaction-manager.port.js';
 import type { Env } from '../../shared/config/env.js';
+import { ValidationError } from '../../shared/domain/application-error.js';
 import { SecurityModule } from '../../shared/security/security.module.js';
+import { OrganizationProfilePresenter } from './application/organization-profile-presenter.js';
 import { PasswordLinkRedeemer } from './application/password-link-redeemer.js';
 import { AccountActionTokenRepositoryPort } from './application/ports/account-action-token.repository.port.js';
 import { MailSenderPort } from './application/ports/mail-sender.port.js';
+import { OrganizationFileStoragePort } from './application/ports/organization-file-storage.port.js';
+import { OrganizationOpportunitiesPort } from './application/ports/organization-opportunities.port.js';
 import { OrganizationRepositoryPort } from './application/ports/organization.repository.port.js';
 import { PasswordHasherPort } from './application/ports/password-hasher.port.js';
 import { RefreshTokenRepositoryPort } from './application/ports/refresh-token.repository.port.js';
@@ -22,21 +26,30 @@ import { ChangeOrganizationStatus } from './application/use-cases/change-organiz
 import { ChangeUserStatus } from './application/use-cases/change-user-status.use-case.js';
 import { CreateOrganization } from './application/use-cases/create-organization.use-case.js';
 import { GetCurrentSession } from './application/use-cases/get-current-session.use-case.js';
+import { GetOrganizationProfile } from './application/use-cases/get-organization-profile.use-case.js';
 import { ListOrganizations } from './application/use-cases/list-organizations.use-case.js';
 import { ListUsers } from './application/use-cases/list-users.use-case.js';
 import { Login } from './application/use-cases/login.use-case.js';
 import { Logout } from './application/use-cases/logout.use-case.js';
+import {
+  ConfirmOrganizationGalleryImage,
+  ConfirmOrganizationLogo,
+  RequestOrganizationFileUpload,
+} from './application/use-cases/organization-files.use-cases.js';
 import { RefreshSession } from './application/use-cases/refresh-session.use-case.js';
 import { RegisterVolunteer } from './application/use-cases/register-volunteer.use-case.js';
 import { RequestPasswordReset } from './application/use-cases/request-password-reset.use-case.js';
 import { ResetPassword } from './application/use-cases/reset-password.use-case.js';
 import { SeedFirstAdmin } from './application/use-cases/seed-first-admin.use-case.js';
 import { SetInitialPassword } from './application/use-cases/set-initial-password.use-case.js';
+import { UpdateOrganizationProfile } from './application/use-cases/update-organization-profile.use-case.js';
 import { VerifyLink } from './application/use-cases/verify-link.use-case.js';
 import { AdminOrganizationsController } from './infrastructure/in/http/admin-organizations.controller.js';
 import { AdminUsersController } from './infrastructure/in/http/admin-users.controller.js';
 import { AuthController } from './infrastructure/in/http/auth.controller.js';
+import { OrganizationProfileController } from './infrastructure/in/http/organization-profile.controller.js';
 import { SmtpMailSender } from './infrastructure/out/mail/smtp-mail-sender.js';
+import { EmptyOrganizationOpportunities } from './infrastructure/out/opportunities/empty-organization-opportunities.js';
 import { AccountActionTokenOrmEntity } from './infrastructure/out/persistence/account-action-token.orm.entity.js';
 import { OrganizationOrmEntity } from './infrastructure/out/persistence/organization.orm.entity.js';
 import { RefreshTokenOrmEntity } from './infrastructure/out/persistence/refresh-token.orm.entity.js';
@@ -47,6 +60,8 @@ import { TypeOrmUserRepository } from './infrastructure/out/persistence/typeorm-
 import { UserOrmEntity } from './infrastructure/out/persistence/user.orm.entity.js';
 import { BcryptPasswordHasher } from './infrastructure/out/security/bcrypt-password-hasher.js';
 import { JwtTokenService } from './infrastructure/out/security/jwt-token.service.js';
+import { InMemoryOrganizationFileStorage } from './infrastructure/out/storage/in-memory-organization-file-storage.js';
+import { S3OrganizationFileStorage } from './infrastructure/out/storage/s3-organization-file-storage.js';
 
 /** Use cases are plain classes: the module builds them with their ports. */
 function useCase<T>(
@@ -69,6 +84,8 @@ const tokens = TokenServicePort;
 const mailer = MailSenderPort;
 const transactions = TransactionManager;
 const clock = Clock;
+const orgStorage = OrganizationFileStoragePort;
+const orgOpportunities = OrganizationOpportunitiesPort;
 
 /**
  * Implements the `identidad` and `organizaciones` capabilities: one module
@@ -89,6 +106,7 @@ const clock = Clock;
     AuthController,
     AdminUsersController,
     AdminOrganizationsController,
+    OrganizationProfileController,
   ],
   providers: [
     // Port -> adapter.
@@ -104,6 +122,29 @@ const clock = Clock;
     },
     { provide: tokens, useClass: JwtTokenService },
     { provide: mailer, useClass: SmtpMailSender },
+    {
+      // Same bucket as profiles (AWS_S3_PROFILE_BUCKET), different key prefix.
+      provide: orgStorage,
+      useFactory: (config: ConfigService<Env, true>) => {
+        if (config.get('PROFILE_STORAGE_DRIVER', { infer: true }) === 'memory') {
+          return new InMemoryOrganizationFileStorage();
+        }
+        const region = config.get('AWS_REGION', { infer: true });
+        const bucket = config.get('AWS_S3_PROFILE_BUCKET', { infer: true });
+        if (!region || !bucket) {
+          throw new ValidationError([
+            {
+              field: 'AWS_S3_PROFILE_BUCKET',
+              message: 'S3 profile bucket and region are required',
+            },
+          ]);
+        }
+        return new S3OrganizationFileStorage(bucket, region);
+      },
+      inject: [ConfigService],
+    },
+    // Stand-in until convocatorias/publicacion exists (design.md).
+    { provide: orgOpportunities, useClass: EmptyOrganizationOpportunities },
 
     // Application services and use cases.
     useCase(SessionIssuer, [refreshTokens, tokens, clock]),
@@ -173,6 +214,23 @@ const clock = Clock;
       refreshTokens,
       transactions,
       clock,
+    ]),
+    useCase(OrganizationProfilePresenter, [orgStorage, orgOpportunities]),
+    useCase(GetOrganizationProfile, [organizations, OrganizationProfilePresenter]),
+    useCase(UpdateOrganizationProfile, [
+      organizations,
+      OrganizationProfilePresenter,
+    ]),
+    useCase(RequestOrganizationFileUpload, [orgStorage]),
+    useCase(ConfirmOrganizationLogo, [
+      organizations,
+      orgStorage,
+      OrganizationProfilePresenter,
+    ]),
+    useCase(ConfirmOrganizationGalleryImage, [
+      organizations,
+      orgStorage,
+      OrganizationProfilePresenter,
     ]),
   ],
 })

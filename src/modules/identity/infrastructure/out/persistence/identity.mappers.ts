@@ -37,6 +37,14 @@ export function organizationToDomain(row: OrganizationOrmEntity): Organization {
     id: row.id,
     name: row.name,
     isActive: row.isActive,
+    description: row.description,
+    category: row.category,
+    department: row.department,
+    province: row.province,
+    district: row.district,
+    logoKey: row.logoKey,
+    galleryKeys: row.galleryKeys,
+    socialLinks: row.socialLinks,
     createdAt: row.createdAt,
   });
 }
