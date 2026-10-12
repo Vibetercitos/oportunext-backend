@@ -10,8 +10,8 @@
 
 ## 2. Dominio y puertos
 
-- [ ] 2.1 Entidades de dominio `User` y `Organization` y value objects `Email` (normaliza) y `Password` (política de 10 caracteres a 72 bytes), sin imports de `@nestjs/*` ni `typeorm` y en archivos sin sufijo `.entity.ts`, y verificar con tests unitarios "Contraseña demasiado corta" y "Mismo correo con distinta escritura"
-- [ ] 2.2 Puertos como clases abstractas en `application/ports`: `UserRepositoryPort`, `OrganizationRepositoryPort`, `RefreshTokenRepositoryPort`, `AccountActionTokenRepositoryPort`, `PasswordHasherPort`, `TokenServicePort` y `MailSenderPort`
+- [x] 2.1 Entidades de dominio `User` y `Organization` y value objects `Email` (normaliza) y `Password` (política de 10 caracteres a 72 bytes), sin imports de `@nestjs/*` ni `typeorm` y en archivos sin sufijo `.entity.ts`, y verificar con tests unitarios "Contraseña demasiado corta" y "Mismo correo con distinta escritura"
+- [x] 2.2 Puertos como clases abstractas en `application/ports`: `UserRepositoryPort`, `OrganizationRepositoryPort`, `RefreshTokenRepositoryPort`, `AccountActionTokenRepositoryPort`, `PasswordHasherPort`, `TokenServicePort` y `MailSenderPort`
 
 ## 3. Casos de uso de `identidad` (con tests de dominio)
 
