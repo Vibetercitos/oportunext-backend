@@ -2,11 +2,11 @@
 
 ## 1. Módulo compartido de seguridad
 
-- [ ] 1.1 `SecurityModule` con guard global de autenticación (privado por defecto), decorador `@Public()`, guard y decorador `@Roles(...)`, y adaptador que convierte el token en un `Actor { userId, role, orgId }`; marcar `@Public()` el endpoint de estado del servicio, y verificar con tests e2e "Endpoint protegido sin token", "Endpoint público sin token", "Acceso autorizado" y "Acceso no autorizado por rol"
-- [ ] 1.2 Límite de intentos (`@nestjs/throttler`) en los endpoints marcados "limitado" en el contrato, con los valores iniciales del design configurables por variables de entorno, y verificar con test e2e "Ráfaga de intentos de login" (responde 429 con `TOO_MANY_REQUESTS` y `Retry-After`)
-- [ ] 1.3 Filtro global de errores con el formato `{ statusCode, code, message, fields? }` y `ValidationPipe` global que responde `VALIDATION_ERROR` con los campos rechazados, y verificar con tests e2e "Error de validación" y "Error inesperado" (500 sin traza)
-- [ ] 1.4 CORS limitado a `CORS_ORIGIN` y permitiendo `Authorization`, y verificar con test e2e que una petición desde otro origen no recibe encabezados CORS
-- [ ] 1.5 Variables nuevas en `.env.example` y validación al arrancar (`JWT_SECRET`, `CONSENT_VERSION`, `FRONTEND_URL`, `CORS_ORIGIN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SMTP_*`, `MAIL_FROM` y límites de intentos), y verificar que la aplicación no arranca si falta `JWT_SECRET`
+- [x] 1.1 `SecurityModule` con guard global de autenticación (privado por defecto), decorador `@Public()`, guard y decorador `@Roles(...)`, y adaptador que convierte el token en un `Actor { userId, role, orgId }`; marcar `@Public()` el endpoint de estado del servicio, y verificar con tests e2e "Endpoint protegido sin token", "Endpoint público sin token", "Acceso autorizado" y "Acceso no autorizado por rol"
+- [x] 1.2 Límite de intentos (`@nestjs/throttler`) en los endpoints marcados "limitado" en el contrato, con los valores iniciales del design configurables por variables de entorno, y verificar con test e2e "Ráfaga de intentos de login" (responde 429 con `TOO_MANY_REQUESTS` y `Retry-After`)
+- [x] 1.3 Filtro global de errores con el formato `{ statusCode, code, message, fields? }` y validación global con Zod (`StandardSchemaValidationPipe` de Nest 12) que responde `VALIDATION_ERROR` con los campos rechazados, y verificar con tests e2e "Error de validación" y "Error inesperado" (500 sin traza)
+- [x] 1.4 CORS limitado a `CORS_ORIGIN` y permitiendo `Authorization`, y verificar con test e2e que una petición desde otro origen no recibe encabezados CORS
+- [x] 1.5 Variables nuevas en `.env.example` y validación al arrancar (`JWT_SECRET`, `CONSENT_VERSION`, `FRONTEND_URL`, `CORS_ORIGIN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SMTP_*`, `MAIL_FROM` y límites de intentos), y verificar que la aplicación no arranca si falta `JWT_SECRET`
 
 ## 2. Dominio y puertos
 

@@ -2,9 +2,13 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { APP_FILTER, APP_PIPE } from '@nestjs/core';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import { type Env, validateEnv } from './shared/config/env.js';
+import { HealthController } from './shared/health/health.controller.js';
+import { AllExceptionsFilter } from './shared/http/all-exceptions.filter.js';
+import { createValidationPipe } from './shared/http/validation.pipe.js';
+import { SecurityModule } from './shared/security/security.module.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -14,26 +18,39 @@ const ext = __filename.endsWith('.ts') ? 'ts' : 'js';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
+      validate: validateEnv,
     }),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        type: 'postgres',
-        host: config.get<string>('DB_HOST', 'localhost'),
-        port: config.get<number>('DB_PORT', 5432),
-        username: config.get<string>('DB_USERNAME', 'oportunext'),
-        password: config.get<string>('DB_PASSWORD', 'oportunext'),
-        database: config.get<string>('DB_NAME', 'oportunext'),
-        entities: [join(__dirname, `./**/*.entity.${ext}`)],
-        migrations: [join(__dirname, `./migrations/*.${ext}`)],
-        // Schema changes only ever come from reviewed migrations — never from
-        // entity drift at boot. Run `npm run migration:run` as part of deploy.
-        synchronize: false,
-        migrationsRun: config.get<string>('DB_MIGRATIONS_RUN', 'false') === 'true',
-      }),
+      useFactory: (config: ConfigService<Env, true>) => {
+        const migrationsRun = config.get('DB_MIGRATIONS_RUN', { infer: true });
+        return {
+          type: 'postgres',
+          host: config.get('DB_HOST', { infer: true }),
+          port: config.get('DB_PORT', { infer: true }),
+          username: config.get('DB_USERNAME', { infer: true }),
+          password: config.get('DB_PASSWORD', { infer: true }),
+          database: config.get('DB_NAME', { infer: true }),
+          // Each module registers its ORM models with TypeOrmModule.forFeature.
+          // A glob would make TypeORM import .ts files natively, which fails
+          // under Vitest.
+          autoLoadEntities: true,
+          // Schema changes only ever come from reviewed migrations — never from
+          // entity drift at boot. Run `npm run migration:run` as part of deploy.
+          synchronize: false,
+          migrationsRun,
+          ...(migrationsRun && {
+            migrations: [join(__dirname, `./migrations/*.${ext}`)],
+          }),
+        };
+      },
     }),
+    SecurityModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [HealthController],
+  providers: [
+    { provide: APP_PIPE, useFactory: createValidationPipe },
+    { provide: APP_FILTER, useClass: AllExceptionsFilter },
+  ],
 })
 export class AppModule {}

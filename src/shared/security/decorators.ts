@@ -1,0 +1,36 @@
+import {
+  createParamDecorator,
+  type ExecutionContext,
+  SetMetadata,
+} from '@nestjs/common';
+import type { Actor } from '../domain/actor.js';
+import type { Role } from '../domain/role.js';
+import type { AuthenticatedRequest } from './access-token.js';
+
+export const IS_PUBLIC_KEY = 'security:isPublic';
+export const ROLES_KEY = 'security:roles';
+export const RATE_LIMIT_KEY = 'security:rateLimit';
+
+/** Every endpoint is private unless marked with @Public(). */
+export const Public = () => SetMetadata(IS_PUBLIC_KEY, true);
+
+/** Restricts an endpoint to the given roles. */
+export const Roles = (...roles: Role[]) => SetMetadata(ROLES_KEY, roles);
+
+export const RATE_LIMIT_POLICIES = [
+  'login',
+  'forgotPassword',
+  'passwordLink',
+] as const;
+
+export type RateLimitPolicy = (typeof RATE_LIMIT_POLICIES)[number];
+
+/** Applies one of the configured rate limits to an endpoint. */
+export const RateLimit = (policy: RateLimitPolicy) =>
+  SetMetadata(RATE_LIMIT_KEY, policy);
+
+/** Injects the authenticated Actor built by the JwtAuthGuard. */
+export const CurrentActor = createParamDecorator(
+  (_data: unknown, context: ExecutionContext): Actor | undefined =>
+    context.switchToHttp().getRequest<AuthenticatedRequest>().actor,
+);

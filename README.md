@@ -26,6 +26,7 @@ Fuera del MVP 1 (quedan para después): Matching IA, ingesta automática de conv
 ## Desarrollo local
 
 ```bash
+nvm use                                           # Node 24, la versión de .nvmrc
 cp .env.example .env
 docker compose -f docker-compose.dev.yml up -d   # levanta Postgres
 npm install

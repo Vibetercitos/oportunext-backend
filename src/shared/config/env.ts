@@ -1,0 +1,59 @@
+import { z } from 'zod';
+
+const booleanString = z
+  .enum(['true', 'false'])
+  .default('false')
+  .transform((value) => value === 'true');
+
+const positiveInt = (fallback: number) =>
+  z.coerce.number().int().positive().default(fallback);
+
+export const envSchema = z.object({
+  NODE_ENV: z
+    .enum(['development', 'test', 'production'])
+    .default('development'),
+  PORT: positiveInt(3000),
+
+  DB_HOST: z.string().min(1).default('localhost'),
+  DB_PORT: positiveInt(5432),
+  DB_USERNAME: z.string().min(1).default('oportunext'),
+  DB_PASSWORD: z.string().min(1).default('oportunext'),
+  DB_NAME: z.string().min(1).default('oportunext'),
+  DB_MIGRATIONS_RUN: booleanString,
+
+  JWT_SECRET: z.string().min(32, 'JWT_SECRET must have at least 32 characters'),
+  CONSENT_VERSION: z.string().min(1),
+  FRONTEND_URL: z.url(),
+  /** Comma-separated list of origins allowed by CORS. */
+  CORS_ORIGIN: z.string().min(1),
+  /** Set to true behind a reverse proxy (Railway) so req.ip is the client. */
+  TRUST_PROXY: booleanString,
+
+  SMTP_HOST: z.string().min(1),
+  SMTP_PORT: positiveInt(1025),
+  SMTP_SECURE: booleanString,
+  SMTP_USER: z.string().optional(),
+  SMTP_PASSWORD: z.string().optional(),
+  MAIL_FROM: z.string().min(1),
+
+  THROTTLE_LOGIN_LIMIT: positiveInt(5),
+  THROTTLE_LOGIN_TTL_SECONDS: positiveInt(60),
+  THROTTLE_FORGOT_PASSWORD_LIMIT: positiveInt(3),
+  THROTTLE_FORGOT_PASSWORD_TTL_SECONDS: positiveInt(900),
+  THROTTLE_PASSWORD_LINK_LIMIT: positiveInt(10),
+  THROTTLE_PASSWORD_LINK_TTL_SECONDS: positiveInt(60),
+});
+
+export type Env = z.infer<typeof envSchema>;
+
+/** Used by ConfigModule: the app does not start with an invalid environment. */
+export function validateEnv(raw: Record<string, unknown>): Env {
+  const result = envSchema.safeParse(raw);
+  if (!result.success) {
+    const details = result.error.issues
+      .map((issue) => `${issue.path.join('.')}: ${issue.message}`)
+      .join('; ');
+    throw new Error(`Invalid environment variables: ${details}`);
+  }
+  return result.data;
+}

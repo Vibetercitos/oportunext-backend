@@ -10,7 +10,7 @@ El contexto de producto completo — hipótesis, alcance del MVP, flujos, criter
 
 ## Stack y arquitectura
 
-- NestJS + TypeScript, **arquitectura hexagonal** (ports & adapters): dominio sin dependencias de NestJS/TypeORM, casos de uso definiendo puertos, adaptadores de entrada (controllers) y salida (repositorios TypeORM, servicios externos) implementándolos.
+- Node 24 (fijado en `.nvmrc` y `engines`; usa `nvm use`), NestJS 12 + TypeScript, **arquitectura hexagonal** (ports & adapters): dominio sin dependencias de NestJS/TypeORM, casos de uso definiendo puertos, adaptadores de entrada (controllers) y salida (repositorios TypeORM, servicios externos) implementándolos.
 - PostgreSQL vía TypeORM. **`synchronize` está desactivado siempre** — todo cambio de esquema pasa por una migración versionada en `src/migrations/` (ver [`CI_CD.md`](./CI_CD.md) para el flujo completo).
 - Módulos de dominio del MVP 1: Identidad, Perfiles, Convocatorias, Postulaciones, Moderación (solo denuncias, sin moderación previa).
 - Desplegado en Railway (Postgres + API conectados por red privada).
@@ -33,7 +33,7 @@ infrastructure/
 - La entidad TypeORM es solo el modelo de la tabla: el puerto lo implementa un repositorio adaptador con mapper.
 - Escrituras en datos de otro módulo: solo por su puerto público. Lecturas para listados: se permite un JOIN de solo lectura en un adaptador de consulta.
 - Seguridad en `SecurityModule` compartido: todo endpoint es privado por defecto; los públicos usan `@Public()`, y los roles se declaran con `@Roles(...)`.
-- `app.module.ts` carga como entidad TypeORM todo `*.entity.ts`: por eso los archivos de dominio no usan ese sufijo.
+- Cada módulo registra sus modelos ORM con `TypeOrmModule.forFeature` (la app usa `autoLoadEntities`). El CLI de migraciones (`src/database/data-source.ts`) carga todo `*.entity.ts`: por eso los archivos de dominio no usan ese sufijo.
 
 ## Idioma del código
 

@@ -10,7 +10,7 @@ Se ejecuta en cada push y pull request hacia `main` o `develop`.
 
 1. Levanta un contenedor de servicio **PostgreSQL 16** (efímero, solo para el job)
 2. Checkout del código
-3. Setup de Node 24 con cache de npm
+3. Setup de Node con la versión de `.nvmrc` (24) y cache de npm
 4. `npm ci`
 5. `npm run lint`
 6. `npm run test` — tests unitarios (Vitest)

@@ -78,6 +78,11 @@ Además, cualquier endpoint puede responder 400 `VALIDATION_ERROR`, 401 `UNAUTHE
 
 **Alternativa descartada:** generar el contrato con OpenAPI (`@nestjs/swagger`) antes de programar. Se puede agregar al implementar los controllers, para documentar y verificar el contrato, pero no reemplaza acordarlo antes.
 
+### Validación de entrada con Zod
+Los cuerpos y parámetros se validan con esquemas de Zod usando el soporte de Standard Schema de Nest 12 (`@Body({ schema })` y `StandardSchemaValidationPipe`). Las reglas de dominio, como la política de contraseña, viven en el dominio y no en el esquema.
+
+**Por qué:** es lo que define la arquitectura del proyecto para los DTO de la API y lo que usa el frontend, así un mismo esquema puede compartirse más adelante. **Alternativa descartada:** `class-validator`, que Nest 12 sigue soportando pero agrega decoradores y clases DTO que el frontend no puede reutilizar.
+
 ### Cierre de sesión con el refresh token
 `POST /auth/logout` es público, recibe el refresh token y siempre responde 204.
 
