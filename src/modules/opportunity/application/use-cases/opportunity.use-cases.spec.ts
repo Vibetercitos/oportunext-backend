@@ -133,6 +133,7 @@ describe('Casos de uso de convocatorias', () => {
         'category',
         'skills',
         'schedule',
+        'timeSlots',
         'startDate',
         'endDate',
         'slots',

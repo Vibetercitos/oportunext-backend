@@ -23,6 +23,8 @@ import {
   type RemovalOrigin,
   STORED_STATUSES,
   type StoredStatus,
+  TIME_SLOTS,
+  type TimeSlot,
 } from '../../../domain/opportunity.js';
 
 const coordinate = (name: string) =>
@@ -99,6 +101,16 @@ export class OpportunityOrmEntity {
 
   @Column({ type: 'varchar', length: 120, nullable: true })
   schedule: string | null;
+
+  @Column({
+    name: 'time_slots',
+    type: 'enum',
+    enum: TIME_SLOTS,
+    enumName: 'opportunity_time_slot',
+    array: true,
+    default: () => "'{}'",
+  })
+  timeSlots: TimeSlot[];
 
   @Column({ name: 'start_date', type: 'date', nullable: true })
   startDate: string | null;

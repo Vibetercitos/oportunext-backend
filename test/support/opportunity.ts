@@ -77,6 +77,7 @@ export function completeOpportunity() {
     skills: ['Matemática', 'Paciencia'],
     modality: 'in_person',
     schedule: 'Sábados de 9:00 a 12:00',
+    timeSlots: ['weekends'],
     startDate: daysFromToday(20),
     endDate: daysFromToday(60),
     slots: 10,

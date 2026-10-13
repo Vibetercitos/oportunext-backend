@@ -34,6 +34,7 @@ const editableFields = {
   skills: z.array(z.string().max(200)).max(100).optional(),
   modality: text(50),
   schedule: text(1000),
+  timeSlots: z.array(z.string().max(50)).max(10).optional(),
   startDate: text(20),
   endDate: text(20),
   slots: z.number().nullable().optional(),

@@ -52,6 +52,7 @@ export const COMPLETE_INPUT: OpportunityInput = {
   skills: ['Matemática', 'Paciencia'],
   modality: 'in_person',
   schedule: 'Sábados de 9:00 a 12:00',
+  timeSlots: ['weekends'],
   startDate: '2026-11-01',
   endDate: '2026-12-15',
   slots: 10,

@@ -37,6 +37,15 @@ export type OpportunityStatus = (typeof OPPORTUNITY_STATUSES)[number];
 export const REMOVAL_ORIGINS = ['report', 'admin'] as const;
 export type RemovalOrigin = (typeof REMOVAL_ORIGINS)[number];
 
+/** Same vocabulary as the volunteer's availability (profile), without `flexible`. */
+export const TIME_SLOTS = [
+  'weekday_mornings',
+  'weekday_afternoons',
+  'weekday_evenings',
+  'weekends',
+] as const;
+export type TimeSlot = (typeof TIME_SLOTS)[number];
+
 export const IMAGE_KINDS = ['cover', 'gallery'] as const;
 export type ImageKind = (typeof IMAGE_KINDS)[number];
 
@@ -115,6 +124,8 @@ export interface OpportunityProps {
   skills: string[];
   modality: OpportunityModality | null;
   schedule: string | null;
+  /** When it happens, for the "Cuándo" filter; `schedule` is the detail. */
+  timeSlots: TimeSlot[];
   startDate: string | null;
   endDate: string | null;
   slots: number | null;
@@ -138,6 +149,7 @@ export interface OpportunityInput {
   skills?: string[];
   modality?: string | null;
   schedule?: string | null;
+  timeSlots?: string[];
   startDate?: string | null;
   endDate?: string | null;
   slots?: number | null;
@@ -251,6 +263,18 @@ function normalizeSkills(values: string[]): string[] {
   return skills;
 }
 
+/** Order of TIME_SLOTS, without repeats. */
+function normalizeTimeSlots(values: string[]): TimeSlot[] {
+  for (const [index, value] of values.entries()) {
+    if (!(TIME_SLOTS as readonly string[]).includes(value)) {
+      throw new ValidationError([
+        { field: `timeSlots.${index}`, message: 'Unsupported value' },
+      ]);
+    }
+  }
+  return TIME_SLOTS.filter((slot) => values.includes(slot));
+}
+
 export function isInsidePeru(lat: number, lng: number): boolean {
   return (
     lat >= PERU_BOUNDS.minLat &&
@@ -303,6 +327,7 @@ type EditableProps = Pick<
   | 'skills'
   | 'modality'
   | 'schedule'
+  | 'timeSlots'
   | 'startDate'
   | 'endDate'
   | 'slots'
@@ -345,6 +370,10 @@ function applyInput(
       input.modality === undefined
         ? current.modality
         : ensureAllowed(input.modality, OPPORTUNITY_MODALITIES, 'modality'),
+    timeSlots:
+      input.timeSlots === undefined
+        ? current.timeSlots
+        : normalizeTimeSlots(input.timeSlots),
     schedule:
       input.schedule === undefined
         ? current.schedule
@@ -381,6 +410,7 @@ function publicationErrors(props: EditableProps, today: string): FieldError[] {
   required('skills', props.skills.length === 0);
   required('modality', !props.modality);
   required('schedule', !props.schedule);
+  required('timeSlots', props.timeSlots.length === 0);
   required('startDate', !props.startDate);
   required('endDate', !props.endDate);
   required('slots', props.slots === null);
@@ -419,6 +449,7 @@ export class Opportunity {
       skills: [],
       modality: null,
       schedule: null,
+      timeSlots: [],
       startDate: null,
       endDate: null,
       slots: null,
@@ -600,6 +631,7 @@ function cloneProps(props: OpportunityProps): OpportunityProps {
   return {
     ...props,
     skills: [...props.skills],
+    timeSlots: [...props.timeSlots],
     location: props.location ? { ...props.location } : null,
     images: props.images.map((image) => ({ ...image })),
     removal: props.removal ? { ...props.removal } : null,

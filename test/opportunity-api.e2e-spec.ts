@@ -147,6 +147,7 @@ describe('API de convocatorias (e2e)', () => {
         'category',
         'skills',
         'schedule',
+        'timeSlots',
         'startDate',
         'endDate',
         'slots',

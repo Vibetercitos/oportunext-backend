@@ -101,7 +101,9 @@ describe('Contrato de la API de perfiles (e2e)', () => {
       .expect(400);
 
     expect(response.body.code).toBe('VALIDATION_ERROR');
-    expect(response.body.fields.map((field: { field: string }) => field.field)).toEqual(
+    expect(
+      response.body.fields.map((field: { field: string }) => field.field),
+    ).toEqual(
       expect.arrayContaining(['lastName', 'documentType', 'documentNumber']),
     );
   });
@@ -156,7 +158,11 @@ describe('Contrato de la API de perfiles (e2e)', () => {
       .http()
       .post('/perfil/cv/upload-url')
       .set('Authorization', bearer(session))
-      .send({ fileName: 'cv.pdf', contentType: 'application/pdf', sizeBytes: 1000 })
+      .send({
+        fileName: 'cv.pdf',
+        contentType: 'application/pdf',
+        sizeBytes: 1000,
+      })
       .expect(201);
     await t
       .http()
@@ -169,7 +175,11 @@ describe('Contrato de la API de perfiles (e2e)', () => {
       .http()
       .post('/perfil/cv/upload-url')
       .set('Authorization', bearer(session))
-      .send({ fileName: 'cv-2.pdf', contentType: 'application/pdf', sizeBytes: 1000 })
+      .send({
+        fileName: 'cv-2.pdf',
+        contentType: 'application/pdf',
+        sizeBytes: 1000,
+      })
       .expect(201);
     const response = await t
       .http()

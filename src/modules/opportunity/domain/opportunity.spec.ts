@@ -12,6 +12,7 @@ const complete: OpportunityInput = {
   skills: ['Matemática', 'Paciencia'],
   modality: 'in_person',
   schedule: 'Sábados de 9:00 a 12:00',
+  timeSlots: ['weekends'],
   startDate: '2026-11-01',
   endDate: '2026-12-15',
   slots: 10,
@@ -153,6 +154,7 @@ describe('Opportunity', () => {
         'category',
         'skills',
         'schedule',
+        'timeSlots',
         'startDate',
         'endDate',
         'slots',
@@ -161,6 +163,23 @@ describe('Opportunity', () => {
         'location.coordinates',
       ]);
       expect(opportunity.statusAt(now)).toBe('draft');
+    });
+
+    it('Sin franja horaria: no se publica', () => {
+      const opportunity = draft({ ...complete, timeSlots: [] });
+      expect(fieldsOf(() => opportunity.publish(now))).toEqual(['timeSlots']);
+    });
+
+    it('guarda las franjas sin repetir y en orden, y rechaza las desconocidas', () => {
+      expect(
+        draft({
+          title: 'T',
+          timeSlots: ['weekends', 'weekday_mornings', 'weekends'],
+        }).toProps().timeSlots,
+      ).toEqual(['weekday_mornings', 'weekends']);
+      expect(
+        fieldsOf(() => draft({ title: 'T', timeSlots: ['flexible'] })),
+      ).toEqual(['timeSlots.0']);
     });
 
     it('una convocatoria virtual se publica sin ubicación', () => {

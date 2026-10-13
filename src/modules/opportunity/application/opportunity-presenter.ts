@@ -6,6 +6,7 @@ import {
   type OpportunityModality,
   type OpportunityStatus,
   type RemovalOrigin,
+  type TimeSlot,
 } from '../domain/opportunity.js';
 import type { OpportunityImageStoragePort } from './ports/opportunity-image-storage.port.js';
 import type {
@@ -29,6 +30,7 @@ export interface OpportunityView {
   skills: string[];
   modality: OpportunityModality | null;
   schedule: string | null;
+  timeSlots: TimeSlot[];
   startDate: string | null;
   endDate: string | null;
   slots: number | null;
@@ -87,6 +89,7 @@ export class OpportunityPresenter {
       skills: props.skills,
       modality: props.modality,
       schedule: props.schedule,
+      timeSlots: props.timeSlots,
       startDate: props.startDate,
       endDate: props.endDate,
       slots: props.slots,

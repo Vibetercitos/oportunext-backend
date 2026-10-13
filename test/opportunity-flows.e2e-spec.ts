@@ -135,8 +135,9 @@ describe('Flujos de convocatorias (e2e)', () => {
       actorId: crypto.randomUUID(),
     });
 
-    clock.advance(61 * DAY);
-    onTestFinished(() => clock.advance(-61 * DAY));
+    // Well past the end date (today + 60), whatever the UTC/Lima date gap.
+    clock.advance(70 * DAY);
+    onTestFinished(() => clock.advance(-70 * DAY));
 
     const closed = await as(manager)
       .get('/opportunities/mine?status=closed')

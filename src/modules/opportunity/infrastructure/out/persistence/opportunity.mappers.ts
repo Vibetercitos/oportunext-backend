@@ -27,6 +27,7 @@ export function opportunityToProps(
     skills: row.skills,
     modality: row.modality,
     schedule: row.schedule,
+    timeSlots: row.timeSlots,
     startDate: row.startDate,
     endDate: row.endDate,
     slots: row.slots,

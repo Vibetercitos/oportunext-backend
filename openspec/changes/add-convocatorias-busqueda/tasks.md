@@ -2,8 +2,8 @@
 
 ## 1. Franjas horarias en la convocatoria
 
-- [ ] 1.1 Dominio: `timeSlots` (lista sin repetidos de `weekday_mornings`, `weekday_afternoons`, `weekday_evenings` y `weekends`), opcional en el borrador y obligatoria para publicar; verificar con tests unitarios "Sin franja horaria" y que los valores fuera de la lista se rechazan
-- [ ] 1.2 Contrato y persistencia: `timeSlots` en el esquema Zod, la respuesta, el modelo ORM y el mapper, y verificar con la prueba de persistencia y los e2e de publicación
+- [x] 1.1 Dominio: `timeSlots` (lista sin repetidos de `weekday_mornings`, `weekday_afternoons`, `weekday_evenings` y `weekends`), opcional en el borrador y obligatoria para publicar; verificar con tests unitarios "Sin franja horaria" y que los valores fuera de la lista se rechazan
+- [x] 1.2 Contrato y persistencia: `timeSlots` en el esquema Zod, la respuesta, el modelo ORM, el mapper y la migración `AddOpportunityTimeSlots` (aplica y revierte limpio), y verificar con la prueba de persistencia y los e2e de publicación
 
 ## 2. Puertos y casos de uso de búsqueda (con tests de dominio)
 
