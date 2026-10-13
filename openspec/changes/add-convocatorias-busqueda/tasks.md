@@ -18,16 +18,16 @@
 
 ## 4. Adaptadores de entrada (HTTP)
 
-- [ ] 4.1 `OpportunitySearchController` (`GET /opportunities` y `GET /opportunities/:id`) con validación Zod, registrado después de `OpportunityController`; verificar con tests e2e los códigos del contrato y que `GET /opportunities/mine` sigue funcionando
+- [x] 4.1 `OpportunitySearchController` (`GET /opportunities` y `GET /opportunities/:id`) con validación Zod, registrado después de `OpportunityController`; verificar con tests e2e los códigos del contrato y que `GET /opportunities/mine` sigue funcionando
 
 ## 5. Perfil de la organización
 
-- [ ] 5.1 Adaptador de `OrganizationOpportunitiesPort` con las convocatorias visibles, en lugar del adaptador vacío, y verificar con test e2e "Perfil con convocatorias publicadas"
+- [x] 5.1 Adaptador de `OrganizationOpportunitiesPort` con las convocatorias visibles, en lugar del adaptador vacío, y verificar con test e2e "Perfil con convocatorias publicadas"
 
 ## 6. Verificación de extremo a extremo
 
-- [ ] 6.1 Test e2e: publicar convocatorias en tres departamentos → filtrar por uno → solo esa aparece, y verificar que pasa en CI (`npm run test:e2e`)
-- [ ] 6.2 Test e2e: "cerca de mí" con radio de 10 km excluye una convocatoria a unos 15 km, y con `near=profile` usa el distrito del perfil; verificar que pasa en CI
+- [x] 6.1 Test e2e: publicar convocatorias en tres departamentos → filtrar por uno → solo esa aparece, y verificar que pasa en CI (`npm run test:e2e`)
+- [x] 6.2 Test e2e: "cerca de mí" con radio de 10 km excluye una convocatoria a unos 15 km, y con `near=profile` usa el distrito del perfil; verificar que pasa en CI
 
 ## Workflow follow-up
 

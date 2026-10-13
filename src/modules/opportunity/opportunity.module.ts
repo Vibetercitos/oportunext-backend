@@ -19,7 +19,16 @@ import {
 } from './application/ports/opportunity.port.js';
 import { OpportunityQueryPort } from './application/ports/opportunity.query.port.js';
 import { OpportunityRepositoryPort } from './application/ports/opportunity.repository.port.js';
+import { OrganizationOpportunitiesPort } from '../identity/application/ports/organization-opportunities.port.js';
+import { OpportunitySearchPort } from './application/ports/opportunity-search.port.js';
+import { VolunteerLocationPort } from './application/ports/volunteer-location.port.js';
 import { GeocodeAddress } from './application/use-cases/geocode-address.use-case.js';
+import {
+  GetOpportunityDetail,
+  ReferenceResolver,
+  SearchOpportunities,
+} from './application/use-cases/opportunity-search.use-cases.js';
+import { VisibleOpportunitiesOfOrganization } from './application/use-cases/organization-opportunities.js';
 import {
   CreateOpportunity,
   GetOwnOpportunity,
@@ -40,6 +49,7 @@ import {
   RemoveOpportunity,
 } from './application/use-cases/opportunity-public-ports.js';
 import { AdminOpportunitiesController } from './infrastructure/in/http/admin-opportunities.controller.js';
+import { OpportunitySearchController } from './infrastructure/in/http/opportunity-search.controller.js';
 import { OpportunityController } from './infrastructure/in/http/opportunity.controller.js';
 import { GeocodingCacheOrmEntity } from './infrastructure/out/geocoding/geocoding-cache.orm.entity.js';
 import {
@@ -52,7 +62,9 @@ import {
   OpportunityImageOrmEntity,
   OpportunityOrmEntity,
 } from './infrastructure/out/persistence/opportunity.orm.entity.js';
+import { ProfileVolunteerLocation } from './infrastructure/out/persistence/profile-volunteer-location.js';
 import { TypeOrmOpportunityQuery } from './infrastructure/out/persistence/typeorm-opportunity.query.js';
+import { TypeOrmOpportunitySearch } from './infrastructure/out/persistence/typeorm-opportunity.search.js';
 import { TypeOrmOpportunityRepository } from './infrastructure/out/persistence/typeorm-opportunity.repository.js';
 import { CloudinaryImageStorage } from './infrastructure/out/storage/cloudinary-image-storage.js';
 
@@ -88,10 +100,17 @@ const clock = Clock;
     ]),
     LocationModule,
   ],
-  controllers: [OpportunityController, AdminOpportunitiesController],
+  // Order matters: GET /opportunities/mine must be matched before /:id.
+  controllers: [
+    OpportunityController,
+    AdminOpportunitiesController,
+    OpportunitySearchController,
+  ],
   providers: [
     { provide: opportunities, useClass: TypeOrmOpportunityRepository },
     { provide: queries, useClass: TypeOrmOpportunityQuery },
+    { provide: OpportunitySearchPort, useClass: TypeOrmOpportunitySearch },
+    { provide: VolunteerLocationPort, useClass: ProfileVolunteerLocation },
     { provide: GeocodingCacheStore, useClass: TypeOrmGeocodingCache },
     {
       provide: GeocodingPort,
@@ -142,6 +161,25 @@ const clock = Clock;
         new OpportunityDirectory(repository, systemClock),
       inject: [opportunities, clock],
     },
+    useCase(ReferenceResolver, [VolunteerLocationPort, LocationPort]),
+    useCase(SearchOpportunities, [
+      OpportunitySearchPort,
+      ReferenceResolver,
+      storage,
+      clock,
+    ]),
+    useCase(GetOpportunityDetail, [
+      OpportunitySearchPort,
+      ReferenceResolver,
+      storage,
+      clock,
+    ]),
+    {
+      provide: OrganizationOpportunitiesPort,
+      useFactory: (search: OpportunitySearchPort, systemClock: Clock) =>
+        new VisibleOpportunitiesOfOrganization(search, systemClock),
+      inject: [OpportunitySearchPort, clock],
+    },
     {
       provide: OpportunityRemovalPort,
       useFactory: (repository: OpportunityRepositoryPort, systemClock: Clock) =>
@@ -149,6 +187,10 @@ const clock = Clock;
       inject: [opportunities, clock],
     },
   ],
-  exports: [OpportunityPort, OpportunityRemovalPort],
+  exports: [
+    OpportunityPort,
+    OpportunityRemovalPort,
+    OrganizationOpportunitiesPort,
+  ],
 })
 export class OpportunityModule {}

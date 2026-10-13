@@ -10,6 +10,7 @@ import { TransactionManager } from '../../shared/application/transaction-manager
 import type { Env } from '../../shared/config/env.js';
 import { ValidationError } from '../../shared/domain/application-error.js';
 import { SecurityModule } from '../../shared/security/security.module.js';
+import { OpportunityModule } from '../opportunity/opportunity.module.js';
 import { OrganizationProfilePresenter } from './application/organization-profile-presenter.js';
 import { PasswordLinkRedeemer } from './application/password-link-redeemer.js';
 import { AccountActionTokenRepositoryPort } from './application/ports/account-action-token.repository.port.js';
@@ -49,7 +50,6 @@ import { AdminUsersController } from './infrastructure/in/http/admin-users.contr
 import { AuthController } from './infrastructure/in/http/auth.controller.js';
 import { OrganizationProfileController } from './infrastructure/in/http/organization-profile.controller.js';
 import { SmtpMailSender } from './infrastructure/out/mail/smtp-mail-sender.js';
-import { EmptyOrganizationOpportunities } from './infrastructure/out/opportunities/empty-organization-opportunities.js';
 import { AccountActionTokenOrmEntity } from './infrastructure/out/persistence/account-action-token.orm.entity.js';
 import { OrganizationOrmEntity } from './infrastructure/out/persistence/organization.orm.entity.js';
 import { RefreshTokenOrmEntity } from './infrastructure/out/persistence/refresh-token.orm.entity.js';
@@ -101,6 +101,8 @@ const orgOpportunities = OrganizationOpportunitiesPort;
       AccountActionTokenOrmEntity,
     ]),
     SecurityModule,
+    // Provides OrganizationOpportunitiesPort (opportunities of the profile).
+    OpportunityModule,
   ],
   controllers: [
     AuthController,
@@ -143,8 +145,6 @@ const orgOpportunities = OrganizationOpportunitiesPort;
       },
       inject: [ConfigService],
     },
-    // Stand-in until convocatorias/publicacion exists (design.md).
-    { provide: orgOpportunities, useClass: EmptyOrganizationOpportunities },
 
     // Application services and use cases.
     useCase(SessionIssuer, [refreshTokens, tokens, clock]),

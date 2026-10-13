@@ -5,7 +5,10 @@ import {
 } from '../../../../../shared/application/pagination.js';
 import {
   IMAGE_KINDS,
+  OPPORTUNITY_CATEGORIES,
+  OPPORTUNITY_MODALITIES,
   OPPORTUNITY_STATUSES,
+  TIME_SLOTS,
 } from '../../../domain/opportunity.js';
 
 /**
@@ -79,3 +82,55 @@ export const confirmImageSchema = z.object({
   publicId: z.string().min(1).max(255),
 });
 export type ConfirmImageBody = z.infer<typeof confirmImageSchema>;
+
+/** `a,b,c` → only values of the list. */
+const listOf = <T extends readonly [string, ...string[]]>(values: T) =>
+  z
+    .string()
+    .max(200)
+    .transform((value) => value.split(',').filter(Boolean))
+    .pipe(z.array(z.enum(values)).max(values.length))
+    .optional();
+
+const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+export const referenceQuerySchema = z.object({
+  near: z.enum(['here', 'profile']).optional(),
+  lat: z.coerce.number().min(-90).max(90).optional(),
+  lng: z.coerce.number().min(-180).max(180).optional(),
+});
+export type ReferenceQueryParams = z.infer<typeof referenceQuerySchema>;
+
+export const searchQuerySchema = referenceQuerySchema.extend({
+  q: z.string().max(100).optional(),
+  category: listOf(OPPORTUNITY_CATEGORIES),
+  modality: listOf(OPPORTUNITY_MODALITIES),
+  timeSlot: listOf(TIME_SLOTS),
+  from: date.optional(),
+  to: date.optional(),
+  department: z
+    .string()
+    .regex(/^\d{2}$/)
+    .optional(),
+  province: z
+    .string()
+    .regex(/^\d{4}$/)
+    .optional(),
+  district: z
+    .string()
+    .regex(/^\d{6}$/)
+    .optional(),
+  includeRemote: z
+    .enum(['true', 'false'])
+    .transform((value) => value === 'true')
+    .optional(),
+  radiusKm: z.coerce.number().int().optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(MAX_PAGE_SIZE)
+    .default(DEFAULT_PAGE_SIZE),
+});
+export type SearchQueryParams = z.infer<typeof searchQuerySchema>;
