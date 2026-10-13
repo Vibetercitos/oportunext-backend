@@ -27,6 +27,12 @@ import {
   type TimeSlot,
 } from '../../../domain/opportunity.js';
 
+/**
+ * Spanish full text over title, description and skills, lowercase and
+ * without accents (`translate` is immutable; `unaccent` cannot be used here).
+ */
+export const SEARCH_VECTOR_EXPRESSION = `to_tsvector('spanish'::regconfig, translate(lower(coalesce("title", '') || ' ' || coalesce("description", '') || ' ' || coalesce("skills"::text, '')), 'áéíóúüñ', 'aeiouun'))`;
+
 const coordinate = (name: string) =>
   Column({
     name,
@@ -47,6 +53,10 @@ const coordinate = (name: string) =>
   'createdAt',
 ])
 @Index('IDX_opportunities_status_end_date', ['status', 'endDate'])
+// GIN and GiST indexes created by the AddOpportunitySearch migration.
+@Index('IDX_opportunities_search_vector', { synchronize: false })
+@Index('IDX_opportunities_time_slots', { synchronize: false })
+@Index('IDX_opportunities_earth', { synchronize: false })
 export class OpportunityOrmEntity {
   @PrimaryColumn({ type: 'uuid', primaryKeyConstraintName: 'PK_opportunities' })
   id: string;
@@ -171,6 +181,18 @@ export class OpportunityOrmEntity {
 
   @Column({ name: 'updated_at', type: 'timestamptz' })
   updatedAt: Date;
+
+  /** Read-only: PostgreSQL computes it from the text columns. */
+  @Column({
+    name: 'search_vector',
+    type: 'tsvector',
+    select: false,
+    insert: false,
+    update: false,
+    generatedType: 'STORED',
+    asExpression: SEARCH_VECTOR_EXPRESSION,
+  })
+  searchVector?: string;
 
   @OneToMany(() => OpportunityImageOrmEntity, (image) => image.opportunity)
   images?: OpportunityImageOrmEntity[];

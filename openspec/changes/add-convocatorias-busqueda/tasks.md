@@ -12,9 +12,9 @@
 
 ## 3. Persistencia
 
-- [ ] 3.1 Migración `AddOpportunitySearch`: extensiones `cube` y `earthdistance`, tipo y columna `time_slots`, columna generada `search_vector` e índices GIN y GiST; verificar que `npm run migration:run` y `npm run migration:revert` aplican y revierten limpio
-- [ ] 3.2 `TypeOrmOpportunitySearch` (texto, filtros, ubicación, distancia y visibilidad con JOIN de solo lectura) y verificar con prueba de integración contra Postgres "Búsqueda por texto", "Varios filtros combinados", "Filtro por departamento", "Virtuales excluidas por defecto", "Fuera del radio elegido", "Organización desactivada" y "Convocatoria dada de baja o vencida excluida"
-- [ ] 3.3 `ProfileVolunteerLocation`: distrito del perfil en modo solo lectura y su punto central con `LocationPort`, y verificar con prueba de integración
+- [x] 3.1 Migración `AddOpportunitySearch`: extensiones `cube` y `earthdistance`, tipo y columna `time_slots`, columna generada `search_vector` e índices GIN y GiST; verificar que `npm run migration:run` y `npm run migration:revert` aplican y revierten limpio
+- [x] 3.2 `TypeOrmOpportunitySearch` (texto, filtros, ubicación, distancia y visibilidad con JOIN de solo lectura) y verificar con prueba de integración contra Postgres "Búsqueda por texto", "Varios filtros combinados", "Filtro por departamento", "Virtuales excluidas por defecto", "Fuera del radio elegido", "Organización desactivada" y "Convocatoria dada de baja o vencida excluida"
+- [x] 3.3 `ProfileVolunteerLocation`: distrito del perfil en modo solo lectura y su punto central con `LocationPort`, y verificar con prueba de integración
 
 ## 4. Adaptadores de entrada (HTTP)
 
