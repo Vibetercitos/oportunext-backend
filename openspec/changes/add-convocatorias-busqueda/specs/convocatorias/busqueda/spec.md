@@ -7,11 +7,11 @@ Dejar que un voluntario encuentre convocatorias publicadas y vigentes por texto,
 ## ADDED Requirements
 
 ### Requirement: Solo convocatorias publicadas y vigentes son visibles
-El sistema SHALL incluir en la búsqueda, el mapa y "cerca de mí" únicamente convocatorias en estado *publicada* y no vencidas.
+El sistema SHALL incluir en la búsqueda, el mapa, "cerca de mí" y el detalle únicamente convocatorias en estado `published` cuya fecha de cierre no pasó (en la zona horaria `America/Lima`).
 
 #### Scenario: Convocatoria dada de baja o vencida excluida
-- **WHEN** una convocatoria está *dada de baja* o vencida
-- **THEN** no aparece en los resultados de búsqueda, mapa ni "cerca de mí"
+- **WHEN** una convocatoria está dada de baja, cerrada por vencimiento o en borrador
+- **THEN** no aparece en los resultados de búsqueda, mapa ni "cerca de mí", y su detalle responde 404 con el código `NOT_FOUND`
 
 ### Requirement: Convocatorias de organizaciones desactivadas no son visibles
 El sistema SHALL excluir de la búsqueda, el mapa, "cerca de mí" y el detalle las convocatorias de una organización desactivada, y SHALL volver a incluirlas cuando la organización se reactiva.
@@ -25,18 +25,26 @@ El sistema SHALL excluir de la búsqueda, el mapa, "cerca de mí" y el detalle l
 - **THEN** sus convocatorias publicadas y vigentes vuelven a aparecer
 
 ### Requirement: Búsqueda por texto y filtros
-El sistema SHALL permitir buscar convocatorias por texto libre y filtrar por área, modalidad, horario y fecha, combinando varios filtros a la vez.
+El sistema SHALL permitir buscar convocatorias por texto libre, sin distinguir mayúsculas ni tildes, sobre el título, la descripción y las habilidades, y filtrar por categoría, modalidad, franja horaria y fechas, combinando varios filtros a la vez.
 
 #### Scenario: Búsqueda sin filtros
 - **WHEN** el voluntario busca sin aplicar ningún filtro
-- **THEN** el sistema devuelve las convocatorias publicadas y vigentes, de la más reciente a la más antigua
+- **THEN** el sistema devuelve, paginadas, las convocatorias visibles de la más reciente a la más antigua
+
+#### Scenario: Búsqueda por texto
+- **WHEN** el voluntario busca "educacion" sin tilde
+- **THEN** el sistema devuelve las convocatorias que mencionan "educación" en el título, la descripción o las habilidades
 
 #### Scenario: Varios filtros combinados
 - **WHEN** el voluntario aplica más de un filtro a la vez
 - **THEN** el sistema devuelve solo las convocatorias que cumplen todos los filtros aplicados
 
+#### Scenario: Filtro por franja horaria
+- **WHEN** el voluntario filtra por "fines de semana"
+- **THEN** el sistema devuelve las convocatorias que tienen esa franja entre las suyas
+
 ### Requirement: Filtro por ubicación
-El sistema SHALL permitir filtrar por departamento y, opcionalmente, provincia y distrito, y SHALL permitir incluir convocatorias virtuales en el resultado cuando el voluntario lo pide explícitamente.
+El sistema SHALL permitir filtrar por departamento, provincia o distrito de la división territorial del INEI, y SHALL incluir las convocatorias virtuales en ese resultado solo cuando el voluntario lo pide explícitamente.
 
 #### Scenario: Filtro por departamento
 - **WHEN** el voluntario filtra por un departamento
@@ -47,15 +55,19 @@ El sistema SHALL permitir filtrar por departamento y, opcionalmente, provincia y
 - **THEN** las convocatorias virtuales no aparecen en el resultado
 
 ### Requirement: "Cerca de mí"
-El sistema SHALL permitir ordenar las convocatorias presenciales o híbridas por distancia a un punto de referencia, dentro de un radio de 5, 10, 25 o 50 km, mostrando la distancia de cada una. El punto de referencia es la ubicación actual del navegador si el voluntario la comparte, o el distrito de su perfil si no.
+El sistema SHALL permitir ordenar las convocatorias presenciales o híbridas por distancia a un punto de referencia, dentro de un radio de 5, 10, 25 o 50 km, mostrando la distancia de cada una. El punto de referencia es la ubicación actual del navegador si el voluntario la comparte, o el punto central del distrito de su perfil si no.
 
 #### Scenario: Con permiso de ubicación del navegador
 - **WHEN** el voluntario activa "cerca de mí" y comparte su ubicación actual
-- **THEN** el sistema calcula la distancia desde esa ubicación y no la guarda
+- **THEN** el sistema calcula la distancia desde esa ubicación, ordena por distancia y no guarda la ubicación
 
 #### Scenario: Sin permiso de ubicación del navegador
 - **WHEN** el voluntario activa "cerca de mí" sin compartir su ubicación actual
-- **THEN** el sistema usa el distrito de su perfil como punto de referencia
+- **THEN** el sistema usa el punto central del distrito de su perfil como referencia y lo indica en la respuesta
+
+#### Scenario: Perfil sin distrito
+- **WHEN** el voluntario activa "cerca de mí" sin compartir su ubicación y su perfil no tiene un distrito reconocible
+- **THEN** el sistema responde 400 con el código `PROFILE_LOCATION_MISSING`
 
 #### Scenario: Fuera del radio elegido
 - **WHEN** una convocatoria presencial o híbrida está más lejos que el radio elegido
@@ -66,8 +78,15 @@ El sistema SHALL permitir ordenar las convocatorias presenciales o híbridas por
 - **THEN** las convocatorias virtuales no se incluyen, porque no tienen ubicación con la que calcular distancia
 
 ### Requirement: Detalle de una convocatoria
-El sistema SHALL devolver toda la información de una convocatoria publicada: datos generales, ubicación (si tiene) y la distancia al voluntario cuando esté disponible.
+El sistema SHALL devolver la información pública de una convocatoria visible: datos generales, organización, imágenes, ubicación si la tiene y la distancia al voluntario cuando se puede calcular. SHALL omitir los datos internos, como quién la creó.
 
 #### Scenario: Ver el detalle
-- **WHEN** el voluntario pide el detalle de una convocatoria publicada y vigente
-- **THEN** el sistema devuelve toda su información, su ubicación en el mapa si la tiene, y la distancia al voluntario si se puede calcular
+- **WHEN** el voluntario pide el detalle de una convocatoria visible
+- **THEN** el sistema devuelve su información pública, su ubicación en el mapa si la tiene y la distancia al voluntario si se puede calcular
+
+### Requirement: Convocatorias en el perfil de la organización
+El sistema SHALL mostrar en el perfil de una organización sus convocatorias visibles.
+
+#### Scenario: Perfil con convocatorias publicadas
+- **WHEN** alguien abre el perfil de una organización que tiene convocatorias publicadas y vigentes
+- **THEN** el perfil las lista con su título y su categoría
