@@ -51,8 +51,25 @@ export class FakeLocations extends LocationPort {
     return this.districts.get(code) ?? null;
   }
 
-  async findDistrictByNames(): Promise<DistrictInfo | null> {
-    return null;
+  /** Like the real adapter: no accents, no case. */
+  async findDistrictByNames(names: {
+    department: string;
+    province: string;
+    district: string;
+  }): Promise<DistrictInfo | null> {
+    const plain = (value: string) =>
+      value
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toUpperCase();
+    return (
+      [...this.districts.values()].find(
+        (d) =>
+          plain(d.name) === plain(names.district) &&
+          plain(d.province.name) === plain(names.province) &&
+          plain(d.department.name) === plain(names.department),
+      ) ?? null
+    );
   }
 }
 

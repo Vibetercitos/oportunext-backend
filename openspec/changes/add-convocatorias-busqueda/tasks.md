@@ -7,8 +7,8 @@
 
 ## 2. Puertos y casos de uso de búsqueda (con tests de dominio)
 
-- [ ] 2.1 Puertos `OpportunitySearchPort` (buscar con criterios y leer una visible) y `VolunteerLocationPort` (distrito del perfil)
-- [ ] 2.2 Casos de uso "Buscar convocatorias" y "Ver el detalle": criterios, punto de referencia (navegador o perfil) y visibilidad; verificar con tests unitarios "Sin permiso de ubicación del navegador", "Perfil sin distrito" y que el radio solo acepta 5, 10, 25 o 50 km
+- [x] 2.1 Puertos `OpportunitySearchPort` (buscar con criterios y leer una visible) y `VolunteerLocationPort` (distrito del perfil)
+- [x] 2.2 Casos de uso "Buscar convocatorias" y "Ver el detalle": criterios, punto de referencia (navegador o perfil) y visibilidad; verificar con tests unitarios "Sin permiso de ubicación del navegador", "Perfil sin distrito" y que el radio solo acepta 5, 10, 25 o 50 km
 
 ## 3. Persistencia
 
