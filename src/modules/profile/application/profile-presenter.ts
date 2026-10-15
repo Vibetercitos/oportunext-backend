@@ -33,6 +33,8 @@ export type ManagerProfileView = Omit<OwnerProfileView, 'documentNumber'> & {
   cvDownloadUrl: string | null;
 };
 
+export type ManagerProfileSummary = Omit<ManagerProfileView, 'cvDownloadUrl'>;
+
 export class ProfilePresenter {
   constructor(private readonly storage: ProfileFileStoragePort) {}
 
@@ -109,12 +111,17 @@ export class ProfilePresenter {
   }
 
   async manager(profile: Profile): Promise<ManagerProfileView> {
-    const owner = await this.owner(profile);
-    const { documentNumber: _documentNumber, ...visible } = owner;
+    const visible = await this.managerSummary(profile);
     const cvKey = profile.toProps().cvKey;
     return {
       ...visible,
       cvDownloadUrl: cvKey ? await this.storage.createReadUrl(cvKey) : null,
     };
+  }
+
+  async managerSummary(profile: Profile): Promise<ManagerProfileSummary> {
+    const owner = await this.owner(profile);
+    const { documentNumber: _documentNumber, ...visible } = owner;
+    return visible;
   }
 }

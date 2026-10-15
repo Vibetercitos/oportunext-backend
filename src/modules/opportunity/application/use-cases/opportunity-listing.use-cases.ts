@@ -1,4 +1,5 @@
 import type { Clock } from '../../../../shared/application/clock.port.js';
+import type { ApplicationCountPort } from '../../../application/application/ports/application-count.port.js';
 import type {
   Page,
   PageQuery,
@@ -22,6 +23,7 @@ export class ListOwnOpportunities {
     private readonly queries: OpportunityQueryPort,
     private readonly presenter: OpportunityPresenter,
     private readonly clock: Clock,
+    private readonly counts?: ApplicationCountPort,
   ) {}
 
   async execute(
@@ -34,7 +36,20 @@ export class ListOwnOpportunities {
       ...input,
       today: limaDate(now),
     });
-    return this.presenter.presentPage(page, now);
+    const presented = this.presenter.presentPage(page, now);
+    if (!this.counts) return presented;
+    const counts = await this.counts.getCounts(page.items.map((item) => item.opportunity.id));
+    const byId = new Map(counts.map((item) => [item.opportunityId, item]));
+    return {
+      ...presented,
+      items: presented.items.map((item) => ({
+        ...item,
+        applicationCounts: {
+          total: byId.get(item.id)?.total ?? 0,
+          pendingReview: byId.get(item.id)?.pendingReview ?? 0,
+        },
+      })),
+    };
   }
 }
 

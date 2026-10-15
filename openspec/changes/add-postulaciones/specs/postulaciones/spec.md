@@ -21,12 +21,16 @@ El sistema SHALL permitir que un voluntario con el perfil completo postule a una
 - **WHEN** un voluntario intenta postular dos veces a la misma convocatoria
 - **THEN** el sistema rechaza la segunda postulación
 
+#### Scenario: Convocatoria no disponible
+- **WHEN** un voluntario intenta postular a una convocatoria inexistente, vencida, no publicada o de una organización inactiva
+- **THEN** el sistema rechaza la postulación sin crearla
+
 ### Requirement: Seguimiento de postulaciones
-El sistema SHALL permitir que el voluntario vea el estado de todas sus postulaciones.
+El sistema SHALL permitir que el voluntario vea el estado de todas sus postulaciones, junto con el título, la organización y la categoría de cada convocatoria.
 
 #### Scenario: Ver mis postulaciones
 - **WHEN** un voluntario pide la lista de sus postulaciones
-- **THEN** el sistema devuelve cada una con su estado actual
+- **THEN** el sistema devuelve cada una con su estado actual, título, organización y categoría
 
 ### Requirement: Retirar una postulación
 El sistema SHALL permitir que el voluntario retire una postulación propia mientras está *enviada* o *en revisión*, y SHALL impedirlo si ya está *aceptada* o *rechazada*.
@@ -44,7 +48,7 @@ El sistema SHALL permitir que un gestor vea el perfil y el CV de quienes postula
 
 #### Scenario: Gestor ve un postulante de su organización
 - **WHEN** un gestor pide el perfil y el CV de alguien que postuló a una convocatoria de su organización
-- **THEN** el sistema se lo muestra
+- **THEN** el sistema le muestra el perfil y entrega una URL firmada temporal para el CV, si existe, dejando registro de ese acceso
 
 #### Scenario: Gestor intenta ver un perfil no autorizado
 - **WHEN** un gestor pide el perfil o el CV de un voluntario que no postuló a ninguna convocatoria de su organización
@@ -60,3 +64,10 @@ El sistema SHALL permitir que el gestor de la organización dueña de la convoca
 #### Scenario: Gestor intenta cambiar el estado de una postulación ajena
 - **WHEN** un gestor intenta cambiar el estado de una postulación de una convocatoria que no es de su organización
 - **THEN** el sistema deniega el acceso
+
+### Requirement: Conteo de postulantes por convocatoria
+El sistema SHALL exponer al módulo de convocatorias el total de postulaciones no retiradas y cuántas siguen pendientes de revisión para cada convocatoria del gestor.
+
+#### Scenario: Mis convocatorias con conteo
+- **WHEN** el gestor solicita sus convocatorias
+- **THEN** el módulo de convocatorias puede consultar los conteos por lote y mostrar total y pendientes de revisión

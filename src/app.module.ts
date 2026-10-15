@@ -12,6 +12,8 @@ import { IdentityModule } from './modules/identity/identity.module.js';
 import { LocationModule } from './modules/location/location.module.js';
 import { OpportunityModule } from './modules/opportunity/opportunity.module.js';
 import { ProfileModule } from './modules/profile/profile.module.js';
+import { ApplicationModule } from './modules/application/application.module.js';
+import { AuditModule } from './modules/audit/audit.module.js';
 import { SharedModule } from './shared/infrastructure/shared.module.js';
 import { SecurityModule } from './shared/security/security.module.js';
 
@@ -56,6 +58,8 @@ const ext = __filename.endsWith('.ts') ? 'ts' : 'js';
     LocationModule,
     OpportunityModule,
     ProfileModule,
+    ApplicationModule,
+    AuditModule,
   ],
   controllers: [HealthController],
   providers: [

@@ -7,9 +7,10 @@ Cierra el ciclo que `convocatorias/busqueda` abre: encontrar una convocatoria no
 ## What Changes
 
 - El voluntario postula a una convocatoria usando los datos de su perfil; no puede postular dos veces a la misma ni sin perfil completo.
-- "Mis postulaciones": el voluntario ve el estado de cada una y puede retirar las que están *enviada* o *en revisión*.
+- "Mis postulaciones": el voluntario ve estado, título, organización y categoría de cada convocatoria, y puede retirar las que están *enviada* o *en revisión*.
 - El gestor revisa a los postulantes de sus propias convocatorias (perfil y CV) y cambia el estado de cada postulación: *en revisión*, *aceptada* o *rechazada*.
 - Cada cambio de estado dispara una notificación al voluntario (capability `notificaciones` se encarga de la entrega).
+- El listado del gestor obtiene conteos de postulantes y pendientes de revisión mediante un puerto de consulta por lote.
 
 ## Capabilities
 

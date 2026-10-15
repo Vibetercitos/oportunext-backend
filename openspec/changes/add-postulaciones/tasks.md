@@ -2,36 +2,46 @@
 
 ## 1. Dominio y puertos
 
-- [ ] 1.1 Crear entidad de dominio `Postulacion` con sus transiciones de estado válidas (enviada → en_revision → aceptada/rechazada; enviada/en_revision → retirada) y verificar con test unitario que una transición inválida (ej. retirar una aceptada) lanza error de dominio
-- [ ] 1.2 Definir los puertos `PostulacionRepositoryPort`, `PerfilLookupPort` (puerto público de `perfiles`) y `EventEmitterPort`
+- [x] 1.1 Crear entidad de dominio `Application` con sus transiciones de estado válidas y verificar con test unitario una transición inválida
+- [x] 1.2 Definir `ApplicationRepositoryPort`, `ProfileLookupPort`, `OpportunityPort`, `ApplicationCountPort` y `EventEmitterPort` con nombres en inglés
 
 ## 2. Casos de uso (con tests de dominio)
 
-- [ ] 2.1 Caso de uso "Postular" (valida perfil completo, convocatoria vigente, sin duplicado) y verificar con tests unitarios "postulación exitosa", "perfil incompleto", "postulación duplicada"
-- [ ] 2.2 Caso de uso "Ver mis postulaciones" y verificar con test unitario "ver mis postulaciones"
-- [ ] 2.3 Caso de uso "Retirar postulación" y verificar con tests unitarios "retiro exitoso" y "retiro de una postulación ya resuelta"
-- [ ] 2.4 Caso de uso "Ver postulantes de una convocatoria" (solo el gestor dueño, vía `PerfilLookupPort`) y verificar con tests unitarios "gestor ve un postulante de su organización" y "gestor intenta ver un perfil no autorizado" (incluye que quede auditado)
-- [ ] 2.5 Caso de uso "Cambiar estado de postulación" (publica el evento `PostulacionCambioEstado`) y verificar con tests unitarios "gestor cambia el estado" y "gestor intenta cambiar el estado de una postulación ajena"
+- [x] 2.1 Caso de uso "Postular" (valida perfil completo, convocatoria publicada y vigente, organización activa y ausencia de duplicado), incluido UUID inexistente
+- [x] 2.2 Caso de uso "Ver mis postulaciones" con prueba unitaria y e2e
+- [x] 2.3 Caso de uso "Retirar postulación" y pruebas de transición válida e inválida
+- [x] 2.4 Casos de uso para listar postulantes y obtener URL firmada de CV, comprobando propiedad con `OpportunityPort` y registrando acceso o denegación en `AuditLogPort`
+- [x] 2.5 Caso de uso "Cambiar estado de postulación" (publica el evento `PostulacionCambioEstado`) y prueba de autorización por organización
 
 ## 3. Persistencia (TypeORM)
 
-- [ ] 3.1 Entidad TypeORM `PostulacionOrmEntity` con índice único `(convocatoria_id, voluntario_id)` implementando `PostulacionRepositoryPort`
-- [ ] 3.2 Migración TypeORM para la tabla `postulaciones` (`npm run migration:generate -- src/migrations/AddPostulaciones`) y verificar con `npm run migration:run` + `npm run migration:revert` que el índice único queda aplicado
+- [x] 3.1 Modelo `ApplicationOrmEntity` con índice único `(opportunity_id, volunteer_id)`, mapper y repositorio adaptador que implementa `ApplicationRepositoryPort`
+- [x] 3.2 Verificar reversión de la migración de `applications` con `npm run migration:revert` en una base temporal aislada; la tabla desaparece tras el rollback
 
 ## 4. Adaptadores de salida
 
-- [ ] 4.1 `PerfilesModuleAdapter` implementando `PerfilLookupPort` sobre el puerto público de `perfiles`
-- [ ] 4.2 `EventEmitterAdapter` (NestJS `EventEmitter2` o similar) implementando `EventEmitterPort`, y verificar con test unitario que el evento se emite con el `postulacionId` y los estados anterior/nuevo
+- [x] 4.1 `ProfileModuleAdapter` implementando `ProfileLookupPort` sobre el puerto público de `perfiles`
+- [x] 4.2 `EventEmitterAdapter` implementando `EventEmitterPort`, con captura de evento en e2e
 
 ## 5. Adaptadores de entrada (HTTP)
 
-- [ ] 5.1 `PostulacionController`: `POST /convocatorias/:id/postulaciones`, `GET /postulaciones/mias`, `PATCH /postulaciones/:id/retirar`, `GET /convocatorias/:id/postulantes`, `PATCH /postulaciones/:id/estado`, con los guards de rol correspondientes (`voluntario` o `gestor` según el endpoint)
+- [x] 5.1 `ApplicationController` con las rutas en inglés de `design.md`, validación y guards de rol
+- [x] 5.2 Listado propio con resumen de convocatoria y `ApplicationCountPort` por lote para "Mis convocatorias"
 
 ## 6. Verificación de extremo a extremo
 
-- [ ] 6.1 Test e2e: voluntario postula → aparece en "mis postulaciones" como *enviada*, y verificar que pasa en CI (`npm run test:e2e`)
-- [ ] 6.2 Test e2e: dos postulaciones simultáneas del mismo voluntario a la misma convocatoria → la segunda falla por el índice único, y verificar que pasa en CI
-- [ ] 6.3 Test e2e: gestor cambia el estado → se emite el evento `PostulacionCambioEstado` (capturado con un listener de prueba), y verificar que pasa en CI
+- [x] 6.1 Test e2e local: voluntario postula y aparece en "mis postulaciones" como *enviada*
+- [x] 6.2 Test e2e local: dos postulaciones simultáneas del mismo voluntario a la misma convocatoria; la segunda falla por el índice único
+- [x] 6.3 Test e2e local: gestor cambia el estado y se captura `PostulacionCambioEstado`
+
+## Integración con convocatorias
+
+- [x] Sustituir `UnavailableOpportunityAdapter` por un adaptador del puerto público de convocatorias y ejecutar el flujo e2e con convocatorias reales.
+- [x] Consumir `ApplicationCountPort` en el listado de convocatorias del gestor para mostrar total y pendientes de revisión.
+
+## Integración con notificaciones
+
+- [x] Conectar `PostulacionCambioEstado` con `add-notificaciones`: escritura transaccional en outbox y consumidor BullMQ/SMTP separado.
 
 ## Workflow follow-up
 

@@ -118,6 +118,7 @@ export class TypeOrmOpportunityQuery extends OpportunityQueryPort {
         organization: {
           id: row.organization!.id,
           name: row.organization!.name,
+          isActive: row.organization!.isActive,
         },
         place: district
           ? {

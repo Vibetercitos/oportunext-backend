@@ -1,6 +1,7 @@
 import { NotFoundError } from '../../../shared/domain/application-error.js';
 import {
   type ManagerProfileView,
+  type ManagerProfileSummary,
   type OwnerProfileView,
   ProfilePresenter,
 } from './profile-presenter.js';
@@ -20,6 +21,11 @@ export class ProfileAccessService {
   async managerView(volunteerUserId: string): Promise<ManagerProfileView> {
     const profile = await this.profileFor(volunteerUserId);
     return this.presenter.manager(profile);
+  }
+
+  async managerSummary(volunteerUserId: string): Promise<ManagerProfileSummary> {
+    const profile = await this.profileFor(volunteerUserId);
+    return this.presenter.managerSummary(profile);
   }
 
   async adminView(volunteerUserId: string): Promise<OwnerProfileView> {

@@ -9,6 +9,8 @@ import { Clock } from '../../shared/application/clock.port.js';
 import type { Env } from '../../shared/config/env.js';
 import { LocationPort } from '../location/application/ports/location.port.js';
 import { LocationModule } from '../location/location.module.js';
+import { ApplicationCountModule } from '../application/application-count.module.js';
+import { ApplicationCountPort } from '../application/application/ports/application-count.port.js';
 import { OpportunityAccess } from './application/opportunity-access.js';
 import { OpportunityPresenter } from './application/opportunity-presenter.js';
 import { GeocodingPort } from './application/ports/geocoding.port.js';
@@ -99,6 +101,7 @@ const clock = Clock;
       GeocodingCacheOrmEntity,
     ]),
     LocationModule,
+    ApplicationCountModule,
   ],
   // Order matters: GET /opportunities/mine must be matched before /:id.
   controllers: [
@@ -149,7 +152,7 @@ const clock = Clock;
     useCase(UpdateOpportunity, [opportunities, access, presenter, clock]),
     useCase(PublishOpportunity, [opportunities, access, presenter, clock]),
     useCase(GetOwnOpportunity, [access, presenter, clock]),
-    useCase(ListOwnOpportunities, [queries, presenter, clock]),
+    useCase(ListOwnOpportunities, [queries, presenter, clock, ApplicationCountPort]),
     useCase(ListAllOpportunities, [queries, presenter, clock]),
     useCase(GeocodeAddress, [LocationPort, GeocodingPort]),
     useCase(RequestImageUpload, [access, storage, clock]),
@@ -189,6 +192,7 @@ const clock = Clock;
   ],
   exports: [
     OpportunityPort,
+    OpportunityQueryPort,
     OpportunityRemovalPort,
     OrganizationOpportunitiesPort,
   ],

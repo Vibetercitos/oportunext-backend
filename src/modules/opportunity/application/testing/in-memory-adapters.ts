@@ -117,6 +117,7 @@ export class InMemoryOpportunityQueries extends OpportunityQueryPort {
         id: props.organizationId,
         name:
           this.organizationNames.get(props.organizationId) ?? 'Organización',
+        isActive: true,
       },
       place: district
         ? {

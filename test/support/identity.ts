@@ -9,6 +9,7 @@ import {
 } from '../../src/modules/identity/application/testing/in-memory-adapters.js';
 import { Clock } from '../../src/shared/application/clock.port.js';
 import { SeedFirstAdmin } from '../../src/modules/identity/application/use-cases/seed-first-admin.use-case.js';
+import { OpportunityPort } from '../../src/modules/application/application/ports/opportunity.port.js';
 import { createTestApp } from './create-test-app.js';
 import { truncateIdentityTables } from './database.js';
 
@@ -30,6 +31,7 @@ export interface IdentityTestApp {
 export async function createIdentityTestApp(
   options: {
     clock?: FixedClock;
+    opportunity?: OpportunityPort;
     /** Replaces more providers, e.g. the adapters of another module. */
     override?: (builder: TestingModuleBuilder) => TestingModuleBuilder;
   } = {},
@@ -40,6 +42,8 @@ export async function createIdentityTestApp(
       builder.overrideProvider(MailSenderPort).useValue(mailer);
       if (options.clock)
         builder.overrideProvider(Clock).useValue(options.clock);
+      if (options.opportunity)
+        builder.overrideProvider(OpportunityPort).useValue(options.opportunity);
       return options.override ? options.override(builder) : builder;
     },
   });

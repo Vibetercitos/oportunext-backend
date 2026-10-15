@@ -28,11 +28,13 @@ Fuera del MVP 1 (quedan para después): Matching IA, ingesta automática de conv
 ```bash
 nvm use                                           # Node 24, la versión de .nvmrc
 cp .env.example .env
-docker compose -f docker-compose.dev.yml up -d   # levanta Postgres y Mailpit (correos en http://localhost:8025)
+docker compose -f docker-compose.dev.yml up -d   # levanta Postgres, Redis y Mailpit (correos en http://localhost:8025)
 npm install
 npm run migration:run                             # aplica migraciones pendientes
 npm run seed:admin                                # crea el primer administrador (ADMIN_EMAIL / ADMIN_PASSWORD)
 npm run start:dev
+# en otra terminal, tras compilar: procesa avisos de cambios de estado
+npm run build && npm run start:notifications
 ```
 
 ## Compilar y correr
@@ -53,6 +55,8 @@ npm run test       # unitarios
 npm run test:e2e   # end-to-end
 npm run test:cov   # cobertura
 ```
+
+La prueba de la cola de notificaciones se ejecuta cuando `REDIS_URL` está configurado; CI levanta Redis. El worker necesita PostgreSQL, Redis y SMTP configurados. En despliegues Railway debe existir un servicio separado para el worker con el comando `npm run start:notifications` y un servicio Redis; el CD actual solo despliega la API.
 
 ## Migraciones de base de datos
 

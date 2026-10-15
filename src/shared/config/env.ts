@@ -45,6 +45,7 @@ export const envSchema = z
     SMTP_USER: z.string().optional(),
     SMTP_PASSWORD: z.string().optional(),
     MAIL_FROM: z.string().min(1),
+    REDIS_URL: optionalNonEmpty,
 
     THROTTLE_LOGIN_LIMIT: positiveInt(5),
     THROTTLE_LOGIN_TTL_SECONDS: positiveInt(60),
