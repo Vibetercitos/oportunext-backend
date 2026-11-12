@@ -308,6 +308,17 @@ describe('API de convocatorias (e2e)', () => {
     });
   });
 
+  describe('GET /admin/opportunities/:id', () => {
+    it('muestra también borradores al administrador y restringe otros roles', async () => {
+      const draft = await createDraft({ title: 'Detalle administrativo' });
+      const response = await as(admin).get(`/admin/opportunities/${draft.id}`).expect(200);
+      expect(response.body).toMatchObject({ id: draft.id, title: 'Detalle administrativo', status: 'draft' });
+      await as(manager).get(`/admin/opportunities/${draft.id}`).expect(403);
+      await as(volunteer).get(`/admin/opportunities/${draft.id}`).expect(403);
+      await as(admin).get(`/admin/opportunities/${crypto.randomUUID()}`).expect(404);
+    });
+  });
+
   // Last: it uses up the geocoding rate limit of this app.
   describe('POST /opportunities/geocode', () => {
     it('Dirección encontrada y no encontrada', async () => {

@@ -1,0 +1,1 @@
+- [x] Exponer la ruta protegida y verificar el contrato.
