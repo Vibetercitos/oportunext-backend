@@ -20,6 +20,7 @@ import {
   type CreatedOrganization,
 } from '../../../application/use-cases/create-organization.use-case.js';
 import { ListOrganizations } from '../../../application/use-cases/list-organizations.use-case.js';
+import { GetAdminOrganizationOverview } from '../../../application/use-cases/get-admin-overview.use-cases.js';
 import {
   type CreateOrganizationBody,
   createOrganizationSchema,
@@ -37,6 +38,7 @@ export class AdminOrganizationsController {
     private readonly createOrganization: CreateOrganization,
     private readonly listOrganizations: ListOrganizations,
     private readonly changeOrganizationStatus: ChangeOrganizationStatus,
+    private readonly getOverview: GetAdminOrganizationOverview,
   ) {}
 
   @Post()
@@ -45,6 +47,11 @@ export class AdminOrganizationsController {
     @Body({ schema: createOrganizationSchema }) body: CreateOrganizationBody,
   ): Promise<CreatedOrganization> {
     return this.createOrganization.execute(body);
+  }
+
+  @Get(':id/overview')
+  overview(@Param('id', { schema: idSchema }) id: string) {
+    return this.getOverview.execute(id);
   }
 
   @Get()

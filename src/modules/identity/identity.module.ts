@@ -20,6 +20,7 @@ import { MailSenderPort } from './application/ports/mail-sender.port.js';
 import { OrganizationFileStoragePort } from './application/ports/organization-file-storage.port.js';
 import { OrganizationOpportunitiesPort } from './application/ports/organization-opportunities.port.js';
 import { OrganizationRepositoryPort } from './application/ports/organization.repository.port.js';
+import { AdminOverviewPort } from './application/ports/admin-overview.port.js';
 import { PasswordHasherPort } from './application/ports/password-hasher.port.js';
 import { RefreshTokenRepositoryPort } from './application/ports/refresh-token.repository.port.js';
 import { TokenServicePort } from './application/ports/token-service.port.js';
@@ -29,6 +30,7 @@ import { ChangeOrganizationStatus } from './application/use-cases/change-organiz
 import { ChangeUserStatus } from './application/use-cases/change-user-status.use-case.js';
 import { CreateOrganization } from './application/use-cases/create-organization.use-case.js';
 import { GetCurrentSession } from './application/use-cases/get-current-session.use-case.js';
+import { GetAdminOrganizationOverview, GetAdminUserOverview } from './application/use-cases/get-admin-overview.use-cases.js';
 import { GetOrganizationProfile } from './application/use-cases/get-organization-profile.use-case.js';
 import { ListOrganizations } from './application/use-cases/list-organizations.use-case.js';
 import { ListUsers } from './application/use-cases/list-users.use-case.js';
@@ -57,6 +59,7 @@ import { OrganizationOrmEntity } from './infrastructure/out/persistence/organiza
 import { RefreshTokenOrmEntity } from './infrastructure/out/persistence/refresh-token.orm.entity.js';
 import { TypeOrmAccountActionTokenRepository } from './infrastructure/out/persistence/typeorm-account-action-token.repository.js';
 import { TypeOrmOrganizationRepository } from './infrastructure/out/persistence/typeorm-organization.repository.js';
+import { TypeOrmAdminOverview } from './infrastructure/out/persistence/typeorm-admin-overview.js';
 import { TypeOrmRefreshTokenRepository } from './infrastructure/out/persistence/typeorm-refresh-token.repository.js';
 import { TypeOrmUserRepository } from './infrastructure/out/persistence/typeorm-user.repository.js';
 import { UserOrmEntity } from './infrastructure/out/persistence/user.orm.entity.js';
@@ -88,6 +91,7 @@ const transactions = TransactionManager;
 const clock = Clock;
 const orgStorage = OrganizationFileStoragePort;
 const orgOpportunities = OrganizationOpportunitiesPort;
+const adminOverview = AdminOverviewPort;
 
 /**
  * Implements the `identidad` and `organizaciones` capabilities: one module
@@ -117,6 +121,7 @@ const orgOpportunities = OrganizationOpportunitiesPort;
     // Port -> adapter.
     { provide: users, useClass: TypeOrmUserRepository },
     { provide: organizations, useClass: TypeOrmOrganizationRepository },
+    { provide: adminOverview, useClass: TypeOrmAdminOverview },
     { provide: refreshTokens, useClass: TypeOrmRefreshTokenRepository },
     { provide: actionTokens, useClass: TypeOrmAccountActionTokenRepository },
     {
@@ -199,6 +204,8 @@ const orgOpportunities = OrganizationOpportunitiesPort;
     ]),
     useCase(ResetPassword, [PasswordLinkRedeemer, refreshTokens]),
     useCase(ListUsers, [users]),
+    useCase(GetAdminUserOverview, [adminOverview]),
+    useCase(GetAdminOrganizationOverview, [adminOverview]),
     useCase(ChangeUserStatus, [users, refreshTokens, transactions, clock, AuditLogPort]),
     useCase(SeedFirstAdmin, [users, hasher, clock]),
     useCase(CreateOrganization, [

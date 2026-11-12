@@ -8,6 +8,7 @@ import {
   type StatusChange,
 } from '../../../application/use-cases/change-user-status.use-case.js';
 import { ListUsers } from '../../../application/use-cases/list-users.use-case.js';
+import { GetAdminUserOverview } from '../../../application/use-cases/get-admin-overview.use-cases.js';
 import {
   idSchema,
   type ListUsersQuery,
@@ -22,6 +23,7 @@ export class AdminUsersController {
   constructor(
     private readonly listUsers: ListUsers,
     private readonly changeUserStatus: ChangeUserStatus,
+    private readonly getOverview: GetAdminUserOverview,
   ) {}
 
   @Get()
@@ -29,6 +31,11 @@ export class AdminUsersController {
     @Query({ schema: listUsersQuerySchema }) query: ListUsersQuery,
   ): Promise<Page<UserListItem>> {
     return this.listUsers.execute(query);
+  }
+
+  @Get(':id/overview')
+  overview(@Param('id', { schema: idSchema }) id: string) {
+    return this.getOverview.execute(id);
   }
 
   @Patch(':id/status')
