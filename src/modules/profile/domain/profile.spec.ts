@@ -36,7 +36,6 @@ describe('Profile domain', () => {
     expect(profile.missingFields).toEqual([
       'birthDate',
       'location',
-      'profilePhoto',
       'skills',
       'interests',
       'experience',
@@ -51,7 +50,7 @@ describe('Profile domain', () => {
     ).toThrow(ValidationError);
   });
 
-  it('marca completo cuando tiene todos los campos requeridos excepto banner, galería y CV', () => {
+  it('marca completo cuando tiene todos los campos requeridos excepto foto, banner, galería y CV', () => {
     const profile = createProfile({
       birthDate: '1998-04-12',
       department: 'Lima',
@@ -66,10 +65,10 @@ describe('Profile domain', () => {
       bio: 'Me interesa colaborar en proyectos educativos.',
       availability: 'weekends',
     });
-    profile.setImageKey('profile_photo', 'profiles/user-1/profile-photo/a.jpg', now);
 
     expect(profile.isComplete).toBe(true);
     expect(profile.missingFields).toEqual([]);
+    expect(profile.toProps().profilePhotoKey).toBeNull();
     expect(profile.toProps().bannerPhotoKey).toBeNull();
     expect(profile.toProps().galleryPhotoKeys).toEqual([]);
     expect(profile.toProps().cvKey).toBeNull();

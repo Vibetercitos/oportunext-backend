@@ -20,17 +20,15 @@ class FakeOpportunities extends OpportunityPort {
 const opportunities = new FakeOpportunities();
 let t: IdentityTestApp;
 
+/** Complete profile without a profile photo: the photo is optional for applying. */
 async function completeVolunteerProfile(session: Session) {
-  await t.http().put('/perfil').set('Authorization', bearer(session)).send({
+  const saved = await t.http().put('/perfil').set('Authorization', bearer(session)).send({
     firstName: 'Ana', lastName: 'Torres', documentType: 'dni', documentNumber: '12345678',
     birthDate: '1998-04-12', department: 'Lima', province: 'Lima', district: 'Miraflores',
     skills: [{ label: 'Tutoría', source: 'catalog' }], interests: ['educacion'],
     experience: 'Experiencia en voluntariado', bio: 'Me gusta enseñar', availability: 'weekends',
   }).expect(200);
-  const upload = await t.http().post('/perfil/imagenes/upload-url').set('Authorization', bearer(session)).send({
-    type: 'profile_photo', fileName: 'foto.webp', contentType: 'image/webp', sizeBytes: 1000,
-  }).expect(201);
-  await t.http().post('/perfil/imagenes/confirmar').set('Authorization', bearer(session)).send({ type: 'profile_photo', key: upload.body.key }).expect(201);
+  expect(saved.body).toMatchObject({ isComplete: true, profilePhotoUrl: null });
 }
 
 async function setupActors() {

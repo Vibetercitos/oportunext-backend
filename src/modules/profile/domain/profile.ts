@@ -33,7 +33,6 @@ export const PROFILE_MISSING_FIELDS = [
   'documentNumber',
   'birthDate',
   'location',
-  'profilePhoto',
   'skills',
   'interests',
   'experience',
@@ -313,7 +312,6 @@ export class Profile {
     if (!this.props.department || !this.props.province || !this.props.district) {
       missing.push('location');
     }
-    if (!this.props.profilePhotoKey) missing.push('profilePhoto');
     if (this.props.skills.length === 0) missing.push('skills');
     if (this.props.interests.length === 0) missing.push('interests');
     if (!this.props.experience) missing.push('experience');

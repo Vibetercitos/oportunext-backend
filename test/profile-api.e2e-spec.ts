@@ -61,8 +61,9 @@ describe('Contrato de la API de perfiles (e2e)', () => {
       hasCv: false,
     });
     expect(response.body.missingFields).toEqual(
-      expect.arrayContaining(['firstName', 'documentNumber', 'profilePhoto']),
+      expect.arrayContaining(['firstName', 'documentNumber']),
     );
+    expect(response.body.missingFields).not.toContain('profilePhoto');
   });
 
   it('PUT /perfil guarda mínimos duros y reporta campos faltantes', async () => {
@@ -106,14 +107,23 @@ describe('Contrato de la API de perfiles (e2e)', () => {
     );
   });
 
-  it('perfil completo ignora banner, galería y CV', async () => {
+  it('perfil completo ignora foto, banner, galería y CV', async () => {
     const session = await volunteer();
-    await t
+    const saved = await t
       .http()
       .put('/perfil')
       .set('Authorization', bearer(session))
       .send(completeProfile)
       .expect(200);
+
+    expect(saved.body).toMatchObject({
+      isComplete: true,
+      missingFields: [],
+      profilePhotoUrl: null,
+      bannerPhotoUrl: null,
+      galleryPhotoUrls: [],
+      hasCv: false,
+    });
 
     const upload = await t
       .http()

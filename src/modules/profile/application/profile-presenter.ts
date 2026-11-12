@@ -67,7 +67,6 @@ export class ProfilePresenter {
         'documentNumber',
         'birthDate',
         'location',
-        'profilePhoto',
         'skills',
         'interests',
         'experience',
