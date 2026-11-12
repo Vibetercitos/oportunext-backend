@@ -55,7 +55,7 @@ export class TypeOrmOrganizationRepository extends OrganizationRepositoryPort {
 
     const managers = rows.length
       ? await this.manager.getRepository(UserOrmEntity).find({
-          select: { id: true, email: true, organizationId: true },
+          select: { id: true, email: true, organizationId: true, isActive: true, passwordHash: true },
           where: {
             organizationId: In(rows.map((row) => row.id)),
             role: 'manager',
@@ -63,15 +63,35 @@ export class TypeOrmOrganizationRepository extends OrganizationRepositoryPort {
           order: { email: 'ASC' },
         })
       : [];
+    const managerProfiles = managers.length
+      ? await this.manager.query(
+          'SELECT user_id, first_name, last_name FROM profiles WHERE user_id = ANY($1::uuid[])',
+          [managers.map((manager) => manager.id)],
+        ) as { user_id: string; first_name: string; last_name: string }[]
+      : [];
+    const profileByManager = new Map(managerProfiles.map((profile) => [profile.user_id, profile]));
+
+    const opportunityCounts = rows.length
+      ? await this.manager.query(
+          'SELECT organization_id, COUNT(*)::int AS total FROM opportunities WHERE organization_id = ANY($1::uuid[]) GROUP BY organization_id',
+          [rows.map((row) => row.id)],
+        ) as { organization_id: string; total: number }[]
+      : [];
+    const countByOrganization = new Map(opportunityCounts.map((item) => [item.organization_id, item.total]));
 
     return {
       items: rows.map((row) => ({
         id: row.id,
         name: row.name,
         isActive: row.isActive,
+        department: row.department,
+        district: row.district,
+        opportunityCount: countByOrganization.get(row.id) ?? 0,
         managers: managers
           .filter((manager) => manager.organizationId === row.id)
-          .map((manager) => ({ id: manager.id, email: manager.email })),
+          .map((manager) => ({ id: manager.id, email: manager.email,
+            displayName: profileByManager.has(manager.id) ? `${profileByManager.get(manager.id)!.first_name} ${profileByManager.get(manager.id)!.last_name}`.trim() : null,
+            isActive: manager.isActive, pending: manager.passwordHash === null })),
         createdAt: row.createdAt,
       })),
       total,

@@ -207,7 +207,7 @@ describe('Flujos de convocatorias (e2e)', () => {
     }
     expect(new Set(reportIds).size).toBe(3);
     const pending = await as(admin).get('/admin/reports').expect(200);
-    expect(pending.body).toMatchObject([{ opportunityId: id, count: 3 }]);
+    expect(pending.body).toMatchObject([{ opportunityId: id, count: 3, status: 'published', organizationName: 'Techo Perú', department: 'Cusco', district: 'Wanchaq' }]);
     expect(JSON.stringify(pending.body)).not.toContain('denunciante1@correo.pe');
     const search = await as(admin).get('/opportunities').expect(200);
     expect(search.body.items.map((item: { id: string }) => item.id)).toContain(id);

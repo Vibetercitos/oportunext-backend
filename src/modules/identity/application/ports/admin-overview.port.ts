@@ -14,6 +14,7 @@ export interface UserOverview {
   department: string | null;
   district: string | null;
   hasCv: boolean;
+  hasProfile: boolean;
   applicationCount: number;
   acceptedCount: number;
   reportCount: number;

@@ -14,6 +14,9 @@ export interface UserListItem {
   isActive: boolean;
   organization: { id: string; name: string } | null;
   createdAt: Date;
+  displayName?: string | null;
+  department?: string | null;
+  district?: string | null;
 }
 
 export abstract class UserRepositoryPort {

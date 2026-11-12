@@ -47,3 +47,10 @@ El sistema SHALL permitir que el administrador dé de baja una convocatoria dire
 #### Scenario: Baja directa
 - **WHEN** el administrador da de baja una convocatoria desde el panel de administración sin que exista una denuncia
 - **THEN** el sistema la pasa a *dada de baja*, con el motivo visible para el gestor, y registra que la baja fue iniciativa del administrador
+
+### Requirement: Contexto de convocatorias denunciadas para administración
+El sistema SHALL incluir estado, organización, ubicación y fecha de publicación disponibles al listar convocatorias con denuncias pendientes. No SHALL incluir identidad de quien denunció.
+
+#### Scenario: Convocatoria con denuncia pendiente
+- **WHEN** el administrador consulta la bandeja de denuncias
+- **THEN** cada grupo muestra su contexto público real y sus motivos pendientes

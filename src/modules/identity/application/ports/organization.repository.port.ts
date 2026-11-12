@@ -8,8 +8,11 @@ export interface OrganizationListItem {
   id: string;
   name: string;
   isActive: boolean;
-  managers: { id: string; email: string }[];
+  managers: { id: string; email: string; displayName?: string | null; isActive?: boolean; pending?: boolean }[];
   createdAt: Date;
+  department?: string | null;
+  district?: string | null;
+  opportunityCount?: number;
 }
 
 export abstract class OrganizationRepositoryPort {

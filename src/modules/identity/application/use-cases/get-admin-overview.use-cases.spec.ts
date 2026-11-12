@@ -8,7 +8,7 @@ class FakeOverview extends AdminOverviewPort {
   }
 
   async user(id: string) {
-    return id === 'found' ? { id, displayName: 'Ana Torres', department: null, district: null, hasCv: false, applicationCount: 1, acceptedCount: 0, reportCount: 0, lastApplication: null } : null;
+    return id === 'found' ? { id, displayName: 'Ana Torres', department: null, district: null, hasCv: false, hasProfile: true, applicationCount: 1, acceptedCount: 0, reportCount: 0, lastApplication: null } : null;
   }
 }
 

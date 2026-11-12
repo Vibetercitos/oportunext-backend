@@ -24,6 +24,14 @@ describe('Resúmenes del panel de administración (e2e)', () => {
     await db.query("INSERT INTO applications (id, opportunity_id, volunteer_id, status) VALUES ($1, $2, $3, 'accepted')", [randomUUID(), publishedId, volunteer.user.id]);
     await db.query("INSERT INTO denuncias (id, convocatoria_id, voluntario_id, reason, status, created_at) VALUES ($1, $2, $3, 'misleading', 'pending', now())", [randomUUID(), publishedId, volunteer.user.id]);
 
+    const organizations = await t.http().get('/admin/organizations?page=1&pageSize=10').set('Authorization', bearer(admin)).expect(200);
+    expect(organizations.body.items).toEqual(expect.arrayContaining([expect.objectContaining({ id: organization.id, department: 'Cusco', district: 'Santiago', opportunityCount: 2 })]));
+    const users = await t.http().get('/admin/users?page=1&pageSize=10').set('Authorization', bearer(admin)).expect(200);
+    expect(users.body.items).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: volunteer.user.id, displayName: 'Ana Torres', department: 'Cusco', district: 'Santiago' }),
+      expect.objectContaining({ id: organization.managers[0].id, displayName: null }),
+    ]));
+
     const organizationOverview = await t.http()
       .get(`/admin/organizations/${organization.id}/overview`)
       .set('Authorization', bearer(admin)).expect(200);
@@ -33,7 +41,7 @@ describe('Resúmenes del panel de administración (e2e)', () => {
     const userOverview = await t.http()
       .get(`/admin/users/${volunteer.user.id}/overview`)
       .set('Authorization', bearer(admin)).expect(200);
-    expect(userOverview.body).toMatchObject({ id: volunteer.user.id, displayName: 'Ana Torres', department: 'Cusco', district: 'Santiago', hasCv: true, applicationCount: 1, acceptedCount: 1, reportCount: 1, lastApplication: { title: 'Taller de lectura' } });
+    expect(userOverview.body).toMatchObject({ id: volunteer.user.id, displayName: 'Ana Torres', department: 'Cusco', district: 'Santiago', hasCv: true, hasProfile: true, applicationCount: 1, acceptedCount: 1, reportCount: 1, lastApplication: { title: 'Taller de lectura' } });
     expect(userOverview.body).not.toHaveProperty('cvKey');
 
     await t.http().get(`/admin/organizations/${organization.id}/overview`).set('Authorization', bearer(volunteer)).expect(403);

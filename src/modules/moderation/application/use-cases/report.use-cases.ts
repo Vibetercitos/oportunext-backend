@@ -24,13 +24,17 @@ export class ListPendingReports {
   constructor(private readonly reports: ReportRepositoryPort, private readonly opportunities: OpportunityPort) {}
 
   async execute() {
-    const groups = new Map<string, { opportunityId: string; title: string | null; count: number; reports: { id: string; reason: string; comment: string | null; createdAt: Date }[] }>();
-    for (const report of await this.reports.listPending()) {
+    const pending = await this.reports.listPending();
+    const context = new Map((await this.reports.opportunityContexts([...new Set(pending.map((report) => report.opportunityId))])).map((item) => [item.id, item]));
+    const groups = new Map<string, { opportunityId: string; title: string | null; status: string | null; organizationName: string | null; department: string | null; district: string | null; publishedAt: Date | null; count: number; reports: { id: string; reason: string; comment: string | null; createdAt: Date }[] }>();
+    for (const report of pending) {
       const item = report.toProps();
       let group = groups.get(item.opportunityId);
       if (!group) {
-        const opportunity = await this.opportunities.findForApplication(item.opportunityId);
-        group = { opportunityId: item.opportunityId, title: opportunity?.title ?? null, count: 0, reports: [] };
+        const opportunity = context.get(item.opportunityId);
+        const fallback = opportunity ? null : await this.opportunities.findForApplication(item.opportunityId);
+        group = { opportunityId: item.opportunityId, title: opportunity?.title ?? fallback?.title ?? null, status: opportunity?.status ?? fallback?.status ?? null,
+          organizationName: opportunity?.organizationName ?? null, department: opportunity?.department ?? null, district: opportunity?.district ?? null, publishedAt: opportunity?.publishedAt ?? null, count: 0, reports: [] };
         groups.set(item.opportunityId, group);
       }
       group.count++;

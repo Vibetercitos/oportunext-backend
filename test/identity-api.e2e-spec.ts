@@ -318,6 +318,9 @@ describe('Contrato de la API de identity (e2e)', () => {
         role: 'volunteer',
         isActive: true,
         organization: null,
+        displayName: null,
+        department: null,
+        district: null,
         createdAt: expect.any(String),
       });
 

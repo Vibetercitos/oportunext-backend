@@ -206,7 +206,7 @@ describe('Persistencia de identity (adaptadores TypeORM)', () => {
     expect(orgs.items).toEqual([
       expect.objectContaining({
         name: 'Techo',
-        managers: [{ id: manager.id, email: 'gestor@techo.org' }],
+        managers: [{ id: manager.id, email: 'gestor@techo.org', displayName: null, isActive: true, pending: true }],
       }),
     ]);
     expect(await users.findManagerIdsByOrganization(organization.id)).toEqual([
