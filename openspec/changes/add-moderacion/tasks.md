@@ -25,13 +25,13 @@
 
 - [x] 5.1 Controladores: `POST /opportunities/:id/reports` (rol `volunteer`), `GET /admin/reports`, `PATCH /admin/reports/:id/resolve` y `PATCH /admin/opportunities/:id/removal` (rol `admin`)
 
-> Los e2e de moderación pasaron en una base temporal aislada dentro del Postgres de Railway development (3/3). La suite e2e completa pasó 117/117 pruebas en local con Postgres y Redis temporales. Sobre el proxy remoto de Railway pasó 116 pruebas, con una omisión condicionada al entorno, al ampliar los límites de tiempo. Queda comprobarlos en CI.
+> Los e2e de moderación pasaron en una base temporal aislada dentro del Postgres de Railway development (3/3). La suite e2e completa pasó 117/117 pruebas en local con Postgres y Redis temporales. Sobre el proxy remoto de Railway pasó 116 pruebas, con una omisión condicionada al entorno, al ampliar los límites de tiempo. El usuario confirmó haber revisado los logs de GitHub sin encontrar fallos en CI.
 
 ## 6. Verificación de extremo a extremo
 
-- [ ] 6.1 Test e2e: 3 voluntarios denuncian la misma convocatoria → sigue apareciendo en la búsqueda, y verificar que pasa en CI (`npm run test:e2e`)
-- [ ] 6.2 Test e2e: administrador confirma una denuncia → la convocatoria queda *dada de baja* con `origen = denuncia`, y verificar que pasa en CI
-- [ ] 6.3 Test e2e: administrador da de baja directamente sin denuncia → `origen = administrador`, y verificar que pasa en CI (escrita en `opportunity-flows.e2e-spec.ts`; falta verla pasar en CI)
+- [x] 6.1 Test e2e: 3 voluntarios denuncian la misma convocatoria → sigue apareciendo en la búsqueda, y verificar que pasa en CI (`npm run test:e2e`)
+- [x] 6.2 Test e2e: administrador confirma una denuncia → la convocatoria queda *dada de baja* con `origen = denuncia`, y verificar que pasa en CI
+- [x] 6.3 Test e2e: administrador da de baja directamente sin denuncia → `origen = administrador`, y verificar que pasa en CI (escrita en `opportunity-flows.e2e-spec.ts`)
 
 ## Workflow follow-up
 
