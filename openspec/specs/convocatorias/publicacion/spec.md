@@ -17,7 +17,7 @@ El sistema SHALL permitir que un gestor cree una convocatoria y la guarde como b
 - **THEN** no aparece en la búsqueda, el mapa ni "cerca de mí", y su detalle público no la devuelve
 
 ### Requirement: Publicar una convocatoria
-El sistema SHALL publicar una convocatoria solo si tiene título, descripción, requisitos, categoría, al menos una habilidad deseada, modalidad, horario, fecha de inicio, fecha de cierre, cupos y, si no es virtual, ubicación. Al publicarla, SHALL quedar visible al instante, sin aprobación previa.
+El sistema SHALL publicar una convocatoria solo si tiene título, descripción, requisitos, categoría, al menos una habilidad deseada, modalidad, horario, al menos una franja horaria (mañanas, tardes o noches entre semana, o fines de semana), fecha de inicio, fecha de cierre, cupos y, si no es virtual, ubicación. Al publicarla, SHALL quedar visible al instante, sin aprobación previa.
 
 #### Scenario: Publicación exitosa
 - **WHEN** un gestor publica una convocatoria con todos los datos obligatorios
@@ -30,6 +30,10 @@ El sistema SHALL publicar una convocatoria solo si tiene título, descripción, 
 #### Scenario: Fechas o cupos inválidos
 - **WHEN** la fecha de cierre es anterior a la de inicio o ya pasó, o los cupos no son un número mayor que cero
 - **THEN** el sistema responde 400 con el código `VALIDATION_ERROR` e indica el campo
+
+#### Scenario: Sin franja horaria
+- **WHEN** un gestor intenta publicar una convocatoria sin ninguna franja horaria
+- **THEN** el sistema responde 400 con el código `VALIDATION_ERROR` e indica el campo `timeSlots`
 
 ### Requirement: Categoría y habilidades deseadas
 El sistema SHALL clasificar cada convocatoria en una de estas categorías: educación, medio ambiente, salud, cultura, animales y alimentación; y SHALL guardar las habilidades que la organización busca en el voluntario.
