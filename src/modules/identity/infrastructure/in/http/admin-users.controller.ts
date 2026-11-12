@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Param, Patch, Query } from '@nestjs/common';
 import type { Page } from '../../../../../shared/application/pagination.js';
-import { Roles } from '../../../../../shared/security/decorators.js';
+import type { Actor } from '../../../../../shared/domain/actor.js';
+import { CurrentActor, Roles } from '../../../../../shared/security/decorators.js';
 import type { UserListItem } from '../../../application/ports/user.repository.port.js';
 import {
   ChangeUserStatus,
@@ -34,7 +35,8 @@ export class AdminUsersController {
   changeStatus(
     @Param('id', { schema: idSchema }) id: string,
     @Body({ schema: statusSchema }) body: StatusBody,
+    @CurrentActor() actor: Actor,
   ): Promise<StatusChange> {
-    return this.changeUserStatus.execute({ id, isActive: body.isActive });
+    return this.changeUserStatus.execute({ id, isActive: body.isActive, actorId: actor.userId });
   }
 }

@@ -70,6 +70,10 @@ describe('Gestión de cuentas por el administrador', () => {
     });
 
     expect(result).toEqual({ id: session.user.id, isActive: false });
+    expect(h.audit.events.at(-1)).toMatchObject({
+      action: 'user.deactivated', resourceType: 'user', resourceId: session.user.id,
+      actorId: null, actorRole: 'admin', outcome: 'allowed',
+    });
     await expect(
       h.refreshSession.execute({ refreshToken: session.refreshToken }),
     ).rejects.toBeInstanceOf(InvalidRefreshTokenError);
@@ -84,6 +88,7 @@ describe('Gestión de cuentas por el administrador', () => {
     await h.changeUserStatus.execute({ id: user.id, isActive: false });
 
     await h.changeUserStatus.execute({ id: user.id, isActive: true });
+    expect(h.audit.events.at(-1)?.action).toBe('user.activated');
 
     await expect(
       h.login.execute({ email: 'ana@correo.com', password: PASSWORD }),

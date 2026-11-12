@@ -10,7 +10,8 @@ import {
   Query,
 } from '@nestjs/common';
 import type { Page } from '../../../../../shared/application/pagination.js';
-import { Roles } from '../../../../../shared/security/decorators.js';
+import type { Actor } from '../../../../../shared/domain/actor.js';
+import { CurrentActor, Roles } from '../../../../../shared/security/decorators.js';
 import type { OrganizationListItem } from '../../../application/ports/organization.repository.port.js';
 import { ChangeOrganizationStatus } from '../../../application/use-cases/change-organization-status.use-case.js';
 import type { StatusChange } from '../../../application/use-cases/change-user-status.use-case.js';
@@ -58,10 +59,12 @@ export class AdminOrganizationsController {
   changeStatus(
     @Param('id', { schema: idSchema }) id: string,
     @Body({ schema: statusSchema }) body: StatusBody,
+    @CurrentActor() actor: Actor,
   ): Promise<StatusChange> {
     return this.changeOrganizationStatus.execute({
       id,
       isActive: body.isActive,
+      actorId: actor.userId,
     });
   }
 }

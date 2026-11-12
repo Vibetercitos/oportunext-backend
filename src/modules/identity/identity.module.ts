@@ -10,6 +10,8 @@ import { TransactionManager } from '../../shared/application/transaction-manager
 import type { Env } from '../../shared/config/env.js';
 import { ValidationError } from '../../shared/domain/application-error.js';
 import { SecurityModule } from '../../shared/security/security.module.js';
+import { AuditModule } from '../audit/audit.module.js';
+import { AuditLogPort } from '../audit/application/ports/audit-log.port.js';
 import { OpportunityModule } from '../opportunity/opportunity.module.js';
 import { OrganizationProfilePresenter } from './application/organization-profile-presenter.js';
 import { PasswordLinkRedeemer } from './application/password-link-redeemer.js';
@@ -101,6 +103,7 @@ const orgOpportunities = OrganizationOpportunitiesPort;
       AccountActionTokenOrmEntity,
     ]),
     SecurityModule,
+    AuditModule,
     // Provides OrganizationOpportunitiesPort (opportunities of the profile).
     OpportunityModule,
   ],
@@ -196,7 +199,7 @@ const orgOpportunities = OrganizationOpportunitiesPort;
     ]),
     useCase(ResetPassword, [PasswordLinkRedeemer, refreshTokens]),
     useCase(ListUsers, [users]),
-    useCase(ChangeUserStatus, [users, refreshTokens, transactions, clock]),
+    useCase(ChangeUserStatus, [users, refreshTokens, transactions, clock, AuditLogPort]),
     useCase(SeedFirstAdmin, [users, hasher, clock]),
     useCase(CreateOrganization, [
       organizations,
@@ -214,6 +217,7 @@ const orgOpportunities = OrganizationOpportunitiesPort;
       refreshTokens,
       transactions,
       clock,
+      AuditLogPort,
     ]),
     useCase(OrganizationProfilePresenter, [orgStorage, orgOpportunities]),
     useCase(GetOrganizationProfile, [organizations, OrganizationProfilePresenter]),

@@ -17,6 +17,7 @@ import {
 import { ProfileOrmEntity } from '../../src/modules/profile/infrastructure/out/persistence/profile.orm.entity.js';
 import { ApplicationOrmEntity } from '../../src/modules/application/infrastructure/out/persistence/application.orm.entity.js';
 import { AuditLogOrmEntity } from '../../src/modules/audit/infrastructure/out/persistence/audit-log.orm.entity.js';
+import { ReportOrmEntity } from '../../src/modules/moderation/infrastructure/out/persistence/report.orm.entity.js';
 import { NotificationOutboxOrmEntity } from '../../src/modules/notification/infrastructure/notification-outbox.orm.entity.js';
 import { NotificationDeliveryOrmEntity } from '../../src/modules/notification/infrastructure/notification-delivery.orm.entity.js';
 
@@ -41,6 +42,7 @@ export function createTestDataSource(): DataSource {
       GeocodingCacheOrmEntity,
       ApplicationOrmEntity,
       AuditLogOrmEntity,
+      ReportOrmEntity,
       NotificationOutboxOrmEntity,
       NotificationDeliveryOrmEntity,
     ],
@@ -51,6 +53,6 @@ export function createTestDataSource(): DataSource {
 /** The territorial division is reference data loaded by a migration: never truncated. */
 export async function truncateIdentityTables(dataSource: DataSource) {
   await dataSource.query(
-    'TRUNCATE notification_deliveries, notification_outbox, audit_logs, applications, opportunity_images, opportunities, geocoding_cache, account_action_tokens, refresh_tokens, profiles, users, organizations CASCADE',
+    'TRUNCATE denuncias, notification_deliveries, notification_outbox, audit_logs, applications, opportunity_images, opportunities, geocoding_cache, account_action_tokens, refresh_tokens, profiles, users, organizations CASCADE',
   );
 }

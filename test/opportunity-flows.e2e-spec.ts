@@ -1,6 +1,6 @@
 import { FixedClock } from '../src/modules/identity/application/testing/in-memory-adapters.js';
 import { OpportunityRemovalPort } from '../src/modules/opportunity/application/ports/opportunity.port.js';
-import type { Session } from './support/identity.js';
+import { login, register, type Session } from './support/identity.js';
 import {
   adminAndManager,
   bearer,
@@ -190,5 +190,44 @@ describe('Flujos de convocatorias (e2e)', () => {
       .send({ reason: 'otra vez' })
       .expect(409);
     expect(again.body.code).toBe('OPPORTUNITY_NOT_EDITABLE');
+  });
+
+  it('tres voluntarios denuncian y la convocatoria sigue publicada', async () => {
+    const { id } = await publishInCusco();
+    const reportIds: string[] = [];
+    for (const number of [1, 2, 3]) {
+      const email = `denunciante${number}@correo.pe`;
+      await register(t, email).expect(201);
+      const volunteer = await login(t, email);
+      const created = await as(volunteer).post(`/opportunities/${id}/reports`)
+        .send({ reason: 'misleading' }).expect(201);
+      reportIds.push(created.body.id as string);
+      await as(volunteer).post(`/opportunities/${id}/reports`)
+        .send({ reason: 'misleading' }).expect(409);
+    }
+    expect(new Set(reportIds).size).toBe(3);
+    const pending = await as(admin).get('/admin/reports').expect(200);
+    expect(pending.body).toMatchObject([{ opportunityId: id, count: 3 }]);
+    expect(JSON.stringify(pending.body)).not.toContain('denunciante1@correo.pe');
+    const search = await as(admin).get('/opportunities').expect(200);
+    expect(search.body.items.map((item: { id: string }) => item.id)).toContain(id);
+  });
+
+  it('confirmar una denuncia da de baja la convocatoria y vacía las pendientes', async () => {
+    const { id } = await publishInCusco();
+    await register(t, 'denunciante@correo.pe').expect(201);
+    const volunteer = await login(t, 'denunciante@correo.pe');
+    const report = await as(volunteer).post(`/opportunities/${id}/reports`)
+      .send({ reason: 'charges_money' }).expect(201);
+    const denied = await as(manager).patch(`/admin/reports/${report.body.id}/resolve`)
+      .send({ decision: 'uphold', reason: 'Solicita pagos' }).expect(403);
+    expect(denied.body.code).toBe('FORBIDDEN');
+    await as(admin).patch(`/admin/reports/${report.body.id}/resolve`)
+      .send({ decision: 'uphold', reason: 'Solicita pagos' }).expect(200);
+    expect((await as(admin).get('/admin/reports').expect(200)).body).toEqual([]);
+    const managerView = await as(manager).get(`/opportunities/mine/${id}`).expect(200);
+    expect(managerView.body).toMatchObject({ status: 'removed', removal: { origin: 'report', reason: 'Solicita pagos' } });
+    const search = await as(admin).get('/opportunities').expect(200);
+    expect(search.body.items.map((item: { id: string }) => item.id)).not.toContain(id);
   });
 });

@@ -115,6 +115,10 @@ describe('Activación y desactivación de una organización', () => {
     });
 
     expect(result).toEqual({ id: organization.id, isActive: false });
+    expect(h.audit.events.at(-1)).toMatchObject({
+      action: 'organization.deactivated', resourceType: 'organization',
+      resourceId: organization.id, outcome: 'allowed',
+    });
     expect(h.refreshTokens.activeFor(session.user.id)).toEqual([]);
     await expect(
       h.refreshSession.execute({ refreshToken: session.refreshToken }),
@@ -135,6 +139,7 @@ describe('Activación y desactivación de una organización', () => {
       id: organization.id,
       isActive: true,
     });
+    expect(h.audit.events.at(-1)?.action).toBe('organization.activated');
 
     await expect(
       h.login.execute({ email: 'gestor@techo.org', password: PASSWORD }),
