@@ -1,4 +1,5 @@
 import { PasswordLinkRedeemer } from '../password-link-redeemer.js';
+import { AuditLogPort, type AuditEventInput } from '../../../audit/application/ports/audit-log.port.js';
 import { SessionIssuer } from '../session-issuer.js';
 import { ChangeOrganizationStatus } from '../use-cases/change-organization-status.use-case.js';
 import { ChangeUserStatus } from '../use-cases/change-user-status.use-case.js';
@@ -30,6 +31,17 @@ import {
 export const CONSENT_VERSION = '2026-10';
 export const PASSWORD = 'contrasena-segura';
 
+class InMemoryAuditLog extends AuditLogPort {
+  readonly events: AuditEventInput[] = [];
+  async record(input: AuditEventInput) {
+    this.events.push(input);
+    return { ...input, id: crypto.randomUUID(), occurredAt: new Date(), metadata: input.metadata ?? {} };
+  }
+  async listForUser(_userId: string, page: number, pageSize: number) {
+    return { items: [], total: 0, page, pageSize };
+  }
+}
+
 /** Every identity use case wired to in-memory adapters, like the Nest module. */
 export function createIdentityHarness() {
   const clock = new FixedClock();
@@ -42,6 +54,7 @@ export function createIdentityHarness() {
   const tokens = new FakeTokenService();
   const mailer = new FakeMailSender();
   const transactions = new ImmediateTransactionManager();
+  const audit = new InMemoryAuditLog();
   const sessions = new SessionIssuer(refreshTokens, tokens, clock);
   const redeemer = new PasswordLinkRedeemer(
     users,
@@ -61,6 +74,7 @@ export function createIdentityHarness() {
     hasher,
     tokens,
     mailer,
+    audit,
     registerVolunteer: new RegisterVolunteer(
       users,
       hasher,
@@ -96,6 +110,7 @@ export function createIdentityHarness() {
       refreshTokens,
       transactions,
       clock,
+      audit,
     ),
     seedFirstAdmin: new SeedFirstAdmin(users, hasher, clock),
     createOrganization: new CreateOrganization(
@@ -114,6 +129,7 @@ export function createIdentityHarness() {
       refreshTokens,
       transactions,
       clock,
+      audit,
     ),
   };
 }

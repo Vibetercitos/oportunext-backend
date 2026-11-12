@@ -2,30 +2,30 @@
 
 ## 1. Dominio y puertos
 
-- [ ] 1.1 Crear entidad de dominio `Denuncia` con sus transiciones de estado (pendiente → desestimada/confirmada) y verificar con test unitario que una transición inválida lanza error de dominio
-- [ ] 1.2 Definir los puertos `DenunciaRepositoryPort` y `ConvocatoriaBajaPort` (puerto público de `convocatorias/publicacion`) como clases abstractas en `application/ports`
+- [x] 1.1 Crear entidad de dominio `Report` con sus transiciones de estado (pending → dismissed/upheld) y verificar con test unitario que una transición inválida lanza error de dominio
+- [x] 1.2 Definir los puertos `ReportRepositoryPort` y `OpportunityRemovalPort` (puerto público de `convocatorias/publicacion`) como clases abstractas en `application/ports`
 
 ## 2. Casos de uso (con tests de dominio)
 
-- [ ] 2.1 Caso de uso "Denunciar convocatoria" (motivo válido, sin duplicado por voluntario, no cambia el estado de la convocatoria) y verificar con tests unitarios "denuncia exitosa", "denuncia repetida" y "varias denuncias pendientes"
-- [ ] 2.2 Caso de uso "Ver denuncias pendientes" (agrupadas por convocatoria, sin exponer quién denunció) y verificar con test unitario "ver denuncias pendientes"
-- [ ] 2.3 Caso de uso "Resolver denuncia" (desestimar/confirmar, llama a `ConvocatoriaBajaPort` si confirma) y verificar con tests unitarios "denuncia desestimada" y "denuncia confirmada"
+- [x] 2.1 Caso de uso "Denunciar convocatoria" (motivo válido, sin duplicado por voluntario, no cambia el estado de la convocatoria) y verificar con tests unitarios "denuncia exitosa", "denuncia repetida" y "varias denuncias pendientes"
+- [x] 2.2 Caso de uso "Ver denuncias pendientes" (agrupadas por convocatoria, sin exponer quién denunció) y verificar con test unitario "ver denuncias pendientes"
+- [x] 2.3 Caso de uso "Resolver denuncia" (desestimar/confirmar, llama a `ConvocatoriaBajaPort` si confirma) y verificar con tests unitarios "denuncia desestimada" y "denuncia confirmada"
 - [x] 2.4 Caso de uso "Baja directa del administrador" (sin denuncia, registra `origen = administrador`) y verificar con test unitario "baja directa"
 
 ## 3. Persistencia (TypeORM)
 
-- [ ] 3.1 Modelo ORM `denuncia.orm.entity.ts` con índice único `(convocatoria_id, voluntario_id)` y repositorio adaptador con mapper que implementa `DenunciaRepositoryPort`
-- [ ] 3.2 Migración TypeORM para la tabla `denuncias` (`npm run migration:generate -- src/migrations/AddModeracion`) y verificar con `npm run migration:run` + `npm run migration:revert`
+- [x] 3.1 Modelo ORM `report.orm.entity.ts` con índice único `(convocatoria_id, voluntario_id)` y repositorio adaptador con mapper que implementa `ReportRepositoryPort`
+- [x] 3.2 Migración TypeORM para la tabla `denuncias` (creada como `AddModerationReports1792060000000`) y verificar con `npm run migration:run` + `npm run migration:revert`
 
 ## 4. Adaptadores de salida
 
-- [ ] 4.1 `ConvocatoriasModuleAdapter` implementando `ConvocatoriaBajaPort` sobre el puerto público de `convocatorias/publicacion`
+- [x] 4.1 `OpportunityModuleAdapter` implementando `OpportunityRemovalPort` sobre el puerto público de `convocatorias/publicacion`
 
 ## 5. Adaptadores de entrada (HTTP)
 
-> Avance (F14): la baja directa ya está expuesta como `PATCH /admin/opportunities/:id/removal` (`AdminModerationController`, ruta en inglés según el glosario de `CLAUDE.md`), con el puerto propio `OpportunityRemovalPort` y su adaptador sobre el puerto público de convocatorias (parte de 1.2 y 4.1). Falta todo lo de denuncias.
+- [x] 5.1 Controladores: `POST /opportunities/:id/reports` (rol `volunteer`), `GET /admin/reports`, `PATCH /admin/reports/:id/resolve` y `PATCH /admin/opportunities/:id/removal` (rol `admin`)
 
-- [ ] 5.1 `ModeracionController`: `POST /convocatorias/:id/denuncias` (rol `voluntario`), `GET /admin/denuncias`, `PATCH /admin/denuncias/:id/resolver`, `PATCH /admin/convocatorias/:id/dar-de-baja` (rol `administrador`)
+> Los e2e de moderación pasaron en una base temporal aislada dentro del Postgres de Railway development (3/3). La suite e2e completa pasó 117/117 pruebas en local con Postgres y Redis temporales. Sobre el proxy remoto de Railway pasó 116 pruebas, con una omisión condicionada al entorno, al ampliar los límites de tiempo. Queda comprobarlos en CI.
 
 ## 6. Verificación de extremo a extremo
 
