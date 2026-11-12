@@ -14,6 +14,7 @@ const DAY = 24 * 60 * 60 * 1000;
 describe('Flujos de convocatorias (e2e)', () => {
   const clock = new FixedClock(new Date());
   let t: OpportunityTestApp;
+  let admin: Session;
   let manager: Session;
   let otherManager: Session;
 
@@ -60,7 +61,7 @@ describe('Flujos de convocatorias (e2e)', () => {
 
   beforeEach(async () => {
     await t.reset();
-    ({ manager } = await adminAndManager(t));
+    ({ admin, manager } = await adminAndManager(t));
     ({ manager: otherManager } = await adminAndManager(
       t,
       'gestor@otra.pe',
@@ -161,5 +162,33 @@ describe('Flujos de convocatorias (e2e)', () => {
         origin: 'report',
       },
     });
+  });
+
+  it('baja directa del administrador: queda dada de baja con origen admin y el gestor ve el motivo', async () => {
+    const { id } = await publishInCusco();
+
+    const forbidden = await as(manager)
+      .patch(`/admin/opportunities/${id}/removal`)
+      .send({ reason: 'intento' })
+      .expect(403);
+    expect(forbidden.body.code).toBe('FORBIDDEN');
+
+    await as(admin)
+      .patch(`/admin/opportunities/${id}/removal`)
+      .send({ reason: 'Pide dinero a los voluntarios' })
+      .expect(204);
+
+    const view = await as(manager).get(`/opportunities/mine/${id}`).expect(200);
+    expect(view.body).toMatchObject({
+      status: 'removed',
+      removal: { reason: 'Pide dinero a los voluntarios', origin: 'admin' },
+    });
+
+    // Ya no está publicada: una segunda baja no aplica.
+    const again = await as(admin)
+      .patch(`/admin/opportunities/${id}/removal`)
+      .send({ reason: 'otra vez' })
+      .expect(409);
+    expect(again.body.code).toBe('OPPORTUNITY_NOT_EDITABLE');
   });
 });
