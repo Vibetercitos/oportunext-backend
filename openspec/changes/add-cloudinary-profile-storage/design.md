@@ -29,7 +29,7 @@ El navegador hace `PUT` del archivo con `requiredHeaders`, o `POST` de un `FormD
 | Archivo | Tipo en Cloudinary | Entrega | Por qué |
 |---|---|---|---|
 | Foto, banner y galería del voluntario | `authenticated` | URL firmada (`sign_url`) con `f_auto,q_auto` y ancho máximo | Es un dato personal: no debe poder listarse ni abrirse sin una URL emitida por la API (ADR-003). |
-| CV | `authenticated`, formato `pdf` | `private_download_url` con `expires_at` de 5 minutos y `attachment` | Igual que la URL prefirmada de S3: el gestor autorizado recibe un enlace que vence. |
+| CV | `authenticated`, formato `pdf` | `private_download_url` con `expires_at` de 5 minutos, sin `attachment` | Igual que la URL prefirmada de S3: el gestor autorizado recibe un enlace que vence. Sin `attachment` el PDF se abre en el navegador, así el gestor lo previsualiza en la página (el frontend lo muestra en un `iframe` y permite `frame-src https://api.cloudinary.com`). |
 | Logo y galería de la organización | `upload` (público) | URL de la CDN con `f_auto,q_auto` y ancho máximo | Cualquier usuario autenticado ve el perfil de la organización; son imágenes públicas como las de las convocatorias. |
 
 **Limitación aceptada:** la URL firmada de una imagen `authenticated` no vence (la expiración por token es de planes pagos). Es una URL de capacidad: no se puede adivinar porque el `public_id` lleva un UUID y no se puede modificar sin romper la firma, pero quien la reciba puede reenviarla. El CV sí vence.

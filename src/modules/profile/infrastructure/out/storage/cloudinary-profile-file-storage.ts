@@ -144,12 +144,12 @@ export class CloudinaryProfileFileStorage extends ProfileFileStoragePort {
   async createReadUrl(key: string): Promise<string> {
     const credentials = this.configured();
     if (isCv(key)) {
+      // No `attachment`: the PDF opens inline, so the manager can preview it.
       const options = {
         ...authOptions(credentials),
         resource_type: 'image',
         type: 'authenticated',
         expires_at: this.nowSeconds() + CV_LINK_TTL_SECONDS,
-        attachment: true,
       } as Parameters<CloudinaryClient['utils']['private_download_url']>[2];
       return this.client.utils.private_download_url(key, 'pdf', options);
     }
