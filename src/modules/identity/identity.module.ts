@@ -9,6 +9,7 @@ import { Clock } from '../../shared/application/clock.port.js';
 import { TransactionManager } from '../../shared/application/transaction-manager.port.js';
 import type { Env } from '../../shared/config/env.js';
 import { ValidationError } from '../../shared/domain/application-error.js';
+import { cloudinaryCredentialsFrom } from '../../shared/infrastructure/cloudinary.js';
 import { SecurityModule } from '../../shared/security/security.module.js';
 import { AuditModule } from '../audit/audit.module.js';
 import { AuditLogPort } from '../audit/application/ports/audit-log.port.js';
@@ -65,6 +66,7 @@ import { TypeOrmUserRepository } from './infrastructure/out/persistence/typeorm-
 import { UserOrmEntity } from './infrastructure/out/persistence/user.orm.entity.js';
 import { BcryptPasswordHasher } from './infrastructure/out/security/bcrypt-password-hasher.js';
 import { JwtTokenService } from './infrastructure/out/security/jwt-token.service.js';
+import { CloudinaryOrganizationFileStorage } from './infrastructure/out/storage/cloudinary-organization-file-storage.js';
 import { InMemoryOrganizationFileStorage } from './infrastructure/out/storage/in-memory-organization-file-storage.js';
 import { S3OrganizationFileStorage } from './infrastructure/out/storage/s3-organization-file-storage.js';
 
@@ -133,11 +135,17 @@ const adminOverview = AdminOverviewPort;
     { provide: tokens, useClass: JwtTokenService },
     { provide: mailer, useClass: SmtpMailSender },
     {
-      // Same bucket as profiles (AWS_S3_PROFILE_BUCKET), different key prefix.
+      // Same driver as profiles; on S3, same bucket with a different key prefix.
       provide: orgStorage,
       useFactory: (config: ConfigService<Env, true>) => {
-        if (config.get('PROFILE_STORAGE_DRIVER', { infer: true }) === 'memory') {
+        const driver = config.get('PROFILE_STORAGE_DRIVER', { infer: true });
+        if (driver === 'memory') {
           return new InMemoryOrganizationFileStorage();
+        }
+        if (driver === 'cloudinary') {
+          return new CloudinaryOrganizationFileStorage(
+            cloudinaryCredentialsFrom(config),
+          );
         }
         const region = config.get('AWS_REGION', { infer: true });
         const bucket = config.get('AWS_S3_PROFILE_BUCKET', { infer: true });

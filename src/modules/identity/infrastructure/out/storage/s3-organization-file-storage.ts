@@ -58,12 +58,14 @@ export class S3OrganizationFileStorage extends OrganizationFileStoragePort {
       ContentLength: input.sizeBytes,
     });
     return {
+      method: 'PUT',
       uploadUrl: await getSignedUrl(this.client, command, {
         expiresIn: this.expiresInSeconds,
       }),
       key,
       expiresInSeconds: this.expiresInSeconds,
       requiredHeaders: { 'Content-Type': input.contentType },
+      fields: {},
     };
   }
 

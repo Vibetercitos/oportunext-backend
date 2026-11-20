@@ -27,6 +27,8 @@ services:
       - .env
     environment:
       DB_HOST: db
+      # The image runs with NODE_ENV=production, where memory storage is rejected.
+      PROFILE_STORAGE_DRIVER: cloudinary
     ports:
       - "${PORT:-3000}:3000"
     depends_on:
@@ -47,6 +49,7 @@ services:
     environment:
       DB_HOST: db
       REDIS_URL: redis://redis:6379
+      PROFILE_STORAGE_DRIVER: cloudinary
     depends_on:
       db:
         condition: service_healthy

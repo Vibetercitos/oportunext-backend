@@ -65,12 +65,14 @@ export class S3ProfileFileStorage extends ProfileFileStoragePort {
       ContentLength: input.sizeBytes,
     });
     return {
+      method: 'PUT',
       uploadUrl: await getSignedUrl(this.client, command, {
         expiresIn: this.expiresInSeconds,
       }),
       key,
       expiresInSeconds: this.expiresInSeconds,
       requiredHeaders: { 'Content-Type': input.contentType },
+      fields: {},
     };
   }
 

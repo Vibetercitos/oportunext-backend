@@ -8,6 +8,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Clock } from '../../shared/application/clock.port.js';
 import type { Env } from '../../shared/config/env.js';
 import { ValidationError } from '../../shared/domain/application-error.js';
+import { cloudinaryCredentialsFrom } from '../../shared/infrastructure/cloudinary.js';
 import { ProfileAccessService } from './application/profile-access.service.js';
 import { ProfilePresenter } from './application/profile-presenter.js';
 import { ProfileFileStoragePort } from './application/ports/profile-file-storage.port.js';
@@ -23,6 +24,7 @@ import { SaveOwnProfile } from './application/use-cases/save-own-profile.use-cas
 import { ProfileController } from './infrastructure/in/http/profile.controller.js';
 import { ProfileOrmEntity } from './infrastructure/out/persistence/profile.orm.entity.js';
 import { TypeOrmProfileRepository } from './infrastructure/out/persistence/typeorm-profile.repository.js';
+import { CloudinaryProfileFileStorage } from './infrastructure/out/storage/cloudinary-profile-file-storage.js';
 import { InMemoryProfileFileStorage } from './infrastructure/out/storage/in-memory-profile-file-storage.js';
 import { S3ProfileFileStorage } from './infrastructure/out/storage/s3-profile-file-storage.js';
 
@@ -49,8 +51,12 @@ const clock = Clock;
     {
       provide: storage,
       useFactory: (config: ConfigService<Env, true>) => {
-        if (config.get('PROFILE_STORAGE_DRIVER', { infer: true }) === 'memory') {
+        const driver = config.get('PROFILE_STORAGE_DRIVER', { infer: true });
+        if (driver === 'memory') {
           return new InMemoryProfileFileStorage();
+        }
+        if (driver === 'cloudinary') {
+          return new CloudinaryProfileFileStorage(cloudinaryCredentialsFrom(config));
         }
         const region = config.get('AWS_REGION', { infer: true });
         const bucket = config.get('AWS_S3_PROFILE_BUCKET', { infer: true });

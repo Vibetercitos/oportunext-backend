@@ -8,11 +8,14 @@ export interface CreateOrganizationUploadInput {
   sizeBytes: number;
 }
 
+/** Same upload contract as `ProfileUploadTarget`: `PUT` of the file or `POST` of a signed form. */
 export interface OrganizationUploadTarget {
+  method: 'PUT' | 'POST';
   uploadUrl: string;
   key: string;
   expiresInSeconds: number;
   requiredHeaders: Record<string, string>;
+  fields: Record<string, string>;
 }
 
 export abstract class OrganizationFileStoragePort {

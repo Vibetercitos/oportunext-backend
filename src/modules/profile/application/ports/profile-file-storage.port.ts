@@ -8,11 +8,18 @@ export interface CreateProfileUploadInput {
   sizeBytes: number;
 }
 
+/**
+ * How the browser uploads the file straight to storage: `PUT` of the raw file
+ * with `requiredHeaders` (presigned URL), or `POST` of a multipart form with
+ * `fields` plus `file` (signed form). `key` is fixed by the backend beforehand.
+ */
 export interface ProfileUploadTarget {
+  method: 'PUT' | 'POST';
   uploadUrl: string;
   key: string;
   expiresInSeconds: number;
   requiredHeaders: Record<string, string>;
+  fields: Record<string, string>;
 }
 
 export abstract class ProfileFileStoragePort {

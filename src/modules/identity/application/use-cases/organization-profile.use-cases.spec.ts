@@ -51,10 +51,12 @@ class FakeStorage extends OrganizationFileStoragePort {
     input: CreateOrganizationUploadInput,
   ): Promise<OrganizationUploadTarget> {
     return {
+      method: 'PUT',
       uploadUrl: `signed-put://${input.organizationId}/${input.type}`,
       key: `organizations/${input.organizationId}/${input.type}/a.webp`,
       expiresInSeconds: 60,
       requiredHeaders: {},
+      fields: {},
     };
   }
 

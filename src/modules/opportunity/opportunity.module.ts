@@ -7,6 +7,7 @@ import { ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Clock } from '../../shared/application/clock.port.js';
 import type { Env } from '../../shared/config/env.js';
+import { cloudinaryCredentialsFrom } from '../../shared/infrastructure/cloudinary.js';
 import { LocationPort } from '../location/application/ports/location.port.js';
 import { LocationModule } from '../location/location.module.js';
 import { ApplicationCountModule } from '../application/application-count.module.js';
@@ -134,16 +135,8 @@ const clock = Clock;
     },
     {
       provide: storage,
-      useFactory: (config: ConfigService<Env, true>) => {
-        const cloudName = config.get('CLOUDINARY_CLOUD_NAME', { infer: true });
-        const apiKey = config.get('CLOUDINARY_API_KEY', { infer: true });
-        const apiSecret = config.get('CLOUDINARY_API_SECRET', { infer: true });
-        return new CloudinaryImageStorage(
-          cloudName && apiKey && apiSecret
-            ? { cloudName, apiKey, apiSecret }
-            : null,
-        );
-      },
+      useFactory: (config: ConfigService<Env, true>) =>
+        new CloudinaryImageStorage(cloudinaryCredentialsFrom(config)),
       inject: [ConfigService],
     },
     useCase(OpportunityAccess, [opportunities, LocationPort]),

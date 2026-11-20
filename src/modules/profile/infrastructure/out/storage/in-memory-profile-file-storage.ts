@@ -59,10 +59,12 @@ export class InMemoryProfileFileStorage extends ProfileFileStoragePort {
       sizeBytes: input.sizeBytes,
     });
     return {
+      method: 'PUT',
       uploadUrl: `memory://upload/${key}`,
       key,
       expiresInSeconds: 300,
       requiredHeaders: { 'Content-Type': input.contentType },
+      fields: {},
     };
   }
 
