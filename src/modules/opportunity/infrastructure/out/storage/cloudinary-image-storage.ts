@@ -1,5 +1,4 @@
 import { Logger } from '@nestjs/common';
-import { v2 as cloudinary } from 'cloudinary';
 import {
   OpportunityImageStoragePort,
   type SignedUpload,
@@ -7,18 +6,17 @@ import {
 } from '../../../application/ports/opportunity-image-storage.port.js';
 import { IMAGE_FORMATS } from '../../../domain/opportunity.js';
 import { ServiceUnavailableError } from '../../../../../shared/domain/application-error.js';
+import {
+  authOptions,
+  type CloudinaryClient,
+  type CloudinaryCredentials,
+  defaultCloudinaryClient,
+  httpCodeOf,
+  signRequest,
+} from '../../../../../shared/infrastructure/cloudinary.js';
 
-export interface CloudinaryCredentials {
-  cloudName: string;
-  apiKey: string;
-  apiSecret: string;
-}
-
-/** The SDK calls this adapter uses; replaceable in tests. */
-export type CloudinaryClient = Pick<
-  typeof cloudinary,
-  'api' | 'uploader' | 'url'
->;
+export type { CloudinaryClient, CloudinaryCredentials };
+export { signRequest };
 
 export const OPPORTUNITY_IMAGES_ROOT = 'oportunext/opportunities';
 
@@ -33,7 +31,7 @@ export class CloudinaryImageStorage extends OpportunityImageStoragePort {
 
   constructor(
     private readonly credentials: CloudinaryCredentials | null,
-    private readonly client: CloudinaryClient = cloudinary,
+    private readonly client: CloudinaryClient = defaultCloudinaryClient,
     private readonly nowSeconds: () => number = () =>
       Math.floor(Date.now() / 1000),
   ) {
@@ -73,7 +71,7 @@ export class CloudinaryImageStorage extends OpportunityImageStoragePort {
     try {
       const resource = await this.client.api.resource(params.publicId, {
         resource_type: 'image',
-        ...this.auth(credentials),
+        ...authOptions(credentials),
       });
       if (resource.asset_folder && resource.asset_folder !== folder)
         return null;
@@ -106,7 +104,7 @@ export class CloudinaryImageStorage extends OpportunityImageStoragePort {
       await this.client.uploader.destroy(publicId, {
         resource_type: 'image',
         invalidate: true,
-        ...this.auth(credentials),
+        ...authOptions(credentials),
       });
     } catch (error) {
       this.logger.warn(`Could not delete image ${publicId}: ${String(error)}`);
@@ -118,28 +116,4 @@ export class CloudinaryImageStorage extends OpportunityImageStoragePort {
     if (!this.credentials) throw new ServiceUnavailableError('Image storage');
     return this.credentials;
   }
-
-  private auth(credentials: CloudinaryCredentials) {
-    return {
-      cloud_name: credentials.cloudName,
-      api_key: credentials.apiKey,
-      api_secret: credentials.apiSecret,
-    };
-  }
-}
-
-/** Cloudinary's signature: SHA-1 of the sorted `key=value` pairs plus the secret. */
-export function signRequest(
-  params: Record<string, string>,
-  apiSecret: string,
-): string {
-  return cloudinary.utils.api_sign_request(params, apiSecret);
-}
-
-function httpCodeOf(error: unknown): number | undefined {
-  const candidate = error as {
-    http_code?: number;
-    error?: { http_code?: number };
-  };
-  return candidate?.error?.http_code ?? candidate?.http_code;
 }

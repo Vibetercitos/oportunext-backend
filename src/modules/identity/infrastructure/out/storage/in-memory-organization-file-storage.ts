@@ -39,10 +39,12 @@ export class InMemoryOrganizationFileStorage extends OrganizationFileStoragePort
     const key = `organizations/${input.organizationId}/${input.type}/${crypto.randomUUID()}.${extensionOf(input.contentType)}`;
     this.issued.set(key, { organizationId: input.organizationId, type: input.type });
     return {
+      method: 'PUT',
       uploadUrl: `memory://upload/${key}`,
       key,
       expiresInSeconds: 300,
       requiredHeaders: { 'Content-Type': input.contentType },
+      fields: {},
     };
   }
 

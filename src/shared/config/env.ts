@@ -56,7 +56,11 @@ export const envSchema = z
     THROTTLE_GEOCODE_LIMIT: positiveInt(10),
     THROTTLE_GEOCODE_TTL_SECONDS: positiveInt(60),
 
-    PROFILE_STORAGE_DRIVER: z.enum(['memory', 's3']).default('memory'),
+    /**
+     * Profile and organization files. Unset: cloudinary in production, memory
+     * elsewhere. memory in production is rejected: its upload URLs are fake.
+     */
+    PROFILE_STORAGE_DRIVER: z.enum(['memory', 's3', 'cloudinary']).optional(),
     AWS_REGION: optionalNonEmpty,
     AWS_ACCESS_KEY_ID: optionalNonEmpty,
     AWS_SECRET_ACCESS_KEY: optionalNonEmpty,
@@ -68,7 +72,7 @@ export const envSchema = z
     GEOCODING_USER_AGENT: optionalNonEmpty,
     GEOCODING_BASE_URL: z.url().default('https://nominatim.openstreetmap.org'),
 
-    /** Public opportunity images (ADR-017); without them uploads answer 503. */
+    /** Images and CVs on Cloudinary (ADR-017); without them uploads answer 503. */
     CLOUDINARY_CLOUD_NAME: optionalNonEmpty,
     CLOUDINARY_API_KEY: optionalNonEmpty,
     CLOUDINARY_API_SECRET: optionalNonEmpty,
@@ -84,7 +88,21 @@ export const envSchema = z
       path: ['GEOCODING_USER_AGENT'],
       message: 'Required when GEOCODING_PROVIDER is nominatim',
     },
-  );
+  )
+  .refine(
+    (env) =>
+      env.NODE_ENV !== 'production' || env.PROFILE_STORAGE_DRIVER !== 'memory',
+    {
+      path: ['PROFILE_STORAGE_DRIVER'],
+      message: 'memory storage is not allowed in production',
+    },
+  )
+  .transform((env) => ({
+    ...env,
+    PROFILE_STORAGE_DRIVER:
+      env.PROFILE_STORAGE_DRIVER ??
+      (env.NODE_ENV === 'production' ? 'cloudinary' : 'memory'),
+  }));
 
 export type Env = z.infer<typeof envSchema>;
 

@@ -30,6 +30,31 @@ describe('validateEnv', () => {
     );
   });
 
+  it('sin driver de archivos usa memory fuera de producción y cloudinary en producción', () => {
+    expect(validateEnv(validEnv).PROFILE_STORAGE_DRIVER).toBe('memory');
+    expect(
+      validateEnv({ ...validEnv, NODE_ENV: 'production' })
+        .PROFILE_STORAGE_DRIVER,
+    ).toBe('cloudinary');
+    expect(
+      validateEnv({
+        ...validEnv,
+        NODE_ENV: 'production',
+        PROFILE_STORAGE_DRIVER: 's3',
+      }).PROFILE_STORAGE_DRIVER,
+    ).toBe('s3');
+  });
+
+  it('no arranca en producción con el almacenamiento en memoria', () => {
+    expect(() =>
+      validateEnv({
+        ...validEnv,
+        NODE_ENV: 'production',
+        PROFILE_STORAGE_DRIVER: 'memory',
+      }),
+    ).toThrow(/PROFILE_STORAGE_DRIVER/);
+  });
+
   it('exige GEOCODING_USER_AGENT cuando Nominatim está activo', () => {
     expect(validateEnv(validEnv).GEOCODING_PROVIDER).toBe('disabled');
     expect(() =>
