@@ -179,6 +179,7 @@ describe('CloudinaryProfileFileStorage', () => {
     expect(cvUrl.searchParams.get('format')).toBe('pdf');
     expect(cvUrl.searchParams.get('type')).toBe('authenticated');
     expect(cvUrl.searchParams.get('expires_at')).toBe(String(NOW + 300));
+    expect(cvUrl.searchParams.has('attachment')).toBe(false);
     expect(cvUrl.searchParams.get('signature')).toBeTruthy();
   });
 
