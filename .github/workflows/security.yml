@@ -37,6 +37,8 @@ jobs:
     container: semgrep/semgrep:1.90.0
     steps:
       - uses: actions/checkout@v5
+      # El código de prueba queda fuera: usa contraseñas falsas a propósito
+      # (fixtures), que Semgrep reporta como secretos escritos en el código.
       - name: Semgrep
         run: >
           semgrep scan
@@ -46,6 +48,8 @@ jobs:
           --severity ERROR
           --error
           --metrics off
+          --exclude '*.spec.ts'
+          --exclude 'src/**/testing/**'
           src
 
   dependencies:
