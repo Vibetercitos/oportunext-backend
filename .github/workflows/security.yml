@@ -21,7 +21,7 @@ jobs:
     name: Secretos (Gitleaks)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0 # todo el historial: un secreto borrado sigue expuesto en git
       - name: Gitleaks
@@ -33,12 +33,10 @@ jobs:
   sast:
     name: Código (Semgrep SAST)
     runs-on: ubuntu-latest
+    # Imagen oficial con versión fija: no depende de las librerías de Python del runner.
+    container: semgrep/semgrep:1.90.0
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install semgrep==1.90.0
+      - uses: actions/checkout@v5
       - name: Semgrep
         run: >
           semgrep scan
@@ -54,8 +52,8 @@ jobs:
     name: Dependencias (npm audit SCA)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version-file: '.nvmrc'
       # Solo dependencias de producción: son las que viajan en la imagen.
@@ -65,20 +63,17 @@ jobs:
     name: Contenedor (Trivy)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build image
         run: docker build -t oportunext-backend:scan .
       - name: Vulnerabilidades de la imagen
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: oportunext-backend:scan
-          severity: CRITICAL,HIGH
-          ignore-unfixed: true
-          exit-code: '1'
+        run: >
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock
+          aquasec/trivy:0.57.1
+          image --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1
+          oportunext-backend:scan
       - name: Configuración del Dockerfile (informativo)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: config
-          scan-ref: .
-          severity: CRITICAL,HIGH
-          exit-code: '0'
+        run: >
+          docker run --rm -v "${{ github.workspace }}:/src"
+          aquasec/trivy:0.57.1
+          config --severity CRITICAL,HIGH --exit-code 0 /src
