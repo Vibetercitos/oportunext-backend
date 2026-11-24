@@ -55,6 +55,26 @@ describe('validateEnv', () => {
     ).toThrow(/PROFILE_STORAGE_DRIVER/);
   });
 
+  it('el correo va por SMTP por defecto y exige SMTP_HOST', () => {
+    expect(validateEnv(validEnv).MAIL_TRANSPORT).toBe('smtp');
+    const { SMTP_HOST: _omitted, ...withoutHost } = validEnv;
+    expect(() => validateEnv(withoutHost)).toThrow(/SMTP_HOST/);
+  });
+
+  it('con Brevo exige BREVO_API_KEY y ya no exige SMTP_HOST', () => {
+    const { SMTP_HOST: _omitted, ...withoutHost } = validEnv;
+    expect(() =>
+      validateEnv({ ...withoutHost, MAIL_TRANSPORT: 'brevo' }),
+    ).toThrow(/BREVO_API_KEY/);
+    expect(
+      validateEnv({
+        ...withoutHost,
+        MAIL_TRANSPORT: 'brevo',
+        BREVO_API_KEY: 'xkeysib-test',
+      }).MAIL_TRANSPORT,
+    ).toBe('brevo');
+  });
+
   it('exige GEOCODING_USER_AGENT cuando Nominatim está activo', () => {
     expect(validateEnv(validEnv).GEOCODING_PROVIDER).toBe('disabled');
     expect(() =>

@@ -78,6 +78,8 @@ Comandos disponibles (`package.json`):
 
 Todo lo demás (conexión a la base de datos, `JWT_SECRET`, `ADMIN_EMAIL`/`ADMIN_PASSWORD`, SMTP, `CORS_ORIGIN`, etc. — ver `.env.example` para la lista completa) son **variables del servicio en Railway**, no secretos de GitHub: el contenedor las lee directamente de su propio entorno al arrancar. Se administran con `railway variable set <KEY>=<VALUE> --service backend` o desde el dashboard.
 
+**Correo:** Railway bloquea el SMTP saliente por debajo del plan Pro, así que en el despliegue el correo va por la API de Brevo: `MAIL_TRANSPORT=brevo`, `BREVO_API_KEY` (clave de *SMTP & API → API Keys* en Brevo) y `MAIL_FROM=OportuNext <correo>`, con ese correo verificado como remitente en Brevo. Van en el servicio de la API y en el del worker de notificaciones. La cuenta de Brevo debe tener el teléfono verificado para poder enviar.
+
 **Archivos de perfiles y organizaciones:** en producción, si `PROFILE_STORAGE_DRIVER` no está definido se usa Cloudinary con las mismas variables `CLOUDINARY_*` de las imágenes de las convocatorias. Con `PROFILE_STORAGE_DRIVER=memory` la API no arranca en producción. Para que el gestor pueda descargar los CV, en la consola de Cloudinary hay que activar *Settings → Security → "Allow delivery of PDF and ZIP files"* (viene desactivado en el plan gratuito).
 
 ## Local / Docker Compose

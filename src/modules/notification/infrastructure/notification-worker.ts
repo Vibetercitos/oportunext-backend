@@ -2,7 +2,9 @@ import { Queue, Worker, type ConnectionOptions } from 'bullmq';
 import type { DataSource } from 'typeorm';
 import dataSource from '../../../database/data-source.js';
 import { validateEnv } from '../../../shared/config/env.js';
+import { BrevoClient } from '../../../shared/infrastructure/brevo.js';
 import { ProcessStatusNotification } from '../application/process-status-notification.js';
+import { BrevoNotificationMail } from './brevo-notification-mail.js';
 import { SmtpNotificationMail } from './smtp-notification-mail.js';
 import { TypeOrmNotificationRepository } from './typeorm-notification.repository.js';
 
@@ -52,10 +54,13 @@ async function main(): Promise<void> {
   const connection = redisConnection(env.REDIS_URL);
   const queue = new Queue(NOTIFICATION_QUEUE, { connection });
   const repository = new TypeOrmNotificationRepository(dataSource);
-  const mail = new SmtpNotificationMail({
-    host: env.SMTP_HOST, port: env.SMTP_PORT, secure: env.SMTP_SECURE,
-    user: env.SMTP_USER, password: env.SMTP_PASSWORD, from: env.MAIL_FROM,
-  });
+  // smtp (Mailpit in development) or brevo (HTTP API; Railway blocks SMTP).
+  const mail = env.MAIL_TRANSPORT === 'brevo'
+    ? new BrevoNotificationMail(new BrevoClient(env.BREVO_API_KEY!, env.MAIL_FROM))
+    : new SmtpNotificationMail({
+      host: env.SMTP_HOST!, port: env.SMTP_PORT, secure: env.SMTP_SECURE,
+      user: env.SMTP_USER, password: env.SMTP_PASSWORD, from: env.MAIL_FROM,
+    });
   const processor = new ProcessStatusNotification(repository, mail);
   const worker = new Worker(NOTIFICATION_QUEUE, async (job) => {
     await processor.execute(String(job.data.outboxId));

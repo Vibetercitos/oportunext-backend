@@ -9,6 +9,7 @@ import { Clock } from '../../shared/application/clock.port.js';
 import { TransactionManager } from '../../shared/application/transaction-manager.port.js';
 import type { Env } from '../../shared/config/env.js';
 import { ValidationError } from '../../shared/domain/application-error.js';
+import { BrevoClient } from '../../shared/infrastructure/brevo.js';
 import { cloudinaryCredentialsFrom } from '../../shared/infrastructure/cloudinary.js';
 import { SecurityModule } from '../../shared/security/security.module.js';
 import { AuditModule } from '../audit/audit.module.js';
@@ -54,6 +55,7 @@ import { AdminOrganizationsController } from './infrastructure/in/http/admin-org
 import { AdminUsersController } from './infrastructure/in/http/admin-users.controller.js';
 import { AuthController } from './infrastructure/in/http/auth.controller.js';
 import { OrganizationProfileController } from './infrastructure/in/http/organization-profile.controller.js';
+import { BrevoMailSender } from './infrastructure/out/mail/brevo-mail-sender.js';
 import { SmtpMailSender } from './infrastructure/out/mail/smtp-mail-sender.js';
 import { AccountActionTokenOrmEntity } from './infrastructure/out/persistence/account-action-token.orm.entity.js';
 import { OrganizationOrmEntity } from './infrastructure/out/persistence/organization.orm.entity.js';
@@ -133,7 +135,21 @@ const adminOverview = AdminOverviewPort;
       inject: [ConfigService],
     },
     { provide: tokens, useClass: JwtTokenService },
-    { provide: mailer, useClass: SmtpMailSender },
+    {
+      // smtp (Mailpit in development) or brevo (HTTP API; Railway blocks SMTP).
+      provide: mailer,
+      useFactory: (config: ConfigService<Env, true>) =>
+        config.get('MAIL_TRANSPORT', { infer: true }) === 'brevo'
+          ? new BrevoMailSender(
+              new BrevoClient(
+                config.get('BREVO_API_KEY', { infer: true })!,
+                config.get('MAIL_FROM', { infer: true }),
+              ),
+              config.get('FRONTEND_URL', { infer: true }),
+            )
+          : new SmtpMailSender(config),
+      inject: [ConfigService],
+    },
     {
       // Same driver as profiles; on S3, same bucket with a different key prefix.
       provide: orgStorage,
