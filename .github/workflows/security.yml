@@ -1,0 +1,84 @@
+# Security gate (DevSecOps, shift left): cada PR pasa por cuatro escaneos
+# automáticos además del CI funcional. Cada job falla el PR si encuentra un
+# problema de severidad alta, así la seguridad no depende de una revisión manual.
+name: Security
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  schedule:
+    # Lunes 06:00 UTC: detecta CVEs nuevos aunque el código no cambie.
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Secretos (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # todo el historial: un secreto borrado sigue expuesto en git
+      - name: Gitleaks
+        run: >
+          docker run --rm -v "${{ github.workspace }}:/repo"
+          ghcr.io/gitleaks/gitleaks:v8.21.2
+          detect --source /repo --redact --verbose
+
+  sast:
+    name: Código (Semgrep SAST)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install semgrep==1.90.0
+      - name: Semgrep
+        run: >
+          semgrep scan
+          --config p/typescript
+          --config p/nodejsscan
+          --config p/jwt
+          --severity ERROR
+          --error
+          --metrics off
+          src
+
+  dependencies:
+    name: Dependencias (npm audit SCA)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      # Solo dependencias de producción: son las que viajan en la imagen.
+      - run: npm audit --omit=dev --audit-level=high
+
+  container:
+    name: Contenedor (Trivy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t oportunext-backend:scan .
+      - name: Vulnerabilidades de la imagen
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: oportunext-backend:scan
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: '1'
+      - name: Configuración del Dockerfile (informativo)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          scan-ref: .
+          severity: CRITICAL,HIGH
+          exit-code: '0'
