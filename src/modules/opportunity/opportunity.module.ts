@@ -23,6 +23,7 @@ import {
 import { OpportunityQueryPort } from './application/ports/opportunity.query.port.js';
 import { OpportunityRepositoryPort } from './application/ports/opportunity.repository.port.js';
 import { OrganizationOpportunitiesPort } from '../identity/application/ports/organization-opportunities.port.js';
+import { OpportunityCatalogPort } from './application/ports/opportunity-catalog.port.js';
 import { OpportunitySearchPort } from './application/ports/opportunity-search.port.js';
 import { VolunteerLocationPort } from './application/ports/volunteer-location.port.js';
 import { GeocodeAddress } from './application/use-cases/geocode-address.use-case.js';
@@ -50,6 +51,7 @@ import {
 import {
   OpportunityDirectory,
   RemoveOpportunity,
+  VolunteerOpportunityCatalog,
 } from './application/use-cases/opportunity-public-ports.js';
 import { AdminOpportunitiesController } from './infrastructure/in/http/admin-opportunities.controller.js';
 import { OpportunitySearchController } from './infrastructure/in/http/opportunity-search.controller.js';
@@ -182,8 +184,17 @@ const clock = Clock;
         new RemoveOpportunity(repository, systemClock),
       inject: [opportunities, clock],
     },
+    useCase(VolunteerOpportunityCatalog, [
+      OpportunitySearchPort,
+      VolunteerLocationPort,
+      LocationPort,
+      storage,
+      clock,
+    ]),
+    { provide: OpportunityCatalogPort, useExisting: VolunteerOpportunityCatalog },
   ],
   exports: [
+    OpportunityCatalogPort,
     OpportunityPort,
     OpportunityQueryPort,
     OpportunityRemovalPort,

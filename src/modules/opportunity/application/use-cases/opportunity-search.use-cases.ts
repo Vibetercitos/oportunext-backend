@@ -112,7 +112,7 @@ export class ReferenceResolver {
   }
 }
 
-function present(
+export function presentSummary(
   storage: OpportunityImageStoragePort,
   { coverPublicId, ...record }: OpportunitySummaryRecord,
 ): OpportunitySummaryView {
@@ -164,7 +164,7 @@ export class SearchOpportunities {
     const page = await this.search.search(criteria);
     return {
       ...page,
-      items: page.items.map((item) => present(this.storage, item)),
+      items: page.items.map((item) => presentSummary(this.storage, item)),
       reference: reference && {
         lat: reference.lat,
         lng: reference.lng,
@@ -204,7 +204,7 @@ export class GetOpportunityDetail {
     if (!record) throw new NotFoundError('Opportunity');
     const { galleryPublicIds, ...summary } = record;
     return {
-      ...present(this.storage, summary),
+      ...presentSummary(this.storage, summary),
       description: record.description,
       requirements: record.requirements,
       address: record.address,
