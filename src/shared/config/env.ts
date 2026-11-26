@@ -39,7 +39,15 @@ export const envSchema = z
     /** Set to true behind a reverse proxy (Railway) so req.ip is the client. */
     TRUST_PROXY: booleanString,
 
-    SMTP_HOST: z.string().min(1),
+    /**
+     * smtp (default; Mailpit in development) or brevo (HTTP API). Railway
+     * blocks outbound SMTP below the Pro plan, so deployments use brevo.
+     */
+    MAIL_TRANSPORT: z.enum(['smtp', 'brevo']).default('smtp'),
+    /** Required with MAIL_TRANSPORT=brevo; MAIL_FROM must be a verified sender. */
+    BREVO_API_KEY: optionalNonEmpty,
+    /** Required with MAIL_TRANSPORT=smtp. */
+    SMTP_HOST: optionalNonEmpty,
     SMTP_PORT: positiveInt(1025),
     SMTP_SECURE: booleanString,
     SMTP_USER: z.string().optional(),
@@ -89,6 +97,14 @@ export const envSchema = z
       message: 'Required when GEOCODING_PROVIDER is nominatim',
     },
   )
+  .refine((env) => env.MAIL_TRANSPORT !== 'smtp' || !!env.SMTP_HOST, {
+    path: ['SMTP_HOST'],
+    message: 'Required when MAIL_TRANSPORT is smtp',
+  })
+  .refine((env) => env.MAIL_TRANSPORT !== 'brevo' || !!env.BREVO_API_KEY, {
+    path: ['BREVO_API_KEY'],
+    message: 'Required when MAIL_TRANSPORT is brevo',
+  })
   .refine(
     (env) =>
       env.NODE_ENV !== 'production' || env.PROFILE_STORAGE_DRIVER !== 'memory',

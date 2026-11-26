@@ -3,31 +3,12 @@ import { ConfigService } from '@nestjs/config';
 import { createTransport, type Transporter } from 'nodemailer';
 import type { Env } from '../../../../../shared/config/env.js';
 import { MailSenderPort } from '../../../application/ports/mail-sender.port.js';
-import { type AccountLinkPath, buildAccountLink } from './account-links.js';
-
-interface AccountEmail {
-  path: AccountLinkPath;
-  subject: string;
-  intro: string;
-  validity: string;
-}
-
-const SET_PASSWORD: AccountEmail = {
-  path: 'set-password',
-  subject: 'Define tu contraseña de OportuNext',
-  intro:
-    'Tu organización fue registrada en OportuNext. Para entrar como gestor, define tu contraseña en este enlace:',
-  validity: 'El enlace vence en 72 horas y solo se puede usar una vez.',
-};
-
-const PASSWORD_RESET: AccountEmail = {
-  path: 'reset-password',
-  subject: 'Recupera tu contraseña de OportuNext',
-  intro:
-    'Recibimos un pedido para cambiar tu contraseña. Define una nueva en este enlace:',
-  validity:
-    'El enlace vence en 30 minutos y solo se puede usar una vez. Si no lo pediste, ignora este correo.',
-};
+import {
+  type AccountEmail,
+  PASSWORD_RESET,
+  renderAccountEmail,
+  SET_PASSWORD,
+} from './account-emails.js';
 
 /**
  * SMTP adapter: switching providers is only configuration. In development
@@ -69,14 +50,11 @@ export class SmtpMailSender extends MailSenderPort {
     token: string,
     email: AccountEmail,
   ): Promise<void> {
-    const link = buildAccountLink(this.frontendUrl, email.path, token);
     try {
       await this.transporter.sendMail({
         from: this.from,
         to,
-        subject: email.subject,
-        text: `${email.intro}\n\n${link}\n\n${email.validity}`,
-        html: `<p>${email.intro}</p><p><a href="${link}">${link}</a></p><p>${email.validity}</p>`,
+        ...renderAccountEmail(email, this.frontendUrl, token),
       });
     } catch (error) {
       this.logger.error(

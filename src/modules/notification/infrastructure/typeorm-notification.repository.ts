@@ -16,10 +16,17 @@ export class TypeOrmNotificationRepository extends NotificationRepositoryPort {
     return user?.email ?? null;
   }
 
+  /**
+   * A delivery that failed and was never sent can be claimed again, so queue
+   * retries actually resend it; one already sent, or in flight, cannot.
+   */
   async claim(key: string, outboxId: string): Promise<boolean> {
     const rows = await this.dataSource.query(
       `INSERT INTO notification_deliveries (idempotency_key, outbox_id, claimed_at)
-       VALUES ($1, $2, NOW()) ON CONFLICT DO NOTHING RETURNING idempotency_key`,
+       VALUES ($1, $2, NOW())
+       ON CONFLICT (idempotency_key) DO UPDATE SET claimed_at = NOW(), failed_at = NULL
+         WHERE notification_deliveries.sent_at IS NULL AND notification_deliveries.failed_at IS NOT NULL
+       RETURNING idempotency_key`,
       [key, outboxId],
     ) as Array<{ idempotency_key: string }>;
     return rows.length === 1;

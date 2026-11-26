@@ -1,11 +1,6 @@
 import { createTransport, type Transporter } from 'nodemailer';
 import { NotificationMailPort } from '../application/ports/notification-mail.port.js';
-
-const LABELS: Record<string, string> = {
-  in_review: 'en revisión',
-  accepted: 'aceptada',
-  rejected: 'rechazada',
-};
+import { renderStatusEmail } from './status-email.js';
 
 export class SmtpNotificationMail extends NotificationMailPort {
   private readonly transport: Transporter;
@@ -19,13 +14,11 @@ export class SmtpNotificationMail extends NotificationMailPort {
   }
 
   async sendStatusChanged(to: string, status: string, messageId: string): Promise<void> {
-    const label = LABELS[status] ?? status;
     await this.transport.sendMail({
       from: this.settings.from,
       to,
       messageId,
-      subject: 'Tu postulación cambió de estado en OportuNext',
-      text: `Tu postulación ahora está ${label}. Ingresa a OportuNext para ver los detalles.`,
+      ...renderStatusEmail(status),
     });
   }
 }

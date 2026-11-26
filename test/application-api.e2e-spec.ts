@@ -99,6 +99,30 @@ describe('application API', () => {
     expect(requests.map((result) => result.status).sort((left, right) => left - right)).toEqual([201, 409]);
   });
 
+  it('retries an email whose delivery failed, and never resends one already sent', async () => {
+    const { manager, volunteer, opportunityId } = await setupActors();
+    const applied = await t.http().post(`/opportunities/${opportunityId}/applications`).set('Authorization', bearer(volunteer)).expect(201);
+    await t.http().patch(`/applications/${applied.body.id}/status`).set('Authorization', bearer(manager)).send({ status: 'in_review' }).expect(200);
+    const source = t.app.get(DataSource);
+    const [row] = await source.query('SELECT id FROM notification_outbox WHERE application_id = $1', [applied.body.id]) as Array<{ id: string }>;
+
+    let providerDown = true;
+    const sent: string[] = [];
+    class FlakyMail extends NotificationMailPort {
+      async sendStatusChanged(_to: string, status: string) {
+        if (providerDown) throw new Error('provider unavailable');
+        sent.push(status);
+      }
+    }
+    const processor = new ProcessStatusNotification(new TypeOrmNotificationRepository(source), new FlakyMail());
+
+    await expect(processor.execute(row.id)).rejects.toThrow('provider unavailable');
+    providerDown = false;
+    expect(await processor.execute(row.id)).toBe('sent');
+    expect(await processor.execute(row.id)).toBe('duplicate');
+    expect(sent).toEqual(['in_review']);
+  });
+
   it.skipIf(!process.env.REDIS_URL)('queues a status change and sends one email after a duplicate job', async () => {
     const { manager, volunteer, opportunityId } = await setupActors();
     const applied = await t.http().post(`/opportunities/${opportunityId}/applications`).set('Authorization', bearer(volunteer)).expect(201);
