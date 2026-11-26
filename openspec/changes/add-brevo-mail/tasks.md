@@ -27,3 +27,4 @@
 - [x] 5.1 `.env.example` y `CI_CD.md`
 - [x] 5.2 `npm run lint`, `npm run build`, pruebas unitarias y e2e (contra `oportunext_test`)
 - [x] 5.3 Prueba en local con la cuenta real de Brevo: recuperación de contraseña, primera contraseña de un gestor nuevo y aviso de cambio de estado, entregados a un correo real (registro de Brevo: "Entregado")
+- [x] 5.4 Despliegue: servicios `Redis` y `notification-worker` en Railway (variables por referencia a `backend`) y paso del worker en `cd.yml`

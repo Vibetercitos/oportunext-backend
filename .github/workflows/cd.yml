@@ -23,3 +23,8 @@ jobs:
         # from inside Railway's private network, not from this runner, so
         # nothing that touches the database can run as a separate CI step.
         run: railway up --service backend --ci
+
+      - name: Deploy notification worker to Railway
+        # Same image as the API; the service's start command in Railway runs
+        # the worker (npm run start:notifications) instead of dist/main.
+        run: railway up --service notification-worker --ci
