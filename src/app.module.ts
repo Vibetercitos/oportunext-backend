@@ -15,6 +15,7 @@ import { ProfileModule } from './modules/profile/profile.module.js';
 import { ApplicationModule } from './modules/application/application.module.js';
 import { AuditModule } from './modules/audit/audit.module.js';
 import { ModerationModule } from './modules/moderation/moderation.module.js';
+import { RecommendationModule } from './modules/recommendation/recommendation.module.js';
 import { SharedModule } from './shared/infrastructure/shared.module.js';
 import { SecurityModule } from './shared/security/security.module.js';
 
@@ -62,6 +63,7 @@ const ext = __filename.endsWith('.ts') ? 'ts' : 'js';
     ApplicationModule,
     AuditModule,
     ModerationModule,
+    RecommendationModule,
   ],
   controllers: [HealthController],
   providers: [
