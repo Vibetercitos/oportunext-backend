@@ -1,7 +1,7 @@
 # recomendaciones Specification
 
 ## Purpose
-TBD - created by archiving change add-matching. Update Purpose after archive.
+Recomendar a cada voluntario las convocatorias que mejor se ajustan a su perfil, explicar por qué y dejar la traza necesaria para medir y mejorar el Matching IA (ADR-018).
 
 ## Requirements
 
