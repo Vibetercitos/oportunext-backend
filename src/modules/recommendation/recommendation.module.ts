@@ -7,9 +7,11 @@ import { OpportunityModule } from '../opportunity/opportunity.module.js';
 import { ProfileRepositoryPort } from '../profile/application/ports/profile.repository.port.js';
 import { ProfileModule } from '../profile/profile.module.js';
 import { GetRecommendations } from './application/get-recommendations.use-case.js';
+import { MarkRecommendationClicked } from './application/mark-recommendation-clicked.use-case.js';
 import {
   AppliedOpportunitiesPort,
   CandidatesPort,
+  RecommendationFeedbackPort,
   RecommendationLogPort,
   VolunteerProfilePort,
 } from './application/ports.js';
@@ -21,6 +23,7 @@ import {
 import { RecommendationLogOrmEntity } from './infrastructure/out/persistence/recommendation-log.orm.entity.js';
 import {
   TypeOrmAppliedOpportunities,
+  TypeOrmRecommendationFeedback,
   TypeOrmRecommendationLog,
 } from './infrastructure/out/persistence/typeorm-recommendation-log.js';
 
@@ -58,6 +61,16 @@ import {
         log: RecommendationLogPort,
       ) => new GetRecommendations(profiles, candidates, applied, log),
       inject: [VolunteerProfilePort, CandidatesPort, AppliedOpportunitiesPort, RecommendationLogPort],
+    },
+    {
+      provide: RecommendationFeedbackPort,
+      useFactory: (dataSource: DataSource) => new TypeOrmRecommendationFeedback(dataSource),
+      inject: [DataSource],
+    },
+    {
+      provide: MarkRecommendationClicked,
+      useFactory: (feedback: RecommendationFeedbackPort, clock: Clock) => new MarkRecommendationClicked(feedback, clock),
+      inject: [RecommendationFeedbackPort, Clock],
     },
   ],
 })

@@ -34,6 +34,7 @@ export class ProfileModuleVolunteers extends VolunteerProfilePort {
       interests: props.interests,
       availability: props.availability,
       isComplete: profile.isComplete,
+      declaresDistrict: Boolean(props.department && props.province && props.district),
     };
   }
 }

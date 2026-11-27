@@ -1,9 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { DataSource } from 'typeorm';
+import { DataSource, IsNull } from 'typeorm';
 import type { Clock } from '../../../../../shared/application/clock.port.js';
 import { currentEntityManager } from '../../../../../shared/infrastructure/typeorm-transaction-manager.js';
 import {
   AppliedOpportunitiesPort,
+  RecommendationFeedbackPort,
   type RecommendationLogEntry,
   RecommendationLogPort,
 } from '../../../application/ports.js';
@@ -23,7 +24,28 @@ export class TypeOrmRecommendationLog extends RecommendationLogPort {
     const createdAt = this.clock.now();
     await currentEntityManager(this.dataSource)
       .getRepository(RecommendationLogOrmEntity)
-      .insert(entries.map((entry) => ({ id: crypto.randomUUID(), ...entry, createdAt })));
+      .insert(entries.map((entry) => ({ ...entry, createdAt })));
+  }
+}
+
+/** Clicks on served recommendations, only on the volunteer's own rows. */
+@Injectable()
+export class TypeOrmRecommendationFeedback extends RecommendationFeedbackPort {
+  constructor(private readonly dataSource: DataSource) {
+    super();
+  }
+
+  async markClicked(id: string, volunteerId: string, at: Date): Promise<boolean> {
+    const result = await currentEntityManager(this.dataSource)
+      .getRepository(RecommendationLogOrmEntity)
+      .update({ id, volunteerId, clickedAt: IsNull() }, { clickedAt: at });
+    return (result.affected ?? 0) > 0;
+  }
+
+  existsFor(id: string, volunteerId: string): Promise<boolean> {
+    return currentEntityManager(this.dataSource)
+      .getRepository(RecommendationLogOrmEntity)
+      .existsBy({ id, volunteerId });
   }
 }
 

@@ -25,6 +25,8 @@ export interface VolunteerProfileData {
   interests: string[];
   availability: string | null;
   isComplete: boolean;
+  /** Whether the profile names a department, province and district (recognized or not). */
+  declaresDistrict: boolean;
 }
 
 export abstract class VolunteerProfilePort {
@@ -49,13 +51,25 @@ export abstract class AppliedOpportunitiesPort {
 }
 
 export interface RecommendationLogEntry {
+  id: string;
   volunteerId: string;
   opportunityId: string;
   score: number;
   components: ScoreComponents;
   modelVersion: string;
+  /** 1-based place in the served list. */
+  position: number;
+  /** Time to compute the whole list, the same in all its entries (RNF-09). */
+  latencyMs: number;
 }
 
 export abstract class RecommendationLogPort {
   abstract record(entries: RecommendationLogEntry[]): Promise<void>;
+}
+
+export abstract class RecommendationFeedbackPort {
+  /** Sets the first click of the volunteer's recommendation; false if nothing changed. */
+  abstract markClicked(id: string, volunteerId: string, at: Date): Promise<boolean>;
+  /** Whether the recommendation exists and belongs to the volunteer. */
+  abstract existsFor(id: string, volunteerId: string): Promise<boolean>;
 }

@@ -28,10 +28,10 @@ describe('API de recomendaciones (e2e)', () => {
   }
 
   /** Complete profile in Wánchaq (Cusco), where completeOpportunity() takes place. */
-  async function completeProfile(session: Session) {
+  async function completeProfile(session: Session, district = 'Wánchaq') {
     await as(session).put('/perfil').send({
       firstName: 'Ana', lastName: 'Quispe', documentType: 'dni', documentNumber: '12345678',
-      birthDate: '1999-05-10', department: 'Cusco', province: 'Cusco', district: 'Wánchaq',
+      birthDate: '1999-05-10', department: 'Cusco', province: 'Cusco', district,
       skills: [{ label: 'Matemática', source: 'catalog' }], interests: ['educacion'],
       experience: 'Apoyo escolar', bio: 'Me gusta enseñar', availability: 'weekends',
     }).expect(200);
@@ -78,6 +78,57 @@ describe('API de recomendaciones (e2e)', () => {
     expect(logged.map((row) => row.opportunity_id)).toEqual([nearby, remote]);
     expect(logged[0]).toMatchObject({ model_version: 'content-v1', score: response.body.items[0].score });
     expect(Object.keys(logged[0].components).sort()).toEqual(['cause', 'distance', 'schedule', 'skills']);
+  });
+
+  it('registra posición y latencia, y devuelve el id de cada registro', async () => {
+    await completeProfile(volunteer);
+    await publish({ title: 'Apoyo escolar en Wanchaq' });
+    await publish({ title: 'Tutoría virtual', modality: 'remote', location: null });
+
+    const response = await as(volunteer).get('/recommendations').expect(200);
+
+    const rows = await t.app.get(DataSource).query(
+      'SELECT id, opportunity_id, position, latency_ms, clicked_at FROM recommendations WHERE volunteer_id = $1 ORDER BY position',
+      [volunteer.user.id],
+    ) as Array<{ id: string; opportunity_id: string; position: number; latency_ms: number; clicked_at: Date | null }>;
+    expect(rows.map((row) => row.position)).toEqual([1, 2]);
+    expect(rows[0].latency_ms).toBeGreaterThanOrEqual(0);
+    expect(rows[1].latency_ms).toBe(rows[0].latency_ms);
+    expect(rows.every((row) => row.clicked_at === null)).toBe(true);
+    expect(response.body.items.map((item: { id: string }) => item.id)).toEqual(rows.map((row) => row.id));
+  });
+
+  it('con un distrito que el catálogo no reconoce recomienda sin distancia y lo advierte', async () => {
+    await completeProfile(volunteer, 'Wanchak');
+    await publish({ title: 'Apoyo escolar en Wanchaq' });
+
+    const response = await as(volunteer).get('/recommendations').expect(200);
+
+    expect(response.body.warnings).toEqual([expect.stringContaining('No reconocemos el distrito de tu perfil')]);
+    expect(response.body.items).toHaveLength(1);
+    expect(response.body.items[0].opportunity.distanceKm).toBeNull();
+  });
+
+  it('marca el primer clic solo en una recomendación propia', async () => {
+    await completeProfile(volunteer);
+    await publish({ title: 'Apoyo escolar en Wanchaq' });
+    const [item] = (await as(volunteer).get('/recommendations').expect(200)).body.items as Array<{ id: string }>;
+    const clickedAt = async () => ((await t.app.get(DataSource).query(
+      'SELECT clicked_at FROM recommendations WHERE id = $1', [item.id],
+    )) as Array<{ clicked_at: Date | null }>)[0].clicked_at;
+
+    await as(volunteer).post(`/recommendations/${item.id}/click`).expect(204);
+    const first = await clickedAt();
+    expect(first).not.toBeNull();
+    await as(volunteer).post(`/recommendations/${item.id}/click`).expect(204);
+    expect(await clickedAt()).toEqual(first);
+
+    await register(t, 'otra@correo.com');
+    const other = await login(t, 'otra@correo.com');
+    await as(other).post(`/recommendations/${item.id}/click`).expect(404);
+    await as(volunteer).post(`/recommendations/${crypto.randomUUID()}/click`).expect(404);
+    await as(volunteer).post('/recommendations/no-es-un-uuid/click').expect(400);
+    await as(manager).post(`/recommendations/${item.id}/click`).expect(403);
   });
 
   it('una convocatoria a la que ya postuló deja de recomendarse', async () => {

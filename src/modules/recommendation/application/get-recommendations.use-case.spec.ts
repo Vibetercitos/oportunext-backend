@@ -4,6 +4,7 @@ import {
   GetRecommendations,
   INCOMPLETE_PROFILE_WARNING,
   NO_PROFILE_WARNING,
+  UNKNOWN_DISTRICT_WARNING,
 } from './get-recommendations.use-case.js';
 import {
   AppliedOpportunitiesPort,
@@ -61,6 +62,7 @@ const completeProfile: VolunteerProfileData = {
   interests: ['educacion'],
   availability: 'weekends',
   isComplete: true,
+  declaresDistrict: true,
 };
 
 describe('GetRecommendations', () => {
@@ -91,6 +93,35 @@ describe('GetRecommendations', () => {
     expect(result.items[2].warnings).toContain('El horario no coincide con tu disponibilidad.');
     expect(log.entries.map((entry) => entry.opportunityId)).toEqual(['match', 'remote', 'weekday']);
     expect(log.entries[0]).toMatchObject({ volunteerId: 'ana', modelVersion: MODEL_VERSION, score: result.items[0].score });
+  });
+
+  it('registra la posición y una misma latencia, y devuelve el id de cada registro', async () => {
+    const log = new Log();
+    const result = await new GetRecommendations(
+      new Profiles(completeProfile),
+      new Candidates({ hasDistrict: true, items: [card({ id: 'a' }), card({ id: 'b', distanceKm: 20 }), card({ id: 'c', distanceKm: 40 })] }),
+      new Applied(),
+      log,
+    ).execute(actor);
+
+    expect(log.entries.map((entry) => entry.position)).toEqual([1, 2, 3]);
+    expect(new Set(log.entries.map((entry) => entry.latencyMs)).size).toBe(1);
+    expect(log.entries[0].latencyMs).toBeGreaterThanOrEqual(0);
+    expect(result.items.map((item) => item.id)).toEqual(log.entries.map((entry) => entry.id));
+  });
+
+  it('advierte cuando el perfil declara un distrito que el catálogo no reconoce', async () => {
+    const run = (declaresDistrict: boolean, hasDistrict: boolean) =>
+      new GetRecommendations(
+        new Profiles({ ...completeProfile, declaresDistrict }),
+        new Candidates({ hasDistrict, items: [card({ id: 'x', distanceKm: hasDistrict ? 5 : null })] }),
+        new Applied(),
+        new Log(),
+      ).execute(actor);
+
+    expect((await run(true, false)).warnings).toEqual([UNKNOWN_DISTRICT_WARNING]);
+    expect((await run(true, true)).warnings).toEqual([]);
+    expect((await run(false, false)).warnings).toEqual([]);
   });
 
   it('sin perfil no recomienda y pide completarlo', async () => {

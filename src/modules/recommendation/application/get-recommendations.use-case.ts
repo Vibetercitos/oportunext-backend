@@ -13,8 +13,12 @@ import type {
 
 export const NO_PROFILE_WARNING = 'Completa tu perfil para recibir recomendaciones.';
 export const INCOMPLETE_PROFILE_WARNING = 'Completa tu perfil para mejorar tus recomendaciones.';
+export const UNKNOWN_DISTRICT_WARNING =
+  'No reconocemos el distrito de tu perfil, así que no podemos medir qué tan cerca te quedan. Elígelo de la lista en tu perfil.';
 
 export interface RecommendationItem {
+  /** Id of its log entry, to report the click. */
+  id: string;
   opportunity: OpportunityCard;
   score: number;
   reasons: string[];
@@ -46,6 +50,7 @@ export class GetRecommendations {
   ) {}
 
   async execute(actor: Actor): Promise<RecommendationsView> {
+    const startedAt = performance.now();
     const profile = await this.profiles.findByUserId(actor.userId);
     if (!profile) {
       return { modelVersion: MODEL_VERSION, profileComplete: false, warnings: [NO_PROFILE_WARNING], items: [] };
@@ -61,21 +66,30 @@ export class GetRecommendations {
     const volunteer: VolunteerSnapshot = { userId: actor.userId, ...profile, hasDistrict: catalog.hasDistrict };
 
     const ranked = this.ranker.rank(this.scorer.score(volunteer, candidates));
-    await this.log.record(
-      ranked.map((item) => ({
-        volunteerId: actor.userId,
-        opportunityId: item.candidate.id,
-        score: item.score,
-        components: item.components,
-        modelVersion: MODEL_VERSION,
-      })),
-    );
+    // Measured before writing the log: what the Matching costs, not its own trace.
+    const latencyMs = Math.round(performance.now() - startedAt);
+    const entries = ranked.map((item, index) => ({
+      id: crypto.randomUUID(),
+      volunteerId: actor.userId,
+      opportunityId: item.candidate.id,
+      score: item.score,
+      components: item.components,
+      modelVersion: MODEL_VERSION,
+      position: index + 1,
+      latencyMs,
+    }));
+    await this.log.record(entries);
 
+    const warnings = [
+      ...(profile.isComplete ? [] : [INCOMPLETE_PROFILE_WARNING]),
+      ...(profile.declaresDistrict && !catalog.hasDistrict ? [UNKNOWN_DISTRICT_WARNING] : []),
+    ];
     return {
       modelVersion: MODEL_VERSION,
       profileComplete: profile.isComplete,
-      warnings: profile.isComplete ? [] : [INCOMPLETE_PROFILE_WARNING],
-      items: ranked.map((item) => ({
+      warnings,
+      items: ranked.map((item, index) => ({
+        id: entries[index].id,
         opportunity: cards.get(item.candidate.id)!,
         score: item.score,
         ...this.explainer.explain(volunteer, item),
