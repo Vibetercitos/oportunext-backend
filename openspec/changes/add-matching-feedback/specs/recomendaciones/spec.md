@@ -2,16 +2,35 @@
 
 ## MODIFIED Requirements
 
+### Requirement: Explicación de cada recomendación
+El sistema SHALL acompañar cada recomendación con razones y advertencias tomadas de los datos que pesaron en su puntaje, y SHALL NOT dar razones que no correspondan a esos datos.
+
+#### Scenario: Razones de la coincidencia
+- **WHEN** una convocatoria coincide con el perfil en habilidades y en causa
+- **THEN** sus razones nombran las habilidades en común y la causa
+
+#### Scenario: Horario incompatible
+- **WHEN** las franjas de la convocatoria no coinciden con la disponibilidad del voluntario
+- **THEN** la convocatoria puede recomendarse con menor puntaje y con la advertencia de que el horario no coincide
+
+#### Scenario: Perfil incompleto
+- **WHEN** un voluntario sin perfil o con el perfil incompleto pide recomendaciones
+- **THEN** el sistema responde con una advertencia que le pide completar su perfil
+
+#### Scenario: Distrito no reconocido
+- **WHEN** el perfil tiene departamento, provincia y distrito, pero no coinciden con el catálogo de ubicaciones
+- **THEN** el sistema recomienda sin filtrar por distancia y responde con una advertencia que le pide elegir su distrito en el perfil
+
 ### Requirement: Registro de las recomendaciones
-El sistema SHALL registrar cada recomendación servida con la versión del modelo y el puntaje de cada componente, sin datos personales identificables más allá del identificador del voluntario. Cada registro SHALL incluir además el identificador de la petición, la posición en la lista y la latencia de la petición en milisegundos.
+El sistema SHALL registrar cada recomendación servida con la versión del modelo y el puntaje de cada componente, sin datos personales identificables más allá del identificador del voluntario. Cada registro SHALL incluir además su posición en la lista y la latencia de la petición en milisegundos.
 
 #### Scenario: Recomendación registrada
 - **WHEN** el sistema devuelve recomendaciones a un voluntario
 - **THEN** guarda una fila por recomendación con la versión del modelo, el puntaje total y el de cada componente
 
-#### Scenario: Petición, posición y latencia
+#### Scenario: Posición y latencia
 - **WHEN** el sistema devuelve 3 recomendaciones en una misma petición
-- **THEN** las 3 filas comparten el identificador de la petición y la latencia, y sus posiciones son 1, 2 y 3 en el orden mostrado
+- **THEN** las 3 filas guardan la misma latencia y las posiciones 1, 2 y 3 en el orden mostrado
 
 #### Scenario: Identificador en la respuesta
 - **WHEN** el voluntario recibe sus recomendaciones
@@ -36,40 +55,6 @@ El sistema SHALL permitir que el voluntario marque que abrió una de sus recomen
 
 #### Scenario: Solo voluntarios
 - **WHEN** un gestor o un administrador marca un clic
-- **THEN** el sistema responde 403
-
-### Requirement: Postulaciones atribuidas a recomendaciones
-El sistema SHALL contar una postulación como venida de una recomendación cuando el mismo voluntario postuló a esa convocatoria dentro de los 14 días siguientes a que se le recomendó.
-
-#### Scenario: Postulación dentro del plazo
-- **WHEN** un voluntario postula a una convocatoria 3 días después de que se le recomendó
-- **THEN** esa postulación cuenta como atribuida a la recomendación
-
-#### Scenario: Postulación fuera del plazo o sin recomendación
-- **WHEN** un voluntario postula a una convocatoria 20 días después de que se le recomendó, o sin que se le haya recomendado
-- **THEN** esa postulación no cuenta como atribuida
-
-#### Scenario: Recomendada varias veces
-- **WHEN** a un voluntario se le recomendó la misma convocatoria en varias visitas y luego postuló
-- **THEN** la postulación cuenta una sola vez
-
-### Requirement: Métricas del Matching IA para el administrador
-El sistema SHALL mostrar al administrador, por versión del modelo y para un período de días, las recomendaciones servidas, los clics, la tasa de clics, las postulaciones atribuidas y la tasa de postulación, sin datos personales.
-
-#### Scenario: Métricas del período
-- **WHEN** el administrador pide las métricas de los últimos 30 días
-- **THEN** recibe una fila por versión del modelo con recomendaciones servidas, clics, tasa de clics, postulaciones atribuidas y tasa de postulación, sin identificadores de voluntarios
-
-#### Scenario: Período sin recomendaciones
-- **WHEN** no se sirvieron recomendaciones en el período
-- **THEN** el sistema devuelve una lista vacía
-
-#### Scenario: Período fuera de rango
-- **WHEN** el administrador pide un período menor que 1 o mayor que 365 días
-- **THEN** el sistema responde 400
-
-#### Scenario: Solo administradores
-- **WHEN** un voluntario o un gestor pide las métricas
 - **THEN** el sistema responde 403
 
 ### Requirement: Evaluación fuera de línea del Matching IA
