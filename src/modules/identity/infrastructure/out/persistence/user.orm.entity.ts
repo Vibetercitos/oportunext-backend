@@ -19,6 +19,13 @@ export class UserOrmEntity {
   @Column({ type: 'varchar', length: 254 })
   email: string;
 
+  /** Null only in accounts created before names were asked for. */
+  @Column({ name: 'first_name', type: 'varchar', length: 80, nullable: true })
+  firstName: string | null;
+
+  @Column({ name: 'last_name', type: 'varchar', length: 80, nullable: true })
+  lastName: string | null;
+
   /** Null until a manager defines the password from the link. */
   @Column({
     name: 'password_hash',

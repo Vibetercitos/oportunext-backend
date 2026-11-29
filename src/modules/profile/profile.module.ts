@@ -19,6 +19,9 @@ import {
   DeleteProfileImage,
   RequestProfileFileUpload,
 } from './application/use-cases/profile-files.use-cases.js';
+import { IdentityModule } from '../identity/identity.module.js';
+import { AccountNamePort } from './application/ports/account-name.port.js';
+import { IdentityAccountName } from './infrastructure/out/adapters/identity-account-name.js';
 import { GetOwnProfile } from './application/use-cases/get-own-profile.use-case.js';
 import { SaveOwnProfile } from './application/use-cases/save-own-profile.use-case.js';
 import { ProfileController } from './infrastructure/in/http/profile.controller.js';
@@ -44,10 +47,12 @@ const storage = ProfileFileStoragePort;
 const clock = Clock;
 
 @Module({
-  imports: [TypeOrmModule.forFeature([ProfileOrmEntity])],
+  // IdentityModule provides AccountNames; it does not depend on this module.
+  imports: [TypeOrmModule.forFeature([ProfileOrmEntity]), IdentityModule],
   controllers: [ProfileController],
   providers: [
     { provide: profiles, useClass: TypeOrmProfileRepository },
+    { provide: AccountNamePort, useClass: IdentityAccountName },
     {
       provide: storage,
       useFactory: (config: ConfigService<Env, true>) => {
@@ -74,8 +79,8 @@ const clock = Clock;
     },
     useCase(ProfilePresenter, [storage]),
     useCase(ProfileAccessService, [profiles, ProfilePresenter]),
-    useCase(GetOwnProfile, [profiles, ProfilePresenter]),
-    useCase(SaveOwnProfile, [profiles, ProfilePresenter, clock]),
+    useCase(GetOwnProfile, [profiles, ProfilePresenter, AccountNamePort]),
+    useCase(SaveOwnProfile, [profiles, ProfilePresenter, clock, AccountNamePort]),
     useCase(RequestProfileFileUpload, [storage]),
     useCase(ConfirmProfileCv, [profiles, storage, ProfilePresenter, clock]),
     useCase(ConfirmProfileImage, [profiles, storage, ProfilePresenter, clock]),

@@ -14,6 +14,7 @@ import type { Email } from '../../../domain/email.js';
 import { EmailAlreadyRegisteredError } from '../../../domain/errors.js';
 import type { User } from '../../../domain/user.js';
 import { userToDomain, userToOrm } from './identity.mappers.js';
+import { displayNameOf } from './display-name.js';
 import { UserOrmEntity } from './user.orm.entity.js';
 
 const UNIQUE_VIOLATION = '23505';
@@ -101,14 +102,14 @@ export class TypeOrmUserRepository extends UserRepositoryPort {
     const [rows, total] = await builder.getManyAndCount();
     const profiles = rows.length
       ? await currentEntityManager(this.dataSource).query(
-          'SELECT user_id, first_name, last_name, department, district FROM profiles WHERE user_id = ANY($1::uuid[])',
+          'SELECT user_id, department, district FROM profiles WHERE user_id = ANY($1::uuid[])',
           [rows.map((row) => row.id)],
-        ) as { user_id: string; first_name: string; last_name: string; department: string | null; district: string | null }[]
+        ) as { user_id: string; department: string | null; district: string | null }[]
       : [];
     const profileByUser = new Map(profiles.map((profile) => [profile.user_id, profile]));
     return {
       items: rows.map((row) => ({
-        displayName: profileByUser.has(row.id) ? `${profileByUser.get(row.id)!.first_name} ${profileByUser.get(row.id)!.last_name}`.trim() : null,
+        displayName: displayNameOf(row),
         department: profileByUser.get(row.id)?.department ?? null,
         district: profileByUser.get(row.id)?.district ?? null,
         id: row.id,

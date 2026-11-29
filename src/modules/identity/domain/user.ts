@@ -1,9 +1,13 @@
 import type { Role } from '../../../shared/domain/role.js';
 import type { Email } from './email.js';
+import type { PersonName } from './person-name.js';
 
 export interface UserProps {
   id: string;
   email: Email;
+  /** Null only in accounts created before names were asked for. */
+  firstName: string | null;
+  lastName: string | null;
   passwordHash: string | null;
   role: Role;
   organizationId: string | null;
@@ -24,6 +28,7 @@ export class User {
   static registerVolunteer(params: {
     id: string;
     email: Email;
+    name: PersonName;
     passwordHash: string;
     consentVersion: string;
     now: Date;
@@ -31,6 +36,8 @@ export class User {
     return new User({
       id: params.id,
       email: params.email,
+      firstName: params.name?.firstName ?? null,
+      lastName: params.name?.lastName ?? null,
       passwordHash: params.passwordHash,
       role: 'volunteer',
       organizationId: null,
@@ -44,12 +51,15 @@ export class User {
   static createManager(params: {
     id: string;
     email: Email;
+    name: PersonName;
     organizationId: string;
     now: Date;
   }): User {
     return new User({
       id: params.id,
       email: params.email,
+      firstName: params.name?.firstName ?? null,
+      lastName: params.name?.lastName ?? null,
       passwordHash: null,
       role: 'manager',
       organizationId: params.organizationId,
@@ -63,12 +73,15 @@ export class User {
   static createAdmin(params: {
     id: string;
     email: Email;
+    name: PersonName | null;
     passwordHash: string;
     now: Date;
   }): User {
     return new User({
       id: params.id,
       email: params.email,
+      firstName: params.name?.firstName ?? null,
+      lastName: params.name?.lastName ?? null,
       passwordHash: params.passwordHash,
       role: 'admin',
       organizationId: null,
@@ -89,6 +102,24 @@ export class User {
 
   get email(): Email {
     return this.props.email;
+  }
+
+  get firstName(): string | null {
+    return this.props.firstName;
+  }
+
+  get lastName(): string | null {
+    return this.props.lastName;
+  }
+
+  /** Accounts created before the names were asked for must complete them. */
+  get needsName(): boolean {
+    return !this.props.firstName || !this.props.lastName;
+  }
+
+  rename(name: PersonName): void {
+    this.props.firstName = name.firstName;
+    this.props.lastName = name.lastName;
   }
 
   get passwordHash(): string | null {

@@ -26,16 +26,20 @@ describe('Alta de una organización piloto con su gestor', () => {
     const created = await h.createOrganization.execute({
       name: ' Techo Perú ',
       managerEmail: 'Gestor@Techo.org',
+      managerFirstName: 'Gestor',
+      managerLastName: 'Pérez',
     });
 
     expect(created).toEqual({
       id: expect.any(String),
       name: 'Techo Perú',
       isActive: true,
-      managers: [{ id: expect.any(String), email: 'gestor@techo.org' }],
+      managers: [{ id: expect.any(String), email: 'gestor@techo.org', displayName: 'Gestor Pérez' }],
     });
     const manager = await h.users.findById(created.managers[0].id);
     expect(manager?.toProps()).toMatchObject({
+      firstName: 'Gestor',
+      lastName: 'Pérez',
       role: 'manager',
       passwordHash: null,
       organizationId: created.id,
@@ -56,6 +60,8 @@ describe('Alta de una organización piloto con su gestor', () => {
       h.createOrganization.execute({
         name: 'Techo Perú',
         managerEmail: 'gestor@techo.org',
+        managerFirstName: 'Gestor',
+        managerLastName: 'Pérez',
       }),
     ).rejects.toBeInstanceOf(EmailAlreadyRegisteredError);
 
@@ -70,6 +76,8 @@ describe('Alta de una organización piloto con su gestor', () => {
       h.createOrganization.execute({
         name: 'Techo Perú',
         managerEmail: 'gestor@techo.org',
+        managerFirstName: 'Gestor',
+        managerLastName: 'Pérez',
       }),
     ).resolves.toMatchObject({ name: 'Techo Perú' });
     expect(h.organizations.rows.size).toBe(1);
@@ -80,6 +88,8 @@ describe('Alta de una organización piloto con su gestor', () => {
       h.createOrganization.execute({
         name: '   ',
         managerEmail: 'gestor@techo.org',
+        managerFirstName: 'Gestor',
+        managerLastName: 'Pérez',
       }),
     ).rejects.toBeInstanceOf(ValidationError);
   });

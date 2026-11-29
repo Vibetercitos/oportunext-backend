@@ -46,11 +46,18 @@ export interface Skill {
   source: SkillSource;
 }
 
+/** Names belong to the account (identity); the profile only shows them. */
+export interface AccountName {
+  firstName: string | null;
+  lastName: string | null;
+}
+
 export interface ProfileProps {
   id: string;
   userId: string;
-  firstName: string;
-  lastName: string;
+  /** Read-only copy of the account names. */
+  firstName: string | null;
+  lastName: string | null;
   documentType: DocumentType;
   documentNumber: string;
   birthDate: string | null;
@@ -71,8 +78,6 @@ export interface ProfileProps {
 }
 
 export interface ProfileUpsertInput {
-  firstName: string;
-  lastName: string;
   documentType: DocumentType;
   documentNumber: string;
   birthDate?: string | null;
@@ -88,7 +93,6 @@ export interface ProfileUpsertInput {
 
 const FIELD_LIMITS = {
   shortTextMin: 2,
-  nameMax: 80,
   documentMin: 4,
   documentMax: 20,
   locationMax: 80,
@@ -241,12 +245,15 @@ export class Profile {
     id: string;
     userId: string;
     input: ProfileUpsertInput;
+    accountName?: AccountName | null;
     now: Date;
   }): Profile {
     const normalized = normalizeUpsertInput(params.input);
     return new Profile({
       id: params.id,
       userId: params.userId,
+      firstName: params.accountName?.firstName ?? null,
+      lastName: params.accountName?.lastName ?? null,
       ...normalized,
       profilePhotoKey: null,
       bannerPhotoKey: null,
@@ -263,6 +270,12 @@ export class Profile {
 
   update(input: ProfileUpsertInput, now: Date): void {
     Object.assign(this.props, normalizeUpsertInput(input), { updatedAt: now });
+  }
+
+  /** Mirrors the account names; validated by identity, not here. */
+  setAccountName(name: AccountName): void {
+    this.props.firstName = name.firstName;
+    this.props.lastName = name.lastName;
   }
 
   setCvKey(key: string | null, now: Date): void {
@@ -347,18 +360,6 @@ function normalizeUpsertInput(input: ProfileUpsertInput) {
   }
 
   return {
-    firstName: requireText(
-      input.firstName,
-      'firstName',
-      FIELD_LIMITS.shortTextMin,
-      FIELD_LIMITS.nameMax,
-    ),
-    lastName: requireText(
-      input.lastName,
-      'lastName',
-      FIELD_LIMITS.shortTextMin,
-      FIELD_LIMITS.nameMax,
-    ),
     documentType,
     documentNumber: normalizeDocumentNumber(input.documentNumber),
     birthDate: normalizeBirthDate(input.birthDate),

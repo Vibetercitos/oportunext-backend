@@ -28,7 +28,7 @@ export class TypeOrmAdminOverview extends AdminOverviewPort {
 
   async user(id: string): Promise<UserOverview | null> {
     const rows = await this.dataSource.query(`
-      SELECT u.id, p.first_name, p.last_name, p.department, p.district, (p.cv_key IS NOT NULL) AS has_cv, (p.user_id IS NOT NULL) AS has_profile,
+      SELECT u.id, u.first_name, u.last_name, p.department, p.district, (p.cv_key IS NOT NULL) AS has_cv, (p.user_id IS NOT NULL) AS has_profile,
         (SELECT COUNT(*) FROM applications a WHERE a.volunteer_id = u.id) AS application_count,
         (SELECT COUNT(*) FROM applications a WHERE a.volunteer_id = u.id AND a.status = 'accepted') AS accepted_count,
         (SELECT COUNT(*) FROM denuncias d WHERE d.voluntario_id = u.id) AS report_count,

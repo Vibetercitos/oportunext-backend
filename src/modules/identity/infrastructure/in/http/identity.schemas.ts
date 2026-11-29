@@ -16,13 +16,23 @@ const email = z.string().max(254);
 // bytes) is checked by the domain.
 const password = z.string().max(1024);
 const opaqueToken = z.string().min(1).max(200);
+// Shape only: the length rule (2..80 after trimming) lives in PersonName.
+const personName = z.string().max(200);
 
 export const registerSchema = z.object({
+  firstName: personName,
+  lastName: personName,
   email,
   password,
   consentAccepted: z.boolean(),
   consentVersion: z.string().min(1).max(20),
 });
+
+export const renameAccountSchema = z.object({
+  firstName: personName,
+  lastName: personName,
+});
+export type RenameAccountBody = z.infer<typeof renameAccountSchema>;
 
 export const loginSchema = z.object({ email, password });
 
@@ -62,6 +72,8 @@ export const statusSchema = z.object({ isActive: z.boolean() });
 export const createOrganizationSchema = z.object({
   name: z.string().max(150),
   managerEmail: email,
+  managerFirstName: personName,
+  managerLastName: personName,
 });
 
 export const idSchema = z.uuid();

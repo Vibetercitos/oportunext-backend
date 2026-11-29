@@ -24,6 +24,8 @@ async function managerLink(email = 'gestor@techo.org') {
   await h.createOrganization.execute({
     name: 'Techo Perú',
     managerEmail: email,
+    managerFirstName: 'Gestor',
+    managerLastName: 'Pérez',
   });
   return h.mailer.lastTo(email)!.token;
 }

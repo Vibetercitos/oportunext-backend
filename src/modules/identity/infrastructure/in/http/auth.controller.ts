@@ -4,6 +4,7 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Patch,
   Post,
 } from '@nestjs/common';
 import type { Actor } from '../../../../../shared/domain/actor.js';
@@ -23,6 +24,7 @@ import {
 } from '../../../application/use-cases/login.use-case.js';
 import { Logout } from '../../../application/use-cases/logout.use-case.js';
 import { RefreshSession } from '../../../application/use-cases/refresh-session.use-case.js';
+import { RenameOwnAccount } from '../../../application/use-cases/rename-own-account.use-case.js';
 import { RegisterVolunteer } from '../../../application/use-cases/register-volunteer.use-case.js';
 import { RequestPasswordReset } from '../../../application/use-cases/request-password-reset.use-case.js';
 import { ResetPassword } from '../../../application/use-cases/reset-password.use-case.js';
@@ -39,11 +41,13 @@ import {
   refreshTokenSchema,
   type RegisterBody,
   registerSchema,
+  type RenameAccountBody,
+  renameAccountSchema,
   type VerifyLinkBody,
   verifyLinkSchema,
 } from './identity.schemas.js';
 
-/** Every /auth endpoint is public except GET /auth/me. */
+/** Every /auth endpoint is public except GET and PATCH /auth/me. */
 @Controller('auth')
 export class AuthController {
   constructor(
@@ -56,6 +60,7 @@ export class AuthController {
     private readonly setInitialPassword: SetInitialPassword,
     private readonly requestPasswordReset: RequestPasswordReset,
     private readonly resetPassword: ResetPassword,
+    private readonly renameOwnAccount: RenameOwnAccount,
   ) {}
 
   @Public()
@@ -96,6 +101,14 @@ export class AuthController {
   @Get('me')
   me(@CurrentActor() actor: Actor): Promise<SessionUser> {
     return this.getCurrentSession.execute(actor);
+  }
+
+  @Patch('me')
+  rename(
+    @CurrentActor() actor: Actor,
+    @Body({ schema: renameAccountSchema }) body: RenameAccountBody,
+  ): Promise<SessionUser> {
+    return this.renameOwnAccount.execute(actor, body);
   }
 
   @Public()

@@ -60,9 +60,12 @@ describe('Contrato de la API de perfiles (e2e)', () => {
       isComplete: false,
       hasCv: false,
     });
+    // The account already has names from the registration.
+    expect(response.body).toMatchObject({ firstName: 'Ana', lastName: 'Torres' });
     expect(response.body.missingFields).toEqual(
-      expect.arrayContaining(['firstName', 'documentNumber']),
+      expect.arrayContaining(['documentType', 'documentNumber']),
     );
+    expect(response.body.missingFields).not.toContain('firstName');
     expect(response.body.missingFields).not.toContain('profilePhoto');
   });
 
@@ -103,8 +106,38 @@ describe('Contrato de la API de perfiles (e2e)', () => {
 
     expect(response.body.code).toBe('VALIDATION_ERROR');
     expect(response.body.fields.map((field: { field: string }) => field.field)).toEqual(
-      expect.arrayContaining(['lastName', 'documentType', 'documentNumber']),
+      expect.arrayContaining(['documentType', 'documentNumber']),
     );
+
+    // Names come both or neither.
+    const onlyFirstName = await t
+      .http()
+      .put('/perfil')
+      .set('Authorization', bearer(session))
+      .send({ firstName: 'Ana', documentType: 'dni', documentNumber: '12345678' })
+      .expect(400);
+    expect(onlyFirstName.body.fields).toEqual([expect.objectContaining({ field: 'lastName' })]);
+  });
+
+  it('PUT /perfil sin nombres usa los de la cuenta, y con nombres renombra la cuenta', async () => {
+    const session = await volunteer();
+    const withoutNames = await t
+      .http()
+      .put('/perfil')
+      .set('Authorization', bearer(session))
+      .send({ documentType: 'dni', documentNumber: '12345678' })
+      .expect(200);
+    expect(withoutNames.body).toMatchObject({ firstName: 'Ana', lastName: 'Torres' });
+
+    const renamed = await t
+      .http()
+      .put('/perfil')
+      .set('Authorization', bearer(session))
+      .send({ firstName: 'Ana Lucía', lastName: 'Torres Ruiz', documentType: 'dni', documentNumber: '12345678' })
+      .expect(200);
+    expect(renamed.body).toMatchObject({ firstName: 'Ana Lucía', lastName: 'Torres Ruiz' });
+    const me = await t.http().get('/auth/me').set('Authorization', bearer(session)).expect(200);
+    expect(me.body).toMatchObject({ firstName: 'Ana Lucía', lastName: 'Torres Ruiz' });
   });
 
   it('perfil completo ignora foto, banner, galería y CV', async () => {

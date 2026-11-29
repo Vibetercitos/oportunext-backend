@@ -97,6 +97,9 @@ describe('Flujos de identity (e2e)', () => {
     expect(manager.user).toEqual({
       id: organization.managers[0].id,
       email: 'gestor@techo.org',
+      firstName: 'Gestor',
+      lastName: 'Pérez',
+      needsName: false,
       role: 'manager',
       organization: { id: organization.id, name: 'Techo Perú' },
     });

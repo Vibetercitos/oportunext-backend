@@ -1,4 +1,5 @@
 import type {
+  AccountName,
   Profile,
   ProfileMissingField,
   Skill,
@@ -38,12 +39,14 @@ export type ManagerProfileSummary = Omit<ManagerProfileView, 'cvDownloadUrl'>;
 export class ProfilePresenter {
   constructor(private readonly storage: ProfileFileStoragePort) {}
 
-  empty(userId: string): OwnerProfileView {
+  empty(userId: string, accountName: AccountName | null = null): OwnerProfileView {
+    const firstName = accountName?.firstName ?? null;
+    const lastName = accountName?.lastName ?? null;
     return {
       id: null,
       userId,
-      firstName: null,
-      lastName: null,
+      firstName,
+      lastName,
       documentType: null,
       documentNumber: null,
       birthDate: null,
@@ -61,8 +64,8 @@ export class ProfilePresenter {
       hasCv: false,
       isComplete: false,
       missingFields: [
-        'firstName',
-        'lastName',
+        ...(firstName ? [] : (['firstName'] as const)),
+        ...(lastName ? [] : (['lastName'] as const)),
         'documentType',
         'documentNumber',
         'birthDate',

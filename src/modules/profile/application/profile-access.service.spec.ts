@@ -39,9 +39,8 @@ describe('ProfileAccessService', () => {
       id: 'p1',
       userId: 'u1',
       now: new Date('2026-10-12T10:00:00Z'),
+      accountName: { firstName: 'Ana', lastName: 'Torres' },
       input: {
-        firstName: 'Ana',
-        lastName: 'Torres',
         documentType: 'dni',
         documentNumber: '12345678',
       },

@@ -26,6 +26,8 @@ describe('Registro de voluntario', () => {
     const result = await h.registerVolunteer.execute({
       email: 'Ana@Correo.com',
       password: PASSWORD,
+      firstName: 'Ana',
+      lastName: 'Torres',
       consentAccepted: true,
       consentVersion: CONSENT_VERSION,
     });
@@ -54,6 +56,8 @@ describe('Registro de voluntario', () => {
       h.registerVolunteer.execute({
         email: 'ana@correo.com',
         password: PASSWORD,
+        firstName: 'Ana',
+        lastName: 'Torres',
         consentAccepted: false,
         consentVersion: CONSENT_VERSION,
       }),
@@ -66,6 +70,8 @@ describe('Registro de voluntario', () => {
       h.registerVolunteer.execute({
         email: 'ana@correo.com',
         password: PASSWORD,
+        firstName: 'Ana',
+        lastName: 'Torres',
         consentAccepted: true,
         consentVersion: '2025-01',
       }),
@@ -109,6 +115,8 @@ describe('Inicio de sesión', () => {
     await h.createOrganization.execute({
       name: 'Techo Perú',
       managerEmail: 'gestor@techo.org',
+      managerFirstName: 'Gestor',
+      managerLastName: 'Pérez',
     });
 
     await expect(
@@ -329,6 +337,9 @@ describe('Consulta de la sesión actual', () => {
     expect(session).toEqual({
       id: user.id,
       email: 'gestor@techo.org',
+      firstName: 'Gestor',
+      lastName: 'Pérez',
+      needsName: false,
       role: 'manager',
       organization: { id: organization.id, name: 'Techo Perú' },
     });

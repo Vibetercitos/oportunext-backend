@@ -5,8 +5,6 @@ const now = new Date('2026-10-12T10:00:00Z');
 
 function minimalInput(overrides: Partial<Parameters<typeof Profile.create>[0]['input']> = {}) {
   return {
-    firstName: ' Ana Maria ',
-    lastName: ' Torres Ruiz ',
     documentType: 'dni' as const,
     documentNumber: '12345678',
     ...overrides,
@@ -18,6 +16,7 @@ function createProfile(overrides: Partial<Parameters<typeof Profile.create>[0]['
     id: 'profile-1',
     userId: 'user-1',
     input: minimalInput(overrides),
+    accountName: { firstName: 'Ana Maria', lastName: 'Torres Ruiz' },
     now,
   });
 }
@@ -46,7 +45,7 @@ describe('Profile domain', () => {
 
   it('rechaza mínimos duros inválidos', () => {
     expect(() =>
-      createProfile({ firstName: ' ', documentNumber: '***' }),
+      createProfile({ documentNumber: '***' }),
     ).toThrow(ValidationError);
   });
 

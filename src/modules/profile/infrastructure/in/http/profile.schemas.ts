@@ -11,9 +11,13 @@ export const skillSchema = z.object({
   source: z.enum(SKILL_SOURCES),
 });
 
+/**
+ * Names are optional: they belong to the account (PATCH /auth/me). If they
+ * come, both must come, and they rename the account.
+ */
 export const saveProfileSchema = z.object({
-  firstName: z.string().trim().min(2).max(80),
-  lastName: z.string().trim().min(2).max(80),
+  firstName: z.string().trim().min(2).max(80).optional(),
+  lastName: z.string().trim().min(2).max(80).optional(),
   documentType: z.enum(DOCUMENT_TYPES),
   documentNumber: z.string().trim().min(4).max(20),
   birthDate: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
@@ -25,6 +29,9 @@ export const saveProfileSchema = z.object({
   experience: z.string().trim().max(2000).nullable().optional(),
   bio: z.string().trim().max(500).nullable().optional(),
   availability: z.enum(AVAILABILITY_OPTIONS).nullable().optional(),
+}).refine((body) => (body.firstName === undefined) === (body.lastName === undefined), {
+  message: 'Send both firstName and lastName, or neither',
+  path: ['lastName'],
 });
 export type SaveProfileBody = z.infer<typeof saveProfileSchema>;
 

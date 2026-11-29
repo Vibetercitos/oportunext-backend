@@ -6,11 +6,14 @@ import {
   EmailAlreadyRegisteredError,
 } from '../../domain/errors.js';
 import { assertPasswordPolicy } from '../../domain/password-policy.js';
+import { PersonName } from '../../domain/person-name.js';
 import { User } from '../../domain/user.js';
 import type { PasswordHasherPort } from '../ports/password-hasher.port.js';
 import type { UserRepositoryPort } from '../ports/user.repository.port.js';
 
 export interface RegisterVolunteerInput {
+  firstName: string;
+  lastName: string;
   email: string;
   password: string;
   consentAccepted: boolean;
@@ -32,6 +35,7 @@ export class RegisterVolunteer {
         { field: 'consentAccepted', message: 'Consent must be accepted' },
       ]);
     }
+    const name = PersonName.create(input.firstName, input.lastName);
     const email = Email.create(input.email);
     assertPasswordPolicy(input.password);
     if (input.consentVersion !== this.currentConsentVersion) {
@@ -45,6 +49,7 @@ export class RegisterVolunteer {
       User.registerVolunteer({
         id: crypto.randomUUID(),
         email,
+        name,
         passwordHash: await this.hasher.hash(input.password),
         consentVersion: input.consentVersion,
         now: this.clock.now(),
