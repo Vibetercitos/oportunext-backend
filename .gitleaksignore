@@ -1,0 +1,4 @@
+# Falsos positivos revisados de Gitleaks (huella: commit:archivo:regla:línea).
+# README de la plantilla de NestJS en el commit inicial: el ?token= es del badge
+# público de CircleCI del proyecto NestJS, no un secreto de OportuNext.
+e8b72aeb4ed9673eee05b16d01785017fa5a8fcd:README.md:generic-api-key:5
