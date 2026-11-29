@@ -3,26 +3,49 @@ import {
   CreateDateColumn,
   Entity,
   Index,
+  JoinColumn,
+  ManyToOne,
   PrimaryColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import type { ApplicationStatus } from '../../../domain/application.js';
+import { UserOrmEntity } from '../../../../identity/infrastructure/out/persistence/user.orm.entity.js';
+import { OpportunityOrmEntity } from '../../../../opportunity/infrastructure/out/persistence/opportunity.orm.entity.js';
+import { APPLICATION_STATUSES, type ApplicationStatus } from '../../../domain/application.js';
 
+/**
+ * The relations to `opportunities` and `users` only protect integrity; this
+ * module never writes those tables.
+ */
 @Entity('applications')
 @Index('UQ_applications_opportunity_volunteer', ['opportunityId', 'volunteerId'], {
   unique: true,
 })
+@Index('IDX_applications_volunteer_created', ['volunteerId', 'createdAt'])
 export class ApplicationOrmEntity {
-  @PrimaryColumn('uuid')
+  @PrimaryColumn('uuid', { primaryKeyConstraintName: 'PK_applications_id' })
   id!: string;
 
   @Column('uuid', { name: 'opportunity_id' })
   opportunityId!: string;
 
+  @ManyToOne(() => OpportunityOrmEntity, { onDelete: 'RESTRICT' })
+  @JoinColumn({
+    name: 'opportunity_id',
+    foreignKeyConstraintName: 'FK_applications_opportunity',
+  })
+  opportunity?: OpportunityOrmEntity;
+
   @Column('uuid', { name: 'volunteer_id' })
   volunteerId!: string;
 
-  @Column('varchar', { length: 30 })
+  @ManyToOne(() => UserOrmEntity, { onDelete: 'RESTRICT' })
+  @JoinColumn({
+    name: 'volunteer_id',
+    foreignKeyConstraintName: 'FK_applications_volunteer',
+  })
+  volunteer?: UserOrmEntity;
+
+  @Column({ type: 'enum', enum: APPLICATION_STATUSES, enumName: 'application_status' })
   status!: ApplicationStatus;
 
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
