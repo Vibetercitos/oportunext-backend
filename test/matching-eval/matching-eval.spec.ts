@@ -12,6 +12,9 @@ import { CATALOG, distanceKm, type EvalVolunteer, VOLUNTEERS } from './dataset.j
  *
  * content-v1 (26/11/2026): precision@3 = 1.000, precision@5 = 0.711 of a
  * possible 0.733.
+ * content-v1.1 (29/11/2026, single catalog of causes): same values. The set
+ * has no profile that depends on the "animals" cause to rank; that fix is
+ * covered by the ContentScorer unit tests.
  */
 const MIN_PRECISION_AT_5 = 0.7;
 

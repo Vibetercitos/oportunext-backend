@@ -79,12 +79,14 @@ describe('Profile domain', () => {
         { label: 'Fotografia', source: 'catalog' },
         { label: ' fotografia ', source: 'free_text' },
       ],
-      interests: ['Educacion', ' educacion '],
+      interests: ['education', ' educacion ', 'Animales'],
     });
     expect(profile.toProps().skills).toEqual([
       { label: 'Fotografia', source: 'catalog' },
     ]);
-    expect(profile.toProps().interests).toEqual(['Educacion']);
+    // Legacy Spanish codes are translated to the single catalog of causes.
+    expect(profile.toProps().interests).toEqual(['education', 'animals']);
+    expect(() => createProfile({ interests: ['deporte'] })).toThrow(ValidationError);
 
     expect(() =>
       createProfile({

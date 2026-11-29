@@ -25,7 +25,8 @@ export const saveProfileSchema = z.object({
   province: z.string().trim().min(2).max(80).nullable().optional(),
   district: z.string().trim().min(2).max(80).nullable().optional(),
   skills: z.array(skillSchema).max(25).optional(),
-  interests: z.array(z.string().trim().min(2).max(60)).max(50).optional(),
+  // Codes of the catalog of causes (or the legacy Spanish ones); the domain translates them.
+  interests: z.array(z.string().trim().min(2).max(60)).max(12).optional(),
   experience: z.string().trim().max(2000).nullable().optional(),
   bio: z.string().trim().max(500).nullable().optional(),
   availability: z.enum(AVAILABILITY_OPTIONS).nullable().optional(),

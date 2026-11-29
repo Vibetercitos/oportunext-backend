@@ -8,6 +8,7 @@ import {
   PrimaryColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import type { Cause } from '../../../../../shared/domain/cause.js';
 import { UserOrmEntity } from '../../../../identity/infrastructure/out/persistence/user.orm.entity.js';
 import type {
   AvailabilityOption,
@@ -66,7 +67,7 @@ export class ProfileOrmEntity {
   skills: Skill[];
 
   @Column({ type: 'jsonb', default: () => "'[]'" })
-  interests: string[];
+  interests: Cause[];
 
   @Column({ type: 'varchar', length: 2000, nullable: true })
   experience: string | null;

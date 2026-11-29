@@ -119,6 +119,21 @@ describe('Contrato de la API de perfiles (e2e)', () => {
     expect(onlyFirstName.body.fields).toEqual([expect.objectContaining({ field: 'lastName' })]);
   });
 
+  it('PUT /perfil: intereses del catálogo de causas; los códigos anteriores se traducen y uno desconocido es 400', async () => {
+    const session = await volunteer();
+    const put = (interests: string[]) =>
+      t.http().put('/perfil').set('Authorization', bearer(session))
+        .send({ documentType: 'dni', documentNumber: '12345678', interests });
+
+    const saved = await put(['animals', 'educacion', 'Medio Ambiente', 'education']).expect(200);
+    expect(saved.body.interests).toEqual(['animals', 'education', 'environment']);
+
+    const invalid = await put(['deporte']).expect(400);
+    expect(invalid.body.fields).toEqual([expect.objectContaining({ field: 'interests.0' })]);
+    const kept = await t.http().get('/perfil').set('Authorization', bearer(session)).expect(200);
+    expect(kept.body.interests).toEqual(['animals', 'education', 'environment']);
+  });
+
   it('PUT /perfil sin nombres usa los de la cuenta, y con nombres renombra la cuenta', async () => {
     const session = await volunteer();
     const withoutNames = await t

@@ -61,7 +61,7 @@ describe('API de recomendaciones (e2e)', () => {
 
     const response = await as(volunteer).get('/recommendations').expect(200);
 
-    expect(response.body).toMatchObject({ modelVersion: 'content-v1', profileComplete: true, warnings: [] });
+    expect(response.body).toMatchObject({ modelVersion: 'content-v1.1', profileComplete: true, warnings: [] });
     const ids = response.body.items.map((item: { opportunity: { id: string } }) => item.opportunity.id);
     expect(ids).toEqual([nearby, remote]);
     expect(ids).not.toContain(far);
@@ -76,7 +76,7 @@ describe('API de recomendaciones (e2e)', () => {
       [volunteer.user.id],
     ) as Array<{ opportunity_id: string; score: number; model_version: string; components: Record<string, number> }>;
     expect(logged.map((row) => row.opportunity_id)).toEqual([nearby, remote]);
-    expect(logged[0]).toMatchObject({ model_version: 'content-v1', score: response.body.items[0].score });
+    expect(logged[0]).toMatchObject({ model_version: 'content-v1.1', score: response.body.items[0].score });
     expect(Object.keys(logged[0].components).sort()).toEqual(['cause', 'distance', 'schedule', 'skills']);
   });
 
@@ -149,7 +149,7 @@ describe('API de recomendaciones (e2e)', () => {
     const response = await as(volunteer).get('/recommendations').expect(200);
 
     expect(response.body).toEqual({
-      modelVersion: 'content-v1',
+      modelVersion: 'content-v1.1',
       profileComplete: false,
       warnings: ['Completa tu perfil para recibir recomendaciones.'],
       items: [],

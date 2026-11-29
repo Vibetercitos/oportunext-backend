@@ -7,7 +7,7 @@ import { cosine, inverseDocumentFrequency, tokenize, weigh } from './tf-idf.js';
 const ana: VolunteerSnapshot = {
   userId: 'ana',
   skills: ['Tutoría'],
-  interests: ['educacion'],
+  interests: ['education'],
   availability: 'weekends',
   hasDistrict: true,
   isComplete: true,
@@ -54,9 +54,27 @@ describe('ContentScorer', () => {
     });
   });
 
-  it('traduce los intereses del perfil a categorías y separa habilidades en común y faltantes', () => {
+  it('el interés por animales suma en la causa (content-v1 no lo reconocía)', () => {
+    const [animals, other] = new ContentScorer().score(
+      { ...ana, interests: ['animals'] },
+      [candidate({ id: 'A', category: 'animals' }), candidate({ id: 'B', category: 'education' })],
+    );
+    expect(animals.components.cause).toBe(1);
+    expect(other.components.cause).toBe(0);
+    expect(animals.score - other.score).toBe(23);
+    expect(new ExplanationBuilder().explain({ ...ana, interests: ['animals'] }, animals).reasons).toContain(
+      'Es de Animales, una causa que te interesa.',
+    );
+  });
+
+  it('entiende también los intereses guardados con los códigos anteriores en español', () => {
+    const [item] = new ContentScorer().score({ ...ana, interests: ['educacion'] }, [candidate({})]);
+    expect(item.components.cause).toBe(1);
+  });
+
+  it('compara los intereses con la categoría y separa habilidades en común y faltantes', () => {
     const [item] = new ContentScorer().score(
-      { ...ana, interests: ['medio_ambiente'] },
+      { ...ana, interests: ['environment'] },
       [candidate({ category: 'environment', skills: ['Tutoría escolar', 'Primeros auxilios'] })],
     );
     expect(item.components.cause).toBe(1);

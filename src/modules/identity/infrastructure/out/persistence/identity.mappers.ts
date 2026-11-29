@@ -1,3 +1,4 @@
+import { toCause } from '../../../../../shared/domain/cause.js';
 import { AccountActionToken } from '../../../domain/account-action-token.js';
 import { Email } from '../../../domain/email.js';
 import { Organization } from '../../../domain/organization.js';
@@ -40,7 +41,8 @@ export function organizationToDomain(row: OrganizationOrmEntity): Organization {
     name: row.name,
     isActive: row.isActive,
     description: row.description,
-    category: row.category,
+    // `category` covers rows written by code older than `causes`.
+    causes: row.causes?.length ? row.causes : [toCause(row.category)].filter((cause) => cause !== null),
     department: row.department,
     province: row.province,
     district: row.district,
@@ -54,7 +56,9 @@ export function organizationToDomain(row: OrganizationOrmEntity): Organization {
 export function organizationToOrm(
   organization: Organization,
 ): OrganizationOrmEntity {
-  return Object.assign(new OrganizationOrmEntity(), organization.toProps());
+  const props = organization.toProps();
+  // `category` keeps the first cause until the contraction, for a rollback.
+  return Object.assign(new OrganizationOrmEntity(), props, { category: props.causes[0] ?? null });
 }
 
 export function refreshTokenToDomain(row: RefreshTokenOrmEntity): RefreshToken {

@@ -74,7 +74,7 @@ describe('Contrato de la API de perfil de organización (e2e)', () => {
         .set('Authorization', bearer(manager))
         .send({
           description: 'Apoyamos campañas comunitarias',
-          category: 'Educación',
+          causes: ['education', 'animals'],
           department: 'Lima',
           province: 'Lima',
           district: 'Miraflores',
@@ -84,7 +84,8 @@ describe('Contrato de la API de perfil de organización (e2e)', () => {
 
       expect(response.body).toMatchObject({
         description: 'Apoyamos campañas comunitarias',
-        category: 'Educación',
+        causes: ['education', 'animals'],
+        category: 'education',
         department: 'Lima',
         province: 'Lima',
         district: 'Miraflores',
@@ -130,6 +131,21 @@ describe('Contrato de la API de perfil de organización (e2e)', () => {
         .send({ category: 'A' })
         .expect(400);
       expect(response.body.code).toBe('VALIDATION_ERROR');
+    });
+
+    it('rubro: fuera del catálogo o más de 3 causas es 400; el formato anterior se traduce', async () => {
+      const organization = await createManager(t, admin, 'gestor@techo.org');
+      const manager = await login(t, 'gestor@techo.org');
+      const put = (body: object) =>
+        t.http().put(`/organizaciones/${organization.id}`).set('Authorization', bearer(manager)).send(body);
+
+      const outside = await put({ causes: ['deporte'] }).expect(400);
+      expect(outside.body.fields).toEqual([expect.objectContaining({ field: 'causes.0' })]);
+      const tooMany = await put({ causes: ['education', 'health', 'culture', 'food'] }).expect(400);
+      expect(tooMany.body.fields).toEqual([expect.objectContaining({ field: 'causes' })]);
+
+      const legacy = await put({ category: 'salud' }).expect(200);
+      expect(legacy.body).toMatchObject({ causes: ['health'], category: 'health' });
     });
   });
 
