@@ -14,6 +14,8 @@ export function userToDomain(row: UserOrmEntity): User {
   return User.restore({
     id: row.id,
     email: Email.create(row.email),
+    firstName: row.firstName,
+    lastName: row.lastName,
     passwordHash: row.passwordHash,
     role: row.role,
     organizationId: row.organizationId,

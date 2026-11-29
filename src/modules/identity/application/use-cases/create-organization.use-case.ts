@@ -4,6 +4,7 @@ import { AccountActionToken } from '../../domain/account-action-token.js';
 import { Email } from '../../domain/email.js';
 import { EmailAlreadyRegisteredError } from '../../domain/errors.js';
 import { Organization } from '../../domain/organization.js';
+import { PersonName } from '../../domain/person-name.js';
 import { User } from '../../domain/user.js';
 import type { AccountActionTokenRepositoryPort } from '../ports/account-action-token.repository.port.js';
 import type { MailSenderPort } from '../ports/mail-sender.port.js';
@@ -35,8 +36,14 @@ export class CreateOrganization {
   async execute(input: {
     name: string;
     managerEmail: string;
+    managerFirstName: string;
+    managerLastName: string;
   }): Promise<CreatedOrganization> {
     const now = this.clock.now();
+    const name = PersonName.create(input.managerFirstName, input.managerLastName, {
+      firstName: 'managerFirstName',
+      lastName: 'managerLastName',
+    });
     const email = Email.create(input.managerEmail, 'managerEmail');
     const organization = Organization.create({
       id: crypto.randomUUID(),
@@ -46,6 +53,7 @@ export class CreateOrganization {
     const manager = User.createManager({
       id: crypto.randomUUID(),
       email,
+      name,
       organizationId: organization.id,
       now,
     });
@@ -78,7 +86,13 @@ export class CreateOrganization {
       id: organization.id,
       name: organization.name,
       isActive: organization.isActive,
-      managers: [{ id: manager.id, email: email.value }],
+      managers: [
+        {
+          id: manager.id,
+          email: email.value,
+          displayName: `${name.firstName} ${name.lastName}`,
+        },
+      ],
     };
   }
 }

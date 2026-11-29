@@ -1,5 +1,6 @@
 import type { DataSource } from 'typeorm';
 import { AccountActionToken } from '../src/modules/identity/domain/account-action-token.js';
+import { PersonName } from '../src/modules/identity/domain/person-name.js';
 import { Email } from '../src/modules/identity/domain/email.js';
 import { EmailAlreadyRegisteredError } from '../src/modules/identity/domain/errors.js';
 import { Organization } from '../src/modules/identity/domain/organization.js';
@@ -29,6 +30,7 @@ describe('Persistencia de identity (adaptadores TypeORM)', () => {
     User.registerVolunteer({
       id: crypto.randomUUID(),
       email: Email.create(email),
+      name: PersonName.create('Ana', 'Torres'),
       passwordHash: 'hash',
       consentVersion: '2026-10',
       now,
@@ -174,6 +176,7 @@ describe('Persistencia de identity (adaptadores TypeORM)', () => {
     const manager = User.createManager({
       id: crypto.randomUUID(),
       email: Email.create('gestor@techo.org'),
+      name: PersonName.create('Ana', 'Torres'),
       organizationId: organization.id,
       now,
     });
@@ -183,6 +186,7 @@ describe('Persistencia de identity (adaptadores TypeORM)', () => {
       User.createAdmin({
         id: crypto.randomUUID(),
         email: Email.create('admin@oportunext.pe'),
+        name: PersonName.create('Ana', 'Torres'),
         passwordHash: 'hash',
         now,
       }),
@@ -206,7 +210,7 @@ describe('Persistencia de identity (adaptadores TypeORM)', () => {
     expect(orgs.items).toEqual([
       expect.objectContaining({
         name: 'Techo',
-        managers: [{ id: manager.id, email: 'gestor@techo.org', displayName: null, isActive: true, pending: true }],
+        managers: [{ id: manager.id, email: 'gestor@techo.org', displayName: 'Ana Torres', isActive: true, pending: true }],
       }),
     ]);
     expect(await users.findManagerIdsByOrganization(organization.id)).toEqual([

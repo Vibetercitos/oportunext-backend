@@ -39,6 +39,8 @@ describe('Contrato de la API de identity (e2e)', () => {
         .http()
         .post('/auth/register')
         .send({
+          firstName: 'Ana',
+          lastName: 'Torres',
           email: 'ana@correo.com',
           password: 'corta',
           consentAccepted: true,
@@ -59,6 +61,8 @@ describe('Contrato de la API de identity (e2e)', () => {
         missing.body.fields.map((f: { field: string }) => f.field),
       ).toEqual(
         expect.arrayContaining([
+          'firstName',
+          'lastName',
           'email',
           'password',
           'consentAccepted',
@@ -67,11 +71,33 @@ describe('Contrato de la API de identity (e2e)', () => {
       );
     });
 
+    it('400 VALIDATION_ERROR con nombres de menos de 2 caracteres, sin crear la cuenta', async () => {
+      const response = await t
+        .http()
+        .post('/auth/register')
+        .send({
+          firstName: ' A ',
+          lastName: '',
+          email: 'ana@correo.com',
+          password: PASSWORD,
+          consentAccepted: true,
+          consentVersion: CONSENT_VERSION,
+        })
+        .expect(400);
+      expect(response.body).toMatchObject({
+        code: 'VALIDATION_ERROR',
+        fields: [{ field: 'firstName' }, { field: 'lastName' }],
+      });
+      await register(t, 'ana@correo.com').expect(201);
+    });
+
     it('400 CONSENT_VERSION_MISMATCH', async () => {
       const response = await t
         .http()
         .post('/auth/register')
         .send({
+          firstName: 'Ana',
+          lastName: 'Torres',
           email: 'ana@correo.com',
           password: PASSWORD,
           consentAccepted: true,
@@ -103,6 +129,9 @@ describe('Contrato de la API de identity (e2e)', () => {
         user: {
           id: expect.any(String),
           email: 'ana@correo.com',
+          firstName: 'Ana',
+          lastName: 'Torres',
+          needsName: false,
           role: 'volunteer',
           organization: null,
         },
@@ -178,6 +207,41 @@ describe('Contrato de la API de identity (e2e)', () => {
         .expect(200);
 
       expect(response.body).toEqual(session.user);
+      expect(response.body).toMatchObject({ firstName: 'Ana', lastName: 'Torres', needsName: false });
+    });
+
+    it('PATCH 200: completa el nombre de una cuenta que no lo tenía', async () => {
+      await seedAdmin(t);
+      const admin = await login(t, ADMIN.email, ADMIN.password);
+      expect(admin.user).toMatchObject({ firstName: null, lastName: null, needsName: true });
+
+      const renamed = await t
+        .http()
+        .patch('/auth/me')
+        .set('Authorization', bearer(admin))
+        .send({ firstName: '  Rosa  María ', lastName: 'Quispe' })
+        .expect(200);
+      expect(renamed.body).toMatchObject({ firstName: 'Rosa María', lastName: 'Quispe', needsName: false });
+      const me = await t.http().get('/auth/me').set('Authorization', bearer(admin)).expect(200);
+      expect(me.body).toMatchObject({ firstName: 'Rosa María', lastName: 'Quispe' });
+    });
+
+    it('PATCH 400: nombre inválido sin cambiar la cuenta', async () => {
+      await register(t, 'ana@correo.com');
+      const session = await login(t, 'ana@correo.com');
+      const response = await t
+        .http()
+        .patch('/auth/me')
+        .set('Authorization', bearer(session))
+        .send({ firstName: 'A', lastName: 'Torres' })
+        .expect(400);
+      expect(response.body).toMatchObject({ code: 'VALIDATION_ERROR', fields: [{ field: 'firstName' }] });
+      const me = await t.http().get('/auth/me').set('Authorization', bearer(session)).expect(200);
+      expect(me.body.firstName).toBe('Ana');
+    });
+
+    it('PATCH 401 sin token', async () => {
+      await t.http().patch('/auth/me').send({ firstName: 'Ana', lastName: 'Torres' }).expect(401);
     });
 
     it('401 UNAUTHENTICATED sin token', async () => {
@@ -199,7 +263,7 @@ describe('Contrato de la API de identity (e2e)', () => {
         .http()
         .post('/admin/organizations')
         .set('Authorization', bearer(admin))
-        .send({ name: 'Techo Perú', managerEmail: 'gestor@techo.org' })
+        .send({ name: 'Techo Perú', managerEmail: 'gestor@techo.org', managerFirstName: 'Gestor', managerLastName: 'Pérez' })
         .expect(201);
       return t.mailer.lastTo('gestor@techo.org')!.token;
     }
@@ -318,7 +382,7 @@ describe('Contrato de la API de identity (e2e)', () => {
         role: 'volunteer',
         isActive: true,
         organization: null,
-        displayName: null,
+        displayName: 'Ana Torres',
         department: null,
         district: null,
         createdAt: expect.any(String),
@@ -381,20 +445,20 @@ describe('Contrato de la API de identity (e2e)', () => {
         .http()
         .post('/admin/organizations')
         .set('Authorization', bearer(admin))
-        .send({ name: 'Techo Perú', managerEmail: 'gestor@techo.org' })
+        .send({ name: 'Techo Perú', managerEmail: 'gestor@techo.org', managerFirstName: 'Gestor', managerLastName: 'Pérez' })
         .expect(201);
       expect(created.body).toEqual({
         id: expect.any(String),
         name: 'Techo Perú',
         isActive: true,
-        managers: [{ id: expect.any(String), email: 'gestor@techo.org' }],
+        managers: [{ id: expect.any(String), email: 'gestor@techo.org', displayName: 'Gestor Pérez' }],
       });
 
       const duplicated = await t
         .http()
         .post('/admin/organizations')
         .set('Authorization', bearer(admin))
-        .send({ name: 'Otra', managerEmail: 'ana@correo.com' })
+        .send({ name: 'Otra', managerEmail: 'ana@correo.com', managerFirstName: 'Gestor', managerLastName: 'Pérez' })
         .expect(409);
       expect(duplicated.body.code).toBe('EMAIL_ALREADY_REGISTERED');
     });

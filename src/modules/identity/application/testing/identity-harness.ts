@@ -139,6 +139,8 @@ export type IdentityHarness = ReturnType<typeof createIdentityHarness>;
 /** Registers a volunteer with the default password. */
 export async function registerVolunteer(h: IdentityHarness, email: string) {
   await h.registerVolunteer.execute({
+    firstName: 'Ana',
+    lastName: 'Torres',
     email,
     password: PASSWORD,
     consentAccepted: true,
@@ -151,6 +153,8 @@ export async function createManager(h: IdentityHarness, email: string) {
   const organization = await h.createOrganization.execute({
     name: 'Techo Perú',
     managerEmail: email,
+    managerFirstName: 'Gestor',
+    managerLastName: 'Pérez',
   });
   const link = h.mailer.lastTo(email);
   await h.setInitialPassword.execute({

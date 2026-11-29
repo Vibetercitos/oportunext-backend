@@ -12,6 +12,7 @@ import {
 import type { Organization } from '../../../domain/organization.js';
 import { organizationToDomain, organizationToOrm } from './identity.mappers.js';
 import { OrganizationOrmEntity } from './organization.orm.entity.js';
+import { displayNameOf } from './display-name.js';
 import { UserOrmEntity } from './user.orm.entity.js';
 
 @Injectable()
@@ -55,7 +56,7 @@ export class TypeOrmOrganizationRepository extends OrganizationRepositoryPort {
 
     const managers = rows.length
       ? await this.manager.getRepository(UserOrmEntity).find({
-          select: { id: true, email: true, organizationId: true, isActive: true, passwordHash: true },
+          select: { id: true, email: true, firstName: true, lastName: true, organizationId: true, isActive: true, passwordHash: true },
           where: {
             organizationId: In(rows.map((row) => row.id)),
             role: 'manager',
@@ -63,13 +64,6 @@ export class TypeOrmOrganizationRepository extends OrganizationRepositoryPort {
           order: { email: 'ASC' },
         })
       : [];
-    const managerProfiles = managers.length
-      ? await this.manager.query(
-          'SELECT user_id, first_name, last_name FROM profiles WHERE user_id = ANY($1::uuid[])',
-          [managers.map((manager) => manager.id)],
-        ) as { user_id: string; first_name: string; last_name: string }[]
-      : [];
-    const profileByManager = new Map(managerProfiles.map((profile) => [profile.user_id, profile]));
 
     const opportunityCounts = rows.length
       ? await this.manager.query(
@@ -90,7 +84,7 @@ export class TypeOrmOrganizationRepository extends OrganizationRepositoryPort {
         managers: managers
           .filter((manager) => manager.organizationId === row.id)
           .map((manager) => ({ id: manager.id, email: manager.email,
-            displayName: profileByManager.has(manager.id) ? `${profileByManager.get(manager.id)!.first_name} ${profileByManager.get(manager.id)!.last_name}`.trim() : null,
+            displayName: displayNameOf(manager),
             isActive: manager.isActive, pending: manager.passwordHash === null })),
         createdAt: row.createdAt,
       })),

@@ -28,11 +28,12 @@ export class ProfileOrmEntity {
   @JoinColumn({ name: 'user_id' })
   user?: UserOrmEntity;
 
-  @Column({ name: 'first_name', type: 'varchar', length: 80 })
-  firstName: string;
+  /** Copy of the account names until the contraction change; read them from `users`. */
+  @Column({ name: 'first_name', type: 'varchar', length: 80, nullable: true })
+  firstName: string | null;
 
-  @Column({ name: 'last_name', type: 'varchar', length: 80 })
-  lastName: string;
+  @Column({ name: 'last_name', type: 'varchar', length: 80, nullable: true })
+  lastName: string | null;
 
   @Column({ name: 'document_type', type: 'varchar', length: 30 })
   documentType: DocumentType;

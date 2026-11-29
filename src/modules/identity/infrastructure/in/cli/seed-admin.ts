@@ -7,7 +7,8 @@ import { BcryptPasswordHasher } from '../../out/security/bcrypt-password-hasher.
 
 /**
  * `npm run seed:admin`: inbound adapter that runs after the migrations in each
- * deploy. Creates the first admin from ADMIN_EMAIL and ADMIN_PASSWORD; if an
+ * deploy. Creates the first admin from ADMIN_EMAIL and ADMIN_PASSWORD (and,
+ * optionally, ADMIN_FIRST_NAME and ADMIN_LAST_NAME); if an
  * admin already exists it changes nothing. It wires the use case by hand, so
  * it does not need the rest of the application's configuration.
  */
@@ -26,7 +27,12 @@ async function main(): Promise<number> {
       new BcryptPasswordHasher(Number(process.env.BCRYPT_COST ?? 12)),
       new SystemClock(),
     );
-    const { created } = await seed.execute({ email, password });
+    const { created } = await seed.execute({
+      email,
+      password,
+      firstName: process.env.ADMIN_FIRST_NAME || undefined,
+      lastName: process.env.ADMIN_LAST_NAME || undefined,
+    });
     console.log(
       created
         ? 'First admin created.'

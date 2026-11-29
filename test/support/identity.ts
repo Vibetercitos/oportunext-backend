@@ -64,6 +64,8 @@ export async function seedAdmin(t: IdentityTestApp): Promise<void> {
 
 export function register(t: IdentityTestApp, email: string) {
   return t.http().post('/auth/register').send({
+    firstName: 'Ana',
+    lastName: 'Torres',
     email,
     password: PASSWORD,
     consentAccepted: true,
@@ -103,7 +105,7 @@ export async function createManager(
     .http()
     .post('/admin/organizations')
     .set('Authorization', bearer(admin))
-    .send({ name, managerEmail })
+    .send({ name, managerEmail, managerFirstName: 'Gestor', managerLastName: 'Pérez' })
     .expect(201);
   const token = t.mailer.lastTo(managerEmail)!.token;
   await t

@@ -32,6 +32,8 @@ import { ChangeOrganizationStatus } from './application/use-cases/change-organiz
 import { ChangeUserStatus } from './application/use-cases/change-user-status.use-case.js';
 import { CreateOrganization } from './application/use-cases/create-organization.use-case.js';
 import { GetCurrentSession } from './application/use-cases/get-current-session.use-case.js';
+import { RenameOwnAccount } from './application/use-cases/rename-own-account.use-case.js';
+import { AccountNames } from './application/account-names.js';
 import { GetAdminOrganizationOverview, GetAdminUserOverview } from './application/use-cases/get-admin-overview.use-cases.js';
 import { GetOrganizationProfile } from './application/use-cases/get-organization-profile.use-case.js';
 import { ListOrganizations } from './application/use-cases/list-organizations.use-case.js';
@@ -216,6 +218,8 @@ const adminOverview = AdminOverviewPort;
     ]),
     useCase(Logout, [refreshTokens, tokens, clock]),
     useCase(GetCurrentSession, [users, organizations]),
+    useCase(AccountNames, [users]),
+    useCase(RenameOwnAccount, [AccountNames, GetCurrentSession]),
     useCase(VerifyLink, [actionTokens, tokens, clock]),
     useCase(SetInitialPassword, [PasswordLinkRedeemer]),
     useCase(RequestPasswordReset, [
@@ -268,5 +272,7 @@ const adminOverview = AdminOverviewPort;
       OrganizationProfilePresenter,
     ]),
   ],
+  // The profile reads and changes account names only through this service.
+  exports: [AccountNames],
 })
 export class IdentityModule {}

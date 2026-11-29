@@ -17,7 +17,11 @@ export class TypeOrmProfileRepository extends ProfileRepositoryPort {
   }
 
   async findByUserId(userId: string): Promise<Profile | null> {
-    const row = await this.repository.findOneBy({ userId });
+    // The account names come from `users` through a read-only JOIN.
+    const row = await this.repository.findOne({
+      where: { userId },
+      relations: { user: true },
+    });
     return row ? profileToDomain(row) : null;
   }
 

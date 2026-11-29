@@ -29,7 +29,8 @@ describe('Resúmenes del panel de administración (e2e)', () => {
     const users = await t.http().get('/admin/users?page=1&pageSize=10').set('Authorization', bearer(admin)).expect(200);
     expect(users.body.items).toEqual(expect.arrayContaining([
       expect.objectContaining({ id: volunteer.user.id, displayName: 'Ana Torres', department: 'Cusco', district: 'Santiago' }),
-      expect.objectContaining({ id: organization.managers[0].id, displayName: null }),
+      // Managers have names now: they come from the account, not from a profile.
+      expect.objectContaining({ id: organization.managers[0].id, displayName: 'Gestor Pérez' }),
     ]));
 
     const organizationOverview = await t.http()

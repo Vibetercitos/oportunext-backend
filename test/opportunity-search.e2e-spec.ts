@@ -1,4 +1,5 @@
 import type { DataSource } from 'typeorm';
+import { PersonName } from '../src/modules/identity/domain/person-name.js';
 import { Email } from '../src/modules/identity/domain/email.js';
 import { Organization } from '../src/modules/identity/domain/organization.js';
 import { User } from '../src/modules/identity/domain/user.js';
@@ -349,6 +350,7 @@ describe('Búsqueda de convocatorias (adaptador TypeORM)', () => {
     const withDistrict = User.registerVolunteer({
       id: crypto.randomUUID(),
       email: Email.create('ana@correo.com'),
+      name: PersonName.create('Ana', 'Torres'),
       passwordHash: 'hash',
       consentVersion: '2026-10',
       now: new Date(),
@@ -356,6 +358,7 @@ describe('Búsqueda de convocatorias (adaptador TypeORM)', () => {
     const withoutDistrict = User.registerVolunteer({
       id: crypto.randomUUID(),
       email: Email.create('luis@correo.com'),
+      name: PersonName.create('Ana', 'Torres'),
       passwordHash: 'hash',
       consentVersion: '2026-10',
       now: new Date(),

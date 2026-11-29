@@ -6,6 +6,10 @@ import type { User } from '../domain/user.js';
 export interface SessionUser {
   id: string;
   email: string;
+  firstName: string | null;
+  lastName: string | null;
+  /** True for accounts created before names were asked for. */
+  needsName: boolean;
   role: Role;
   organization: { id: string; name: string } | null;
 }
@@ -22,6 +26,9 @@ export function toSessionUser(
   return {
     id: user.id,
     email: user.email.value,
+    firstName: user.firstName,
+    lastName: user.lastName,
+    needsName: user.needsName,
     role: user.role,
     organization: organization
       ? { id: organization.id, name: organization.name }
