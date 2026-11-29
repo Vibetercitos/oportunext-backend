@@ -40,6 +40,11 @@ async function setupActors() {
   const volunteer = await login(t, 'volunteer@correo.com');
   await completeVolunteerProfile(volunteer);
   const opportunityId = crypto.randomUUID();
+  // The snapshot comes from the fake port; the row only satisfies the foreign key.
+  await t.app.get(DataSource).query(
+    "INSERT INTO opportunities (id, organization_id, created_by, status, title, created_at, updated_at) VALUES ($1, $2, $3, 'published', 'Taller de lectura', now(), now())",
+    [opportunityId, organization.id, organization.managers[0].id],
+  );
   opportunities.items.set(opportunityId, {
     id: opportunityId, organizationId: organization.id, status: 'published',
     acceptsApplications: true, organizationIsActive: true,

@@ -3,12 +3,14 @@ import {
   InvalidApplicationStatusTransitionError,
 } from './errors.js';
 
-export type ApplicationStatus =
-  | 'submitted'
-  | 'in_review'
-  | 'accepted'
-  | 'rejected'
-  | 'withdrawn';
+export const APPLICATION_STATUSES = [
+  'submitted',
+  'in_review',
+  'accepted',
+  'rejected',
+  'withdrawn',
+] as const;
+export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
 
 export interface CreateApplicationParams {
   id?: string;
