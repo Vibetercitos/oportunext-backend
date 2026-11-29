@@ -1,11 +1,11 @@
 import { ValidationError } from '../../../shared/domain/application-error.js';
+import { type Cause, toCause } from '../../../shared/domain/cause.js';
 
 export const ORGANIZATION_NAME_MAX_LENGTH = 150;
 
 const FIELD_LIMITS = {
   descriptionMax: 1000,
-  categoryMin: 2,
-  categoryMax: 60,
+  causesMaxCount: 3,
   locationMax: 80,
   socialLinkMax: 300,
   socialLinksMaxCount: 10,
@@ -57,6 +57,9 @@ function normalizeSocialLinks(values: string[] | undefined): string[] {
 
 export interface OrganizationProfileInput {
   description?: string | null;
+  /** Up to 3 causes of the single catalog. */
+  causes?: string[];
+  /** Previous format (one value); used only when `causes` does not come. */
   category?: string | null;
   department?: string | null;
   province?: string | null;
@@ -69,7 +72,7 @@ export interface OrganizationProps {
   name: string;
   isActive: boolean;
   description: string | null;
-  category: string | null;
+  causes: Cause[];
   department: string | null;
   province: string | null;
   district: string | null;
@@ -77,6 +80,27 @@ export interface OrganizationProps {
   galleryKeys: string[];
   socialLinks: string[];
   createdAt: Date;
+}
+
+/** Causes of the catalog (legacy Spanish codes too), without repeats, up to 3. */
+function normalizeCauses(values: string[], field: string): Cause[] {
+  const causes: Cause[] = [];
+  const errors: { field: string; message: string }[] = [];
+  for (const [index, value] of values.entries()) {
+    const cause = toCause(value);
+    if (!cause) {
+      errors.push({ field: field === 'causes' ? `causes.${index}` : field, message: 'Unsupported value' });
+      continue;
+    }
+    if (!causes.includes(cause)) causes.push(cause);
+  }
+  if (errors.length > 0) throw new ValidationError(errors);
+  if (causes.length > FIELD_LIMITS.causesMaxCount) {
+    throw new ValidationError([
+      { field, message: `Must have at most ${FIELD_LIMITS.causesMaxCount} causes` },
+    ]);
+  }
+  return causes;
 }
 
 /** Pilot organization registered by the admin together with its manager. */
@@ -98,7 +122,7 @@ export class Organization {
       name,
       isActive: true,
       description: null,
-      category: null,
+      causes: [],
       department: null,
       province: null,
       district: null,
@@ -140,11 +164,9 @@ export class Organization {
       'description',
       FIELD_LIMITS.descriptionMax,
     );
-    this.props.category = optionalText(
-      input.category,
-      'category',
-      FIELD_LIMITS.categoryMax,
-      FIELD_LIMITS.categoryMin,
+    this.props.causes = normalizeCauses(
+      input.causes ?? (input.category ? [input.category] : []),
+      input.causes ? 'causes' : 'category',
     );
     this.props.department = optionalText(input.department, 'department', FIELD_LIMITS.locationMax);
     this.props.province = optionalText(input.province, 'province', FIELD_LIMITS.locationMax);

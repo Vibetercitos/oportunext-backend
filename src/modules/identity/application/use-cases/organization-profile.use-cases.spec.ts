@@ -132,11 +132,13 @@ describe('UpdateOrganizationProfile', () => {
     const h = harness();
     const view = await h.updateProfile.execute(manager('org-1'), 'org-1', {
       description: 'Apoyamos campañas comunitarias',
-      category: 'Educación',
+      causes: ['education', 'health'],
     });
     expect(view).toMatchObject({
       description: 'Apoyamos campañas comunitarias',
-      category: 'Educación',
+      causes: ['education', 'health'],
+      // Compatibility with clients that read one value.
+      category: 'education',
     });
   });
 

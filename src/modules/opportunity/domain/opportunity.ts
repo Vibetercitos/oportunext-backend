@@ -3,17 +3,12 @@ import {
   NotFoundError,
   ValidationError,
 } from '../../../shared/domain/application-error.js';
+import { CAUSES, type Cause } from '../../../shared/domain/cause.js';
 import { OpportunityNotEditableError } from './errors.js';
 
-export const OPPORTUNITY_CATEGORIES = [
-  'education',
-  'environment',
-  'health',
-  'culture',
-  'animals',
-  'food',
-] as const;
-export type OpportunityCategory = (typeof OPPORTUNITY_CATEGORIES)[number];
+/** The category of an opportunity is a cause of the single catalog. */
+export const OPPORTUNITY_CATEGORIES = CAUSES;
+export type OpportunityCategory = Cause;
 
 export const OPPORTUNITY_MODALITIES = [
   'in_person',

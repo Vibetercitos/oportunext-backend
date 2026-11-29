@@ -1,6 +1,6 @@
+import { type Cause, toCause } from '../../../shared/domain/cause.js';
 import {
   type CandidateOpportunity,
-  INTEREST_TO_CATEGORY,
   MAX_DISTANCE_KM,
   type ScoredOpportunity,
   type VolunteerSnapshot,
@@ -20,7 +20,7 @@ export function isWithinReach(candidate: CandidateOpportunity): boolean {
 
 /**
  * Content score from 0 to 100: TF-IDF similarity of skills plus the cause,
- * schedule and distance matches, weighted by WEIGHTS (model `content-v1`).
+ * schedule and distance matches, weighted by WEIGHTS (model `content-v1.1`).
  */
 export class ContentScorer {
   score(volunteer: VolunteerSnapshot, candidates: CandidateOpportunity[]): ScoredOpportunity[] {
@@ -30,12 +30,13 @@ export class ContentScorer {
     const volunteerTokens = tokenize(volunteer.skills.join(' '));
     const volunteerVector = weigh(volunteerTokens, idf, unseenIdf);
     const volunteerWords = new Set(volunteerTokens);
-    const categories = new Set(volunteer.interests.map((interest) => INTEREST_TO_CATEGORY[interest]).filter(Boolean));
+    // Interests and categories share the single catalog of causes.
+    const categories = new Set(volunteer.interests.map(toCause).filter((cause) => cause !== null));
 
     return candidates.map((candidate, index) => {
       const components = {
         skills: cosine(volunteerVector, weigh(documents[index], idf, unseenIdf)),
-        cause: candidate.category && categories.has(candidate.category) ? 1 : 0,
+        cause: candidate.category !== null && categories.has(candidate.category as Cause) ? 1 : 0,
         schedule: scheduleMatch(volunteer.availability, candidate.timeSlots),
         distance: distanceMatch(candidate),
       };

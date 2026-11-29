@@ -94,7 +94,7 @@ export const VOLUNTEERS: EvalVolunteer[] = [
   {
     name: 'Lucía, docente en Miraflores',
     skills: ['Enseñanza', 'Trabajo con niños', 'Matemática', 'Lectura en voz alta'],
-    interests: ['educacion', 'medio_ambiente'],
+    interests: ['education', 'environment'],
     availability: 'weekends',
     district: DISTRICTS.miraflores,
     relevant: ['o01', 'o25', 'o03', 'o02', 'o24', 'o05'],
@@ -103,7 +103,7 @@ export const VOLUNTEERS: EvalVolunteer[] = [
   {
     name: 'Diego, programador en San Juan de Lurigancho',
     skills: ['Programación', 'Desarrollo web', 'Diseño gráfico'],
-    interests: ['educacion'],
+    interests: ['education'],
     availability: 'weekday_evenings',
     district: DISTRICTS.sanJuanDeLurigancho,
     relevant: ['o17', 'o16', 'o02'],
@@ -112,7 +112,7 @@ export const VOLUNTEERS: EvalVolunteer[] = [
   {
     name: 'Rosa, promotora ambiental en Comas',
     skills: ['Educación ambiental', 'Comunicación', 'Jardinería'],
-    interests: ['medio_ambiente'],
+    interests: ['environment'],
     availability: 'weekends',
     district: DISTRICTS.comas,
     relevant: ['o04', 'o06', 'o21', 'o05'],
@@ -121,7 +121,7 @@ export const VOLUNTEERS: EvalVolunteer[] = [
   {
     name: 'Carlos, enfermero en el Callao',
     skills: ['Enfermería', 'Primeros auxilios', 'Escucha activa'],
-    interests: ['salud'],
+    interests: ['health'],
     availability: 'weekends',
     district: DISTRICTS.callao,
     relevant: ['o09', 'o07', 'o08', 'o23'],
@@ -130,7 +130,7 @@ export const VOLUNTEERS: EvalVolunteer[] = [
   {
     name: 'Ana, profesora de matemática en Arequipa',
     skills: ['Matemática', 'Enseñanza'],
-    interests: ['educacion'],
+    interests: ['education'],
     availability: 'weekends',
     district: DISTRICTS.arequipa,
     relevant: ['o19', 'o25', 'o02'],
@@ -139,7 +139,7 @@ export const VOLUNTEERS: EvalVolunteer[] = [
   {
     name: 'Mateo, cocinero sin distrito en el perfil',
     skills: ['Cocina', 'Logística', 'Trabajo en equipo'],
-    interests: ['alimentacion'],
+    interests: ['food'],
     availability: 'flexible',
     district: null,
     relevant: ['o13', 'o14', 'o26'],
@@ -148,7 +148,7 @@ export const VOLUNTEERS: EvalVolunteer[] = [
   {
     name: 'Valeria, organizadora de eventos en Surco',
     skills: ['Atención al público', 'Inglés', 'Organización de eventos'],
-    interests: ['cultura'],
+    interests: ['culture'],
     availability: 'weekends',
     district: DISTRICTS.surco,
     relevant: ['o10', 'o27', 'o12'],
@@ -159,7 +159,7 @@ export const VOLUNTEERS: EvalVolunteer[] = [
     // and embeddings (second stage, ADR-018) should improve.
     name: 'Sofía, estudiante de educación que escribe sus habilidades con otras palabras',
     skills: ['Docencia', 'Apoyo escolar', 'Cuentacuentos'],
-    interests: ['educacion'],
+    interests: ['education'],
     availability: 'weekends',
     district: DISTRICTS.surco,
     relevant: ['o01', 'o25', 'o03', 'o24', 'o02'],
@@ -168,7 +168,7 @@ export const VOLUNTEERS: EvalVolunteer[] = [
   {
     name: 'Jorge, jubilado en Miraflores',
     skills: ['Computación', 'Paciencia', 'Escucha activa'],
-    interests: ['salud', 'educacion'],
+    interests: ['health', 'education'],
     availability: 'weekday_mornings',
     district: DISTRICTS.miraflores,
     relevant: ['o18', 'o08', 'o23'],

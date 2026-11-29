@@ -1,5 +1,9 @@
 /** Version of the weights and rules; stored with every served recommendation. */
-export const MODEL_VERSION = 'content-v1';
+/**
+ * content-v1.1: interests and categories use the single catalog of causes, so
+ * "animals" can add to the cause component (it could not in content-v1).
+ */
+export const MODEL_VERSION = 'content-v1.1';
 
 /** Weights of each component; they add up to 1 (ADR-018, add-matching design). */
 export const WEIGHTS = {
@@ -14,15 +18,6 @@ export const MAX_DISTANCE_KM = 50;
 export const MIN_SCORE = 20;
 export const MAX_PER_ORGANIZATION = 2;
 export const MAX_RECOMMENDATIONS = 10;
-
-/** Profile interests are stored in Spanish; opportunity categories in English. */
-export const INTEREST_TO_CATEGORY: Record<string, string> = {
-  educacion: 'education',
-  medio_ambiente: 'environment',
-  salud: 'health',
-  cultura: 'culture',
-  alimentacion: 'food',
-};
 
 export const CATEGORY_LABELS: Record<string, string> = {
   education: 'Educación',

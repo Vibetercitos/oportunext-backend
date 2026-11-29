@@ -86,7 +86,7 @@ describe('Organization', () => {
       org.updateProfile({});
       expect(org.toProps()).toMatchObject({
         description: null,
-        category: null,
+        causes: [],
         department: null,
         province: null,
         district: null,
@@ -98,7 +98,7 @@ describe('Organization', () => {
       const org = organization();
       org.updateProfile({
         description: '  Brindamos apoyo  comunitario  ',
-        category: ' Educación ',
+        causes: ['education', ' animales ', 'education'],
         department: ' Lima ',
         province: ' Lima ',
         district: ' Miraflores ',
@@ -106,7 +106,7 @@ describe('Organization', () => {
       });
       expect(org.toProps()).toMatchObject({
         description: 'Brindamos apoyo comunitario',
-        category: 'Educación',
+        causes: ['education', 'animals'],
         department: 'Lima',
         province: 'Lima',
         district: 'Miraflores',
@@ -114,11 +114,19 @@ describe('Organization', () => {
       });
     });
 
-    it('rechaza una categoría de un solo caracter', () => {
+    it('rechaza una causa fuera del catálogo y más de 3 causas', () => {
       const org = organization();
-      expect(() => org.updateProfile({ category: 'A' })).toThrow(
+      expect(() => org.updateProfile({ causes: ['deporte'] })).toThrow(ValidationError);
+      expect(() => org.updateProfile({ causes: ['education', 'health', 'culture', 'food'] })).toThrow(
         ValidationError,
       );
+    });
+
+    it('acepta el rubro con el formato anterior (un valor, también en español)', () => {
+      const org = organization();
+      org.updateProfile({ category: 'Medio ambiente' });
+      expect(org.toProps().causes).toEqual(['environment']);
+      expect(() => org.updateProfile({ category: 'rubro libre' })).toThrow(ValidationError);
     });
 
     it('rechaza más de 10 enlaces sociales', () => {

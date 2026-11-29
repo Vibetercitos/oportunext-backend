@@ -80,6 +80,9 @@ export const idSchema = z.uuid();
 
 export const organizationProfileSchema = z.object({
   description: z.string().trim().max(1000).nullable().optional(),
+  // Codes of the catalog of causes; the domain validates them and the limit of 3.
+  causes: z.array(z.string().trim().min(2).max(60)).max(10).optional(),
+  /** Previous format: one value, used when `causes` does not come. */
   category: z.string().trim().min(2).max(60).nullable().optional(),
   department: z.string().trim().min(1).max(80).nullable().optional(),
   province: z.string().trim().min(1).max(80).nullable().optional(),

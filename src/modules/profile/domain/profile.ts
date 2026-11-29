@@ -1,4 +1,5 @@
 import { ValidationError } from '../../../shared/domain/application-error.js';
+import { type Cause, toCause } from '../../../shared/domain/cause.js';
 
 export const DOCUMENT_TYPES = ['dni', 'carnet_extranjeria', 'pasaporte'] as const;
 export type DocumentType = (typeof DOCUMENT_TYPES)[number];
@@ -68,7 +69,8 @@ export interface ProfileProps {
   bannerPhotoKey: string | null;
   galleryPhotoKeys: string[];
   skills: Skill[];
-  interests: string[];
+  /** Causes of the single catalog. */
+  interests: Cause[];
   experience: string | null;
   bio: string | null;
   availability: AvailabilityOption | null;
@@ -97,9 +99,7 @@ const FIELD_LIMITS = {
   documentMax: 20,
   locationMax: 80,
   skillMax: 60,
-  interestMax: 60,
   skillsMaxCount: 25,
-  interestsTechnicalMaxCount: 50,
   experienceMax: 2000,
   bioMax: 500,
   galleryMaxCount: 12,
@@ -214,28 +214,20 @@ function normalizeSkills(skills: Skill[] | undefined): Skill[] {
   return normalized;
 }
 
-function normalizeStringList(
-  values: string[] | undefined,
-  field: string,
-  maxItems: number,
-  maxLength: number,
-): string[] {
-  const seen = new Set<string>();
-  const normalized: string[] = [];
+/** Causes of the catalog, also from the legacy Spanish codes, without repeats. */
+function normalizeInterests(values: string[] | undefined): Cause[] {
+  const causes: Cause[] = [];
+  const errors: { field: string; message: string }[] = [];
   for (const [index, value] of (values ?? []).entries()) {
-    const item = optionalText(value, `${field}.${index}`, maxLength);
-    if (!item) continue;
-    const key = item.toLocaleLowerCase('es-PE');
-    if (seen.has(key)) continue;
-    seen.add(key);
-    normalized.push(item);
+    const cause = toCause(value);
+    if (!cause) {
+      errors.push({ field: `interests.${index}`, message: 'Unsupported value' });
+      continue;
+    }
+    if (!causes.includes(cause)) causes.push(cause);
   }
-  if (normalized.length > maxItems) {
-    throw new ValidationError([
-      { field, message: `Must have at most ${maxItems} items` },
-    ]);
-  }
-  return normalized;
+  if (errors.length > 0) throw new ValidationError(errors);
+  return causes;
 }
 
 export class Profile {
@@ -367,12 +359,7 @@ function normalizeUpsertInput(input: ProfileUpsertInput) {
     province: optionalText(input.province, 'province', FIELD_LIMITS.locationMax),
     district: optionalText(input.district, 'district', FIELD_LIMITS.locationMax),
     skills: normalizeSkills(input.skills),
-    interests: normalizeStringList(
-      input.interests,
-      'interests',
-      FIELD_LIMITS.interestsTechnicalMaxCount,
-      FIELD_LIMITS.interestMax,
-    ),
+    interests: normalizeInterests(input.interests),
     experience: optionalText(input.experience, 'experience', FIELD_LIMITS.experienceMax),
     bio: optionalText(input.bio, 'bio', FIELD_LIMITS.bioMax),
     availability: ensureAllowed(input.availability, AVAILABILITY_OPTIONS, 'availability'),

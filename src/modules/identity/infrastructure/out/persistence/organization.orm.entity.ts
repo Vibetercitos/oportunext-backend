@@ -1,4 +1,5 @@
 import { Column, CreateDateColumn, Entity, PrimaryColumn } from 'typeorm';
+import type { Cause } from '../../../../../shared/domain/cause.js';
 
 @Entity('organizations')
 export class OrganizationOrmEntity {
@@ -14,8 +15,12 @@ export class OrganizationOrmEntity {
   @Column({ type: 'varchar', length: 1000, nullable: true })
   description: string | null;
 
+  /** Copy of the first cause until the contraction; read `causes`. */
   @Column({ type: 'varchar', length: 60, nullable: true })
   category: string | null;
+
+  @Column({ type: 'jsonb', default: () => "'[]'" })
+  causes: Cause[];
 
   @Column({ type: 'varchar', length: 80, nullable: true })
   department: string | null;

@@ -9,6 +9,9 @@ export interface OrganizationProfileView {
   id: string;
   name: string;
   description: string | null;
+  /** Up to 3 causes of the single catalog. */
+  causes: string[];
+  /** Compatibility: the first cause, for clients that still read one value. */
   category: string | null;
   department: string | null;
   province: string | null;
@@ -32,7 +35,8 @@ export class OrganizationProfilePresenter {
       id: props.id,
       name: props.name,
       description: props.description,
-      category: props.category,
+      causes: props.causes,
+      category: props.causes[0] ?? null,
       department: props.department,
       province: props.province,
       district: props.district,
