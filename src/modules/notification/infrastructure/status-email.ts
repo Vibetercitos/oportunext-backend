@@ -4,7 +4,7 @@ const LABELS: Record<string, string> = {
   rejected: 'rechazada',
 };
 
-/** Same subject and body whatever the transport (SMTP or Brevo). */
+/** Same subject and body whatever the transport (SMTP, Brevo or Resend). */
 export function renderStatusEmail(status: string): { subject: string; text: string } {
   const label = LABELS[status] ?? status;
   return {

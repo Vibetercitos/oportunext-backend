@@ -1,21 +1,22 @@
-import { BrevoSendError, type BrevoClient, type BrevoMessage } from '../../../../../shared/infrastructure/brevo.js';
-import { BrevoMailSender } from './brevo-mail-sender.js';
+import { BrevoSendError } from '../../../../../shared/infrastructure/brevo.js';
+import type { HttpMailClient, MailMessage } from '../../../../../shared/infrastructure/http-mail.js';
+import { HttpMailSender } from './http-mail-sender.js';
 
 function clientRecording(fail?: Error) {
-  const sent: BrevoMessage[] = [];
+  const sent: MailMessage[] = [];
   const client = {
-    send: async (message: BrevoMessage) => {
+    send: async (message: MailMessage) => {
       if (fail) throw fail;
       sent.push(message);
     },
-  } as unknown as BrevoClient;
+  } as HttpMailClient;
   return { client, sent };
 }
 
-describe('BrevoMailSender', () => {
+describe('HttpMailSender', () => {
   it('envía el enlace de recuperación con el token en el fragmento', async () => {
     const { client, sent } = clientRecording();
-    const sender = new BrevoMailSender(client, 'https://oportunext.test');
+    const sender = new HttpMailSender(client, 'https://oportunext.test');
 
     await sender.sendPasswordResetLink('ana@correo.com', 'tok en');
 
@@ -30,7 +31,7 @@ describe('BrevoMailSender', () => {
 
   it('envía el enlace de primera contraseña del gestor', async () => {
     const { client, sent } = clientRecording();
-    const sender = new BrevoMailSender(client, 'https://oportunext.test/');
+    const sender = new HttpMailSender(client, 'https://oportunext.test/');
 
     await sender.sendSetPasswordLink('gestor@correo.com', 'abc');
 
@@ -38,9 +39,9 @@ describe('BrevoMailSender', () => {
     expect(sent[0].text).toContain('https://oportunext.test/set-password#token=abc');
   });
 
-  it('si Brevo rechaza el envío, propaga el error para que decida el caso de uso', async () => {
+  it('si el proveedor rechaza el envío, propaga el error para que decida el caso de uso', async () => {
     const { client } = clientRecording(new BrevoSendError(401, 'unauthorized'));
-    const sender = new BrevoMailSender(client, 'https://oportunext.test');
+    const sender = new HttpMailSender(client, 'https://oportunext.test');
 
     await expect(sender.sendPasswordResetLink('ana@correo.com', 't')).rejects.toBeInstanceOf(
       BrevoSendError,

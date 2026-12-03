@@ -1,0 +1,24 @@
+---
+description: "Revisa el diff contra la arquitectura hexagonal (ADR-005, ADR-022) antes de abrir un PR"
+---
+
+Revisión de arquitectura del cambio actual (Architecture drift reduction with LLMs, ADR-022). Complementa a `npm run lint:arch`: las reglas deterministas detectan quién importa a quién; esta revisión detecta lo que una regla no puede expresar. **Solo sugiere**: no edites archivos salvo que el usuario lo pida después.
+
+1. **Contexto.** Lee `CLAUDE.md` (secciones "Convenciones de arquitectura hexagonal" e "Idioma del código", con su glosario) y, si el cambio toca un área con decisión registrada, el ADR correspondiente del repo `oportunext-arquitectura` (`docs/adr/`).
+
+2. **Reglas deterministas.** Corre `npm run lint:arch`. Si falla, reporta cada violación nueva con su regla y detente: hay que corregirla antes de seguir.
+
+3. **Diff a revisar.** `git diff main...HEAD` más los cambios sin commitear (`git diff` y `git diff --staged`). Revisa solo lo que cambió y lo que eso afecta directamente.
+
+4. **Revisión semántica.** Busca en el diff, con evidencia (archivo:línea):
+   - Lógica de negocio fuera del dominio o de los casos de uso: reglas en controllers, adaptadores, mappers o entidades ORM.
+   - Casos de uso que leen el JWT, la request o `process.env` en lugar de recibir el `Actor` y sus dependencias por constructor.
+   - Entidades ORM (`*.orm.entity.ts`) usadas como modelo de dominio, o un puerto implementado por la entidad ORM en lugar de un repositorio adaptador con mapper.
+   - Escrituras en tablas de otro módulo que no pasan por su puerto público, o lecturas que no son un JOIN de solo lectura en un adaptador de consulta.
+   - Puertos que no son clases abstractas en `application/ports`, o que exponen tipos de TypeORM o NestJS.
+   - Endpoints sin `@Roles(...)` ni `@Public()` explícito cuando el cambio agrega una ruta.
+   - Términos del dominio en el código que no siguen el glosario (código en inglés, textos al usuario en español).
+   - Cambios de entidad sin migración en `src/migrations/`.
+   - Código que repite un patrón ya marcado en `.dependency-cruiser-known-violations.json` (la deriva que ya existe no debe crecer).
+
+5. **Reporte.** Una lista ordenada por gravedad. Para cada hallazgo: archivo:línea, qué regla de `CLAUDE.md` o qué ADR contradice, por qué importa y la corrección más pequeña. Separa lo que es una violación de lo que es una duda. Si no hay hallazgos, dilo en una línea. No propongas refactors fuera del alcance del diff.
