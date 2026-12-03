@@ -78,7 +78,16 @@ Comandos disponibles (`package.json`):
 
 Todo lo demás (conexión a la base de datos, `JWT_SECRET`, `ADMIN_EMAIL`/`ADMIN_PASSWORD`, SMTP, `CORS_ORIGIN`, etc. — ver `.env.example` para la lista completa) son **variables del servicio en Railway**, no secretos de GitHub: el contenedor las lee directamente de su propio entorno al arrancar. Se administran con `railway variable set <KEY>=<VALUE> --service backend` o desde el dashboard.
 
-**Correo:** Railway bloquea el SMTP saliente por debajo del plan Pro, así que en el despliegue el correo va por la API de Brevo: `MAIL_TRANSPORT=brevo`, `BREVO_API_KEY` (clave de *SMTP & API → API Keys* en Brevo) y `MAIL_FROM=OportuNext <correo>`, con ese correo verificado como remitente en Brevo. Van en el servicio de la API y en el del worker de notificaciones. La cuenta de Brevo debe tener el teléfono verificado para poder enviar.
+**Correo:** Railway bloquea el SMTP saliente por debajo del plan Pro, así que en el despliegue el correo va por la API de Resend con el dominio `oxtunity.com` verificado: `MAIL_TRANSPORT=resend`, `RESEND_API_KEY` (*API Keys* en Resend, permiso *Sending access* limitado al dominio) y `MAIL_FROM` con una dirección del dominio. Opcional: `MAIL_REPLY_TO` para que las respuestas lleguen a un buzón real. Van en el servicio `backend` y en `notification-worker` de **cada** entorno de Railway, con su propio valor:
+
+| Variable | `development` (rama `develop`) | `production` (rama `main`) |
+| --- | --- | --- |
+| `MAIL_FROM` | `Oxtunity Dev <no-reply@oxtunity.com>` | `Oxtunity <no-reply@oxtunity.com>` |
+| `RESEND_API_KEY` | clave propia de desarrollo | clave propia de producción |
+| `FRONTEND_URL` | URL del frontend de desarrollo | `https://oxtunity.com` |
+| `CORS_ORIGIN` | URL del frontend de desarrollo | `https://oxtunity.com,https://www.oxtunity.com` |
+
+Brevo (`MAIL_TRANSPORT=brevo`, `BREVO_API_KEY`) sigue disponible como alternativa.
 
 **Worker de notificaciones:** el servicio `notification-worker` de Railway usa la misma imagen que la API, con el comando de arranque `node dist/modules/notification/infrastructure/notification-worker.js` (en *Settings → Deploy* del servicio). El CD lo despliega después de la API. Sus variables son referencias a las del servicio `backend` (`${{backend.DB_HOST}}`, `${{backend.BREVO_API_KEY}}`, etc.), así que se cambian en un solo lugar, más `REDIS_URL=${{Redis.REDIS_URL}}` del servicio Redis del proyecto. La API no usa Redis: deja los avisos en la tabla `notification_outbox` y el worker los encola y los envía.
 
@@ -90,7 +99,7 @@ Todo lo demás (conexión a la base de datos, `JWT_SECRET`, `ADMIN_EMAIL`/`ADMIN
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | `https://ingest.<región>.signoz.cloud:443` (región de la cuenta: `us`, `eu` o `in`) |
 | `OTEL_EXPORTER_OTLP_HEADERS` | `signoz-ingestion-key=<clave de ingesta>` (secreto, nunca en el repo) |
 | `OTEL_SERVICE_NAME` | `oportunext-api` |
-| `OTEL_RESOURCE_ATTRIBUTES` | `deployment.environment=development` |
+| `OTEL_RESOURCE_ATTRIBUTES` | `deployment.environment=development` o `deployment.environment=production`, según el entorno de Railway |
 
 En `notification-worker`, las mismas variables por referencia (`${{backend.OTEL_EXPORTER_OTLP_ENDPOINT}}`, etc.), salvo `OTEL_SERVICE_NAME=oportunext-worker`. Las query strings se reemplazan por `redacted` antes de salir (pueden llevar la ubicación exacta del voluntario), y SQL se traza sin valores.
 

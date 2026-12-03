@@ -44,12 +44,17 @@ export const envSchema = z
     ),
 
     /**
-     * smtp (default; Mailpit in development) or brevo (HTTP API). Railway
-     * blocks outbound SMTP below the Pro plan, so deployments use brevo.
+     * smtp (default; Mailpit in development), brevo or resend (HTTP APIs).
+     * Railway blocks outbound SMTP below the Pro plan, so deployments use an
+     * HTTP API: resend with the oxtunity.com domain verified.
      */
-    MAIL_TRANSPORT: z.enum(['smtp', 'brevo']).default('smtp'),
+    MAIL_TRANSPORT: z.enum(['smtp', 'brevo', 'resend']).default('smtp'),
     /** Required with MAIL_TRANSPORT=brevo; MAIL_FROM must be a verified sender. */
     BREVO_API_KEY: optionalNonEmpty,
+    /** Required with MAIL_TRANSPORT=resend; MAIL_FROM must use a verified domain. */
+    RESEND_API_KEY: optionalNonEmpty,
+    /** Optional reply address (Resend), e.g. a monitored contact mailbox. */
+    MAIL_REPLY_TO: optionalNonEmpty,
     /** Required with MAIL_TRANSPORT=smtp. */
     SMTP_HOST: optionalNonEmpty,
     SMTP_PORT: positiveInt(1025),
@@ -61,6 +66,10 @@ export const envSchema = z
 
     THROTTLE_LOGIN_LIMIT: positiveInt(5),
     THROTTLE_LOGIN_TTL_SECONDS: positiveInt(60),
+    THROTTLE_LOGIN_IP_LIMIT: positiveInt(20),
+    THROTTLE_GENERAL_LIMIT: positiveInt(120),
+    THROTTLE_REGISTER_LIMIT: positiveInt(5),
+    THROTTLE_REFRESH_LIMIT: positiveInt(30),
     THROTTLE_FORGOT_PASSWORD_LIMIT: positiveInt(3),
     THROTTLE_FORGOT_PASSWORD_TTL_SECONDS: positiveInt(900),
     THROTTLE_PASSWORD_LINK_LIMIT: positiveInt(10),
@@ -109,6 +118,10 @@ export const envSchema = z
     path: ['BREVO_API_KEY'],
     message: 'Required when MAIL_TRANSPORT is brevo',
   })
+  .refine((env) => env.MAIL_TRANSPORT !== 'resend' || !!env.RESEND_API_KEY, {
+    path: ['RESEND_API_KEY'],
+    message: 'Required when MAIL_TRANSPORT is resend',
+  })
   .refine(
     (env) =>
       env.NODE_ENV !== 'production' || env.PROFILE_STORAGE_DRIVER !== 'memory',
@@ -117,6 +130,10 @@ export const envSchema = z
       message: 'memory storage is not allowed in production',
     },
   )
+  .refine((env) => env.NODE_ENV !== 'production' || !!env.REDIS_URL, {
+    path: ['REDIS_URL'],
+    message: 'Required for shared production rate limits',
+  })
   .transform((env) => ({
     ...env,
     PROFILE_STORAGE_DRIVER:

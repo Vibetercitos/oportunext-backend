@@ -1,17 +1,6 @@
+import { type HttpMailClient, type Mailbox, type MailMessage, parseMailbox } from './http-mail.js';
+
 export const BREVO_SEND_URL = 'https://api.brevo.com/v3/smtp/email';
-
-export interface BrevoMessage {
-  to: string;
-  subject: string;
-  text: string;
-  html?: string;
-  headers?: Record<string, string>;
-}
-
-export interface Mailbox {
-  name?: string;
-  email: string;
-}
 
 /**
  * Brevo refused the email. Carries only the HTTP status and Brevo's error
@@ -27,19 +16,11 @@ export class BrevoSendError extends Error {
   }
 }
 
-/** `Name <email>` or a bare `email`, as in MAIL_FROM. */
-export function parseMailbox(value: string): Mailbox {
-  const match = /^\s*(.*?)\s*<\s*([^<>\s]+)\s*>\s*$/.exec(value);
-  if (!match) return { email: value.trim() };
-  const name = match[1].replace(/^"(.*)"$/, '$1').trim();
-  return name ? { name, email: match[2] } : { email: match[2] };
-}
-
 /**
  * Brevo's transactional email API over HTTPS (Railway blocks outbound SMTP
  * below the Pro plan). The sender must be verified in the Brevo account.
  */
-export class BrevoClient {
+export class BrevoClient implements HttpMailClient {
   private readonly sender: Mailbox;
 
   constructor(
@@ -51,7 +32,7 @@ export class BrevoClient {
     this.sender = parseMailbox(from);
   }
 
-  async send(message: BrevoMessage): Promise<void> {
+  async send(message: MailMessage): Promise<void> {
     const response = await this.fetchImpl(BREVO_SEND_URL, {
       method: 'POST',
       headers: {

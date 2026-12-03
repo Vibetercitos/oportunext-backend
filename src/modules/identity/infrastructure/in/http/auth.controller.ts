@@ -6,8 +6,13 @@ import {
   HttpStatus,
   Patch,
   Post,
+  Req,
+  Res,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import type { Request, Response } from 'express';
 import type { Actor } from '../../../../../shared/domain/actor.js';
+import type { Env } from '../../../../../shared/config/env.js';
 import {
   CurrentActor,
   Public,
@@ -28,6 +33,7 @@ import { RenameOwnAccount } from '../../../application/use-cases/rename-own-acco
 import { RegisterVolunteer } from '../../../application/use-cases/register-volunteer.use-case.js';
 import { RequestPasswordReset } from '../../../application/use-cases/request-password-reset.use-case.js';
 import { ResetPassword } from '../../../application/use-cases/reset-password.use-case.js';
+import { InvalidRefreshTokenError } from '../../../domain/errors.js';
 import { SetInitialPassword } from '../../../application/use-cases/set-initial-password.use-case.js';
 import { VerifyLink } from '../../../application/use-cases/verify-link.use-case.js';
 import {
@@ -46,6 +52,13 @@ import {
   type VerifyLinkBody,
   verifyLinkSchema,
 } from './identity.schemas.js';
+import {
+  clearRefreshCookie,
+  isCookieMode,
+  refreshCookie,
+  requireTrustedOrigin,
+  setRefreshCookie,
+} from './refresh-cookie.js';
 
 /** Every /auth endpoint is public except GET and PATCH /auth/me. */
 @Controller('auth')
@@ -61,9 +74,11 @@ export class AuthController {
     private readonly requestPasswordReset: RequestPasswordReset,
     private readonly resetPassword: ResetPassword,
     private readonly renameOwnAccount: RenameOwnAccount,
+    private readonly config: ConfigService<Env, true>,
   ) {}
 
   @Public()
+  @RateLimit('register')
   @Post('register')
   @HttpCode(HttpStatus.CREATED)
   async register(
@@ -76,26 +91,56 @@ export class AuthController {
   @RateLimit('login')
   @Post('login')
   @HttpCode(HttpStatus.OK)
-  signIn(@Body({ schema: loginSchema }) body: LoginBody): Promise<LoginResult> {
-    return this.login.execute(body);
+  async signIn(
+    @Body({ schema: loginSchema }) body: LoginBody,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<LoginResult | Omit<LoginResult, 'refreshToken'>> {
+    if (!isCookieMode(req)) return this.login.execute(body);
+    requireTrustedOrigin(req, this.config);
+    const { refreshToken, ...response } = await this.login.execute(body);
+    setRefreshCookie(res, refreshToken, this.config);
+    return response;
   }
 
   @Public()
+  @RateLimit('refresh')
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
-  refresh(
-    @Body({ schema: refreshTokenSchema }) body: RefreshTokenBody,
-  ): Promise<SessionTokens> {
-    return this.refreshSession.execute(body);
+  async refresh(
+    @Body({ schema: refreshTokenSchema.partial() }) body: Partial<RefreshTokenBody>,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<SessionTokens | Pick<SessionTokens, 'accessToken'>> {
+    if (!isCookieMode(req)) {
+      if (!body.refreshToken) throw new InvalidRefreshTokenError();
+      return this.refreshSession.execute({ refreshToken: body.refreshToken });
+    }
+    requireTrustedOrigin(req, this.config);
+    // One-time migration of existing browser sessions from localStorage.
+    const token = refreshCookie(req, this.config) ?? body.refreshToken;
+    if (!token) throw new InvalidRefreshTokenError();
+    const { refreshToken, accessToken } = await this.refreshSession.execute({ refreshToken: token });
+    setRefreshCookie(res, refreshToken, this.config);
+    return { accessToken };
   }
 
   @Public()
   @Post('logout')
   @HttpCode(HttpStatus.NO_CONTENT)
   async signOut(
-    @Body({ schema: refreshTokenSchema }) body: RefreshTokenBody,
+    @Body({ schema: refreshTokenSchema.partial() }) body: Partial<RefreshTokenBody>,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
   ): Promise<void> {
-    await this.logout.execute(body);
+    if (!isCookieMode(req)) {
+      if (body.refreshToken) await this.logout.execute({ refreshToken: body.refreshToken });
+      return;
+    }
+    requireTrustedOrigin(req, this.config);
+    const token = refreshCookie(req, this.config);
+    if (token) await this.logout.execute({ refreshToken: token });
+    clearRefreshCookie(res, this.config);
   }
 
   @Get('me')

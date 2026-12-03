@@ -1,9 +1,5 @@
-import {
-  BREVO_SEND_URL,
-  BrevoClient,
-  BrevoSendError,
-  parseMailbox,
-} from './brevo.js';
+import { BREVO_SEND_URL, BrevoClient, BrevoSendError } from './brevo.js';
+import { parseMailbox } from './http-mail.js';
 
 function fetchReturning(status: number, body: unknown = {}) {
   return vi.fn(

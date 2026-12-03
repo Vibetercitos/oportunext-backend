@@ -24,7 +24,7 @@ export const PASSWORD_RESET: AccountEmail = {
     'El enlace vence en 30 minutos y solo se puede usar una vez. Si no lo pediste, ignora este correo.',
 };
 
-/** Same subject and body whatever the transport (SMTP or Brevo). */
+/** Same subject and body whatever the transport (SMTP, Brevo or Resend). */
 export function renderAccountEmail(
   email: AccountEmail,
   frontendUrl: string,
