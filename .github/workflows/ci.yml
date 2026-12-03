@@ -11,6 +11,9 @@ permissions:
   pull-requests: read
 
 jobs:
+  security:
+    uses: ./.github/workflows/security.yml
+
   branch-policy:
     runs-on: ubuntu-latest
     steps:
@@ -92,7 +95,7 @@ jobs:
         run: docker build -t oportunext-backend:ci .
 
   deploy:
-    needs: [build-and-test, docker-build]
+    needs: [build-and-test, docker-build, security]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     environment: ${{ github.ref_name == 'main' && 'production' || 'development' }}
