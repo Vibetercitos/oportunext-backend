@@ -14,7 +14,12 @@ import {
 // ConfigModule reads the environment when AppModule is imported, so the app
 // is loaded with a dynamic import after lowering the login limit.
 const LOGIN_LIMIT = 3;
+const LOGIN_IP_LIMIT = 5;
+const GENERAL_LIMIT = 10;
 process.env.THROTTLE_LOGIN_LIMIT = String(LOGIN_LIMIT);
+process.env.THROTTLE_LOGIN_IP_LIMIT = String(LOGIN_IP_LIMIT);
+process.env.THROTTLE_GENERAL_LIMIT = String(GENERAL_LIMIT);
+process.env.THROTTLE_REGISTER_LIMIT = '5';
 
 @Controller('security-probe')
 class SecurityProbeController {
@@ -37,12 +42,25 @@ class SecurityProbeController {
   }
 
   @Public()
+  @RateLimit('register')
+  @Post('register')
+  register(): { ok: true } {
+    return { ok: true };
+  }
+
+  @Public()
   @Post('validated')
   validated(
     @Body({ schema: z.object({ email: z.email(), age: z.number().int() }) })
     body: unknown,
   ): unknown {
     return body;
+  }
+
+  @Public()
+  @Get('general')
+  general(): { ok: true } {
+    return { ok: true };
   }
 
   @Public()
@@ -193,10 +211,46 @@ describe('SecurityModule (e2e)', () => {
         .expect(201);
     });
 
-    it('no limita los endpoints sin @RateLimit', async () => {
+    it('bloquea la IP aunque rote el correo en cada intento', async () => {
+      await http()
+        .post('/security-probe/login')
+        .send({ email: 'tercera@correo.com' })
+        .expect(201);
+      await http()
+        .post('/security-probe/login')
+        .send({ email: 'cuarta@correo.com' })
+        .expect(429);
+    });
+
+    it('limita también una ruta pública sin política específica', async () => {
+      for (let i = 0; i < GENERAL_LIMIT; i++) {
+        await http().get('/security-probe/general').expect(200);
+      }
+      await http().get('/security-probe/general').expect(429);
+    });
+
+    it('deja disponible el healthcheck bajo límites de peticiones', async () => {
       for (let i = 0; i < LOGIN_LIMIT + 2; i++) {
         await http().get('/health').expect(200);
       }
+    });
+
+    it('limita los registros por IP aunque no exista correo en el cuerpo', async () => {
+      for (let i = 0; i < 5; i++) {
+        await http().post('/security-probe/register').expect(201);
+      }
+      const blocked = await http().post('/security-probe/register').expect(429);
+      expect(Number(blocked.headers['retry-after'])).toBeGreaterThan(0);
+    });
+  });
+
+  describe('Cabeceras de seguridad', () => {
+    it('emite HSTS, CSP y nosniff sin anunciar Express', async () => {
+      const response = await http().get('/health').expect(200);
+      expect(response.headers['strict-transport-security']).toContain('max-age=');
+      expect(response.headers['content-security-policy']).toContain("default-src 'self'");
+      expect(response.headers['x-content-type-options']).toBe('nosniff');
+      expect(response.headers['x-powered-by']).toBeUndefined();
     });
   });
 
@@ -245,6 +299,7 @@ describe('SecurityModule (e2e)', () => {
       expect(response.headers['access-control-allow-origin']).toBe(
         'http://localhost:5173',
       );
+      expect(response.headers['access-control-allow-credentials']).toBe('true');
     });
 
     it('no envía encabezados CORS a otro origen', async () => {
