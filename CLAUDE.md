@@ -4,7 +4,7 @@ Instrucciones de proyecto para cualquier asistente de IA (Claude Code u otro) qu
 
 ## Qué es este proyecto
 
-API backend de **OportuNext**, plataforma que centraliza convocatorias de voluntariado (búsqueda por área, modalidad, horario y ubicación, postulación, seguimiento) para el curso *Taller de Aplicaciones Sociales* (UNMSM, Grupo 4).
+API backend de **oXtunity** (antes OportuNext; los repos y los identificadores técnicos conservan `oportunext`), plataforma que centraliza convocatorias de voluntariado (búsqueda por área, modalidad, horario y ubicación, postulación, seguimiento) para el curso *Taller de Aplicaciones Sociales* (UNMSM, Grupo 4).
 
 El contexto de producto completo — hipótesis, alcance del MVP, flujos, criterios de aceptación, ADRs y diagramas C4 — vive en el repo hermano [`oportunext-arquitectura`](https://github.com/Vibetercitos/oportunext-arquitectura) (`docs/mvp1-alcance-y-flujos.md`, `docs/erd.md`, `docs/adr/`, `plataforma-voluntariados.dsl`). Este repo es solo la API; no dupliques esa documentación acá, enlázala.
 

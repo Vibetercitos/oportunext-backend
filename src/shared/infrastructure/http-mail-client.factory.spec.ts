@@ -2,7 +2,7 @@ import { BrevoClient } from './brevo.js';
 import { createHttpMailClient } from './http-mail-client.factory.js';
 import { ResendClient } from './resend.js';
 
-const base = { MAIL_FROM: 'Oxtunity <no-reply@oxtunity.com>' };
+const base = { MAIL_FROM: 'oXtunity <no-reply@oxtunity.com>' };
 
 describe('createHttpMailClient', () => {
   it('elige el cliente según MAIL_TRANSPORT', () => {

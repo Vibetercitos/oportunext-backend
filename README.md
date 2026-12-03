@@ -1,6 +1,6 @@
-# OportuNext — Backend
+# oXtunity — Backend
 
-API de **OportuNext**, una plataforma que centraliza convocatorias de voluntariado y permite a los voluntarios buscarlas por área, modalidad, horario y ubicación, postular y hacer seguimiento, mientras las organizaciones publican y gestionan a sus postulantes desde un solo canal.
+API de **oXtunity** («Multiplica tus oportunidades»; antes OportuNext), una plataforma que centraliza convocatorias de voluntariado y permite a los voluntarios buscarlas por área, modalidad, horario y ubicación, postular y hacer seguimiento, mientras las organizaciones publican y gestionan a sus postulantes desde un solo canal.
 
 Proyecto del curso *Taller de Aplicaciones Sociales* (UNMSM, Grupo 4). El contexto completo del producto (MVP, alcance, flujos, ADRs y diagramas C4) vive en el repo [`oportunext-arquitectura`](https://github.com/Vibetercitos/oportunext-arquitectura) — léelo antes de implementar una feature nueva.
 

@@ -12,7 +12,7 @@ describe('ResendClient', () => {
     const fetchImpl = fetchReturning(200, { id: 'abc' });
     const client = new ResendClient(
       're_test',
-      '"Oxtunity" <no-reply@oxtunity.com>',
+      '"oXtunity" <no-reply@oxtunity.com>',
       'soporte@oxtunity.com',
       fetchImpl as unknown as typeof fetch,
     );
@@ -29,7 +29,7 @@ describe('ResendClient', () => {
     expect(init?.method).toBe('POST');
     expect(init?.headers).toMatchObject({ authorization: 'Bearer re_test' });
     expect(JSON.parse(String(init?.body))).toEqual({
-      from: 'Oxtunity <no-reply@oxtunity.com>',
+      from: 'oXtunity <no-reply@oxtunity.com>',
       to: ['ana@correo.com'],
       subject: 'Asunto',
       text: 'Texto',
