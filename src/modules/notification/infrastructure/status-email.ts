@@ -8,7 +8,7 @@ const LABELS: Record<string, string> = {
 export function renderStatusEmail(status: string): { subject: string; text: string } {
   const label = LABELS[status] ?? status;
   return {
-    subject: 'Tu postulación cambió de estado en OportuNext',
-    text: `Tu postulación ahora está ${label}. Ingresa a OportuNext para ver los detalles.`,
+    subject: 'Tu postulación cambió de estado en oXtunity',
+    text: `Tu postulación ahora está ${label}. Ingresa a oXtunity para ver los detalles.`,
   };
 }
