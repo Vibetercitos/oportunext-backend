@@ -6,7 +6,22 @@ on:
   pull_request:
     branches: [main, develop]
 
+permissions:
+  contents: read
+
 jobs:
+  branch-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check production PR source
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && [ "$GITHUB_BASE_REF" = main ]; then
+            case "$GITHUB_HEAD_REF" in
+              develop|hotfix/*) ;;
+              *) echo 'PRs to main must come from develop or hotfix/*.' >&2; exit 1 ;;
+            esac
+          fi
+
   build-and-test:
     runs-on: ubuntu-latest
 
@@ -74,3 +89,30 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t oportunext-backend:ci .
+
+  deploy:
+    needs: [build-and-test, docker-build]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name == 'main' && 'production' || 'development' }}
+    concurrency:
+      group: railway-backend-${{ github.ref_name }}
+      cancel-in-progress: false
+    env:
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      RAILWAY_ENVIRONMENT: ${{ github.ref_name == 'main' && 'production' || 'development' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Railway token
+        run: test -n "$RAILWAY_TOKEN"
+
+      - name: Install Railway CLI
+        run: npm install -g @railway/cli
+
+      - name: Deploy backend
+        # Migrations and first-admin seeding run inside Railway on boot.
+        run: railway up --project 9d7541ae-9142-4849-a7fc-ad2ed6a18025 --environment "$RAILWAY_ENVIRONMENT" --service backend --ci
+
+      - name: Deploy notification worker
+        run: railway up --project 9d7541ae-9142-4849-a7fc-ad2ed6a18025 --environment "$RAILWAY_ENVIRONMENT" --service notification-worker --ci
