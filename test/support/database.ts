@@ -1,4 +1,5 @@
 import { DataSource } from 'typeorm';
+import { OnboardingOrmEntity } from '../../src/modules/onboarding/infrastructure/out/onboarding.orm.entity.js';
 import { dataSourceOptions } from '../../src/database/data-source.js';
 import { AccountActionTokenOrmEntity } from '../../src/modules/identity/infrastructure/out/persistence/account-action-token.orm.entity.js';
 import { OrganizationOrmEntity } from '../../src/modules/identity/infrastructure/out/persistence/organization.orm.entity.js';
@@ -29,6 +30,7 @@ export function createTestDataSource(): DataSource {
   return new DataSource({
     ...dataSourceOptions,
     entities: [
+      OnboardingOrmEntity,
       OrganizationOrmEntity,
       UserOrmEntity,
       RefreshTokenOrmEntity,

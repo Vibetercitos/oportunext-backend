@@ -173,6 +173,12 @@ describe('Contrato de la API de perfiles (e2e)', () => {
       hasCv: false,
     });
 
+    const own = await t.http().get('/perfil').set('Authorization', bearer(session)).expect(200);
+    const guide = await t.http().post('/onboarding/me/actions').set('Authorization', bearer(session))
+      .send({ action: 'start' }).expect(200);
+    expect(own.body.isComplete).toBe(true);
+    expect(guide.body.steps.volunteer_profile).toBe('completed');
+
     const upload = await t
       .http()
       .post('/perfil/imagenes/upload-url')

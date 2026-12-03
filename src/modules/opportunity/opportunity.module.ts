@@ -5,6 +5,8 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { OrganizationOpportunityMilestone } from './application/ports/organization-opportunity-milestone.port.js';
+import { TypeOrmOrganizationOpportunityMilestone } from './infrastructure/out/persistence/typeorm-organization-opportunity-milestone.js';
 import { Clock } from '../../shared/application/clock.port.js';
 import type { Env } from '../../shared/config/env.js';
 import { cloudinaryCredentialsFrom } from '../../shared/infrastructure/cloudinary.js';
@@ -192,6 +194,7 @@ const clock = Clock;
       clock,
     ]),
     { provide: OpportunityCatalogPort, useExisting: VolunteerOpportunityCatalog },
+    { provide: OrganizationOpportunityMilestone, useClass: TypeOrmOrganizationOpportunityMilestone },
   ],
   exports: [
     OpportunityCatalogPort,
@@ -199,6 +202,7 @@ const clock = Clock;
     OpportunityQueryPort,
     OpportunityRemovalPort,
     OrganizationOpportunitiesPort,
+    OrganizationOpportunityMilestone,
   ],
 })
 export class OpportunityModule {}

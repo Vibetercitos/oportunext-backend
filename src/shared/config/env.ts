@@ -38,6 +38,10 @@ export const envSchema = z
     CORS_ORIGIN: z.string().min(1),
     /** Set to true behind a reverse proxy (Railway) so req.ip is the client. */
     TRUST_PROXY: booleanString,
+    ONBOARDING_WELCOME_FROM: z.preprocess(
+      (value) => value === '' ? undefined : value,
+      z.iso.datetime().optional(),
+    ),
 
     /**
      * smtp (default; Mailpit in development) or brevo (HTTP API). Railway

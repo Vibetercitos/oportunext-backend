@@ -10,6 +10,7 @@ import type { Env } from '../../shared/config/env.js';
 import { ValidationError } from '../../shared/domain/application-error.js';
 import { cloudinaryCredentialsFrom } from '../../shared/infrastructure/cloudinary.js';
 import { ProfileAccessService } from './application/profile-access.service.js';
+import { ProfileCompletion } from './application/profile-completion.js';
 import { ProfilePresenter } from './application/profile-presenter.js';
 import { ProfileFileStoragePort } from './application/ports/profile-file-storage.port.js';
 import { ProfileRepositoryPort } from './application/ports/profile.repository.port.js';
@@ -79,6 +80,7 @@ const clock = Clock;
     },
     useCase(ProfilePresenter, [storage]),
     useCase(ProfileAccessService, [profiles, ProfilePresenter]),
+    useCase(ProfileCompletion, [profiles]),
     useCase(GetOwnProfile, [profiles, ProfilePresenter, AccountNamePort]),
     useCase(SaveOwnProfile, [profiles, ProfilePresenter, clock, AccountNamePort]),
     useCase(RequestProfileFileUpload, [storage]),
@@ -86,6 +88,6 @@ const clock = Clock;
     useCase(ConfirmProfileImage, [profiles, storage, ProfilePresenter, clock]),
     useCase(DeleteProfileImage, [profiles, ProfilePresenter, clock]),
   ],
-  exports: [profiles, ProfilePresenter, ProfileAccessService],
+  exports: [profiles, ProfilePresenter, ProfileAccessService, ProfileCompletion],
 })
 export class ProfileModule {}

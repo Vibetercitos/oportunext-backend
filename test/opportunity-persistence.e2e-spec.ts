@@ -7,6 +7,7 @@ import {
 } from '../src/modules/opportunity/domain/opportunity.js';
 import { TypeOrmOpportunityQuery } from '../src/modules/opportunity/infrastructure/out/persistence/typeorm-opportunity.query.js';
 import { TypeOrmOpportunityRepository } from '../src/modules/opportunity/infrastructure/out/persistence/typeorm-opportunity.repository.js';
+import { TypeOrmOrganizationOpportunityMilestone } from '../src/modules/opportunity/infrastructure/out/persistence/typeorm-organization-opportunity-milestone.js';
 import {
   createTestDataSource,
   truncateIdentityTables,
@@ -91,6 +92,24 @@ describe('Persistencia de opportunity (adaptadores TypeORM)', () => {
 
     const found = await opportunities.findById(opportunity.id);
     expect(found?.toProps()).toEqual(opportunity.toProps());
+  });
+
+  it('detecta solo borradores y publicaciones vigentes de la organización', async () => {
+    const date = { now };
+    const milestone = new TypeOrmOrganizationOpportunityMilestone(dataSource, { now: () => date.now });
+    expect(await milestone.exists(organizationId)).toBe(false);
+    const opportunity = draft();
+    await opportunities.insert(opportunity);
+    expect(await milestone.exists(organizationId)).toBe(true);
+    expect(await milestone.exists(crypto.randomUUID())).toBe(false);
+    opportunity.publish(now);
+    await opportunities.update(opportunity);
+    expect(await milestone.exists(organizationId)).toBe(true);
+    date.now = new Date('2026-12-16T06:00:00Z');
+    expect(await milestone.exists(organizationId)).toBe(false);
+    date.now = now;
+    await dataSource.query("UPDATE opportunities SET status = 'removed' WHERE id = $1", [opportunity.id]);
+    expect(await milestone.exists(organizationId)).toBe(false);
   });
 
   it('guarda la publicación, la baja y el cambio de imágenes', async () => {
