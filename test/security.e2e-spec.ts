@@ -299,6 +299,7 @@ describe('SecurityModule (e2e)', () => {
       expect(response.headers['access-control-allow-origin']).toBe(
         'http://localhost:5173',
       );
+      expect(response.headers['access-control-allow-credentials']).toBe('true');
     });
 
     it('no envía encabezados CORS a otro origen', async () => {

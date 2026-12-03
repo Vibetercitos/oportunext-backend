@@ -18,9 +18,9 @@ export function configureApp(app: NestExpressApplication): void {
       .split(',')
       .map((origin) => origin.trim()),
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Session-Mode'],
     exposedHeaders: ['Retry-After'],
-    credentials: false,
+    credentials: true,
   });
 
   if (config.get('TRUST_PROXY', { infer: true })) {
