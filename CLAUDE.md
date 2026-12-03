@@ -33,6 +33,7 @@ infrastructure/
 - La entidad TypeORM es solo el modelo de la tabla: el puerto lo implementa un repositorio adaptador con mapper.
 - Escrituras en datos de otro módulo: solo por su puerto público. Lecturas para listados: se permite un JOIN de solo lectura en un adaptador de consulta.
 - Seguridad en `SecurityModule` compartido: todo endpoint es privado por defecto; los públicos usan `@Public()`, y los roles se declaran con `@Roles(...)`.
+- **Control automático (ADR-022):** `npm run lint:arch` verifica estas reglas con dependency-cruiser (`.dependency-cruiser.cjs`) y corre en CI; una violación nueva bloquea el PR. Las que ya existían están en `.dependency-cruiser-known-violations.json`: al corregir una, regenera la línea base con `npm run lint:arch:baseline`. Antes de abrir un PR, `/arch-review` revisa el diff contra estas convenciones.
 - Cada módulo registra sus modelos ORM con `TypeOrmModule.forFeature` (la app usa `autoLoadEntities`). El CLI de migraciones (`src/database/data-source.ts`) carga todo `*.entity.ts`: por eso los archivos de dominio no usan ese sufijo.
 
 ## Idioma del código
