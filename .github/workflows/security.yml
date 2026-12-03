@@ -4,10 +4,7 @@
 name: Security
 
 on:
-  push:
-    branches: [main, develop]
-  pull_request:
-    branches: [main, develop]
+  workflow_call:
   schedule:
     # Lunes 06:00 UTC: detecta CVEs nuevos aunque el código no cambie.
     - cron: '0 6 * * 1'
