@@ -61,6 +61,10 @@ export const envSchema = z
 
     THROTTLE_LOGIN_LIMIT: positiveInt(5),
     THROTTLE_LOGIN_TTL_SECONDS: positiveInt(60),
+    THROTTLE_LOGIN_IP_LIMIT: positiveInt(20),
+    THROTTLE_GENERAL_LIMIT: positiveInt(120),
+    THROTTLE_REGISTER_LIMIT: positiveInt(5),
+    THROTTLE_REFRESH_LIMIT: positiveInt(30),
     THROTTLE_FORGOT_PASSWORD_LIMIT: positiveInt(3),
     THROTTLE_FORGOT_PASSWORD_TTL_SECONDS: positiveInt(900),
     THROTTLE_PASSWORD_LINK_LIMIT: positiveInt(10),
@@ -117,6 +121,10 @@ export const envSchema = z
       message: 'memory storage is not allowed in production',
     },
   )
+  .refine((env) => env.NODE_ENV !== 'production' || !!env.REDIS_URL, {
+    path: ['REDIS_URL'],
+    message: 'Required for shared production rate limits',
+  })
   .transform((env) => ({
     ...env,
     PROFILE_STORAGE_DRIVER:
