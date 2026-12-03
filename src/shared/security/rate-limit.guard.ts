@@ -5,36 +5,51 @@ import {
   type ThrottlerLimitDetail,
   type ThrottlerRequest,
 } from '@nestjs/throttler';
-import { RATE_LIMIT_KEY, type RateLimitPolicy } from './decorators.js';
+import {
+  RATE_LIMIT_KEY,
+  SKIP_RATE_LIMIT_KEY,
+  type RateLimitPolicy,
+} from './decorators.js';
 
 /**
- * Applies only the throttler named by @RateLimit(...) on the route; routes
- * without it are not limited. Attempts are counted per IP and, when the body
- * has an email, per IP and email.
+ * Applies a general per-IP budget and a tighter budget on sensitive routes.
+ * Login also has independent per-IP and per-IP/email budgets, preventing a
+ * client from bypassing the latter by changing the email on every attempt.
  */
 @Injectable()
 export class RateLimitGuard extends ThrottlerGuard {
   protected override async shouldSkip(
     context: ExecutionContext,
   ): Promise<boolean> {
-    return !this.policyOf(context);
+    const req = context.switchToHttp().getRequest<{ method: string }>();
+    if (req.method === 'OPTIONS') return true;
+    return (
+      this.reflector.getAllAndOverride<boolean>(SKIP_RATE_LIMIT_KEY, [
+        context.getHandler(),
+        context.getClass(),
+      ]) ?? false
+    );
   }
 
   protected override async handleRequest(
     request: ThrottlerRequest,
   ): Promise<boolean> {
-    if (request.throttler.name !== this.policyOf(request.context)) return true;
-    return super.handleRequest(request);
-  }
-
-  protected override async getTracker(
-    req: Record<string, any>,
-  ): Promise<string> {
-    const ip = await super.getTracker(req);
-    const email: unknown = req.body?.email;
-    return typeof email === 'string' && email.trim()
-      ? `${ip}:${email.trim().toLowerCase()}`
-      : ip;
+    const policy = this.policyOf(request.context);
+    const name = request.throttler.name;
+    if (name !== 'general' && name !== policy && !(name === 'loginIp' && policy === 'login')) {
+      return true;
+    }
+    return super.handleRequest({
+      ...request,
+      getTracker: async (req: Record<string, any>) => {
+        const ip = await super.getTracker(req);
+        if (name !== 'login') return ip;
+        const email: unknown = req.body?.email;
+        return typeof email === 'string' && email.trim()
+          ? `${ip}:${email.trim().toLowerCase()}`
+          : ip;
+      },
+    });
   }
 
   /** Named throttlers send `Retry-After-<name>`; the contract uses `Retry-After`. */

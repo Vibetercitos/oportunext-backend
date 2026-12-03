@@ -1,5 +1,6 @@
 import { ConfigService } from '@nestjs/config';
 import type { NestExpressApplication } from '@nestjs/platform-express';
+import helmet from 'helmet';
 import type { Env } from './shared/config/env.js';
 
 /**
@@ -8,6 +9,8 @@ import type { Env } from './shared/config/env.js';
  */
 export function configureApp(app: NestExpressApplication): void {
   const config = app.get<ConfigService<Env, true>>(ConfigService);
+
+  app.use(helmet());
 
   app.enableCors({
     origin: config

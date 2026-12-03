@@ -10,6 +10,7 @@ import type { AuthenticatedRequest } from './access-token.js';
 export const IS_PUBLIC_KEY = 'security:isPublic';
 export const ROLES_KEY = 'security:roles';
 export const RATE_LIMIT_KEY = 'security:rateLimit';
+export const SKIP_RATE_LIMIT_KEY = 'security:skipRateLimit';
 
 /** Every endpoint is private unless marked with @Public(). */
 export const Public = () => SetMetadata(IS_PUBLIC_KEY, true);
@@ -18,7 +19,9 @@ export const Public = () => SetMetadata(IS_PUBLIC_KEY, true);
 export const Roles = (...roles: Role[]) => SetMetadata(ROLES_KEY, roles);
 
 export const RATE_LIMIT_POLICIES = [
+  'register',
   'login',
+  'refresh',
   'forgotPassword',
   'passwordLink',
   'geocode',
@@ -29,6 +32,9 @@ export type RateLimitPolicy = (typeof RATE_LIMIT_POLICIES)[number];
 /** Applies one of the configured rate limits to an endpoint. */
 export const RateLimit = (policy: RateLimitPolicy) =>
   SetMetadata(RATE_LIMIT_KEY, policy);
+
+/** Reserved for health probes, which must remain available under load. */
+export const SkipRateLimit = () => SetMetadata(SKIP_RATE_LIMIT_KEY, true);
 
 /** Injects the authenticated Actor built by the JwtAuthGuard. */
 export const CurrentActor = createParamDecorator(
