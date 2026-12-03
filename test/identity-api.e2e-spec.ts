@@ -195,6 +195,71 @@ describe('Contrato de la API de identity (e2e)', () => {
     });
   });
 
+  describe('Sesión con refresh cookie', () => {
+    const origin = 'http://localhost:5173';
+    const cookieMode = 'cookie';
+    const cookieOf = (response: { headers: Record<string, unknown> }): string => {
+      const header = response.headers['set-cookie'];
+      if (!Array.isArray(header) || typeof header[0] !== 'string') {
+        throw new Error('Expected Set-Cookie');
+      }
+      return header[0].split(';')[0];
+    };
+
+    it('entrega el refresh token solo en HttpOnly cookie y lo rota', async () => {
+      await register(t, 'cookie@correo.com');
+      const loginResponse = await t.http().post('/auth/login')
+        .set('Origin', origin).set('X-Session-Mode', cookieMode)
+        .send({ email: 'cookie@correo.com', password: PASSWORD }).expect(200);
+      expect(loginResponse.body.accessToken).toEqual(expect.any(String));
+      expect(loginResponse.body.refreshToken).toBeUndefined();
+      expect(loginResponse.headers['set-cookie'][0]).toContain('HttpOnly');
+      expect(loginResponse.headers['set-cookie'][0]).toContain('SameSite=Lax');
+      const firstCookie = cookieOf(loginResponse);
+
+      const renewed = await t.http().post('/auth/refresh')
+        .set('Origin', origin).set('X-Session-Mode', cookieMode)
+        .set('Cookie', firstCookie).send({}).expect(200);
+      expect(renewed.body).toEqual({ accessToken: expect.any(String) });
+      const secondCookie = cookieOf(renewed);
+      expect(secondCookie).not.toBe(firstCookie);
+
+      const loggedOut = await t.http().post('/auth/logout')
+        .set('Origin', origin).set('X-Session-Mode', cookieMode)
+        .set('Cookie', secondCookie).send({}).expect(204);
+      expect(loggedOut.headers['set-cookie'][0]).toContain('Expires=');
+      await t.http().post('/auth/refresh')
+        .set('Origin', origin).set('X-Session-Mode', cookieMode)
+        .set('Cookie', secondCookie).send({}).expect(401);
+    });
+
+    it('rechaza un origen ausente o ajeno antes de usar la cookie', async () => {
+      await register(t, 'csrf@correo.com');
+      const loginResponse = await t.http().post('/auth/login')
+        .set('Origin', origin).set('X-Session-Mode', cookieMode)
+        .send({ email: 'csrf@correo.com', password: PASSWORD }).expect(200);
+      const cookie = cookieOf(loginResponse);
+      await t.http().post('/auth/refresh')
+        .set('X-Session-Mode', cookieMode).set('Cookie', cookie).send({}).expect(403);
+      await t.http().post('/auth/logout')
+        .set('Origin', 'https://evil.example').set('X-Session-Mode', cookieMode)
+        .set('Cookie', cookie).send({}).expect(403);
+      await t.http().post('/auth/refresh')
+        .set('Origin', origin).set('X-Session-Mode', cookieMode)
+        .set('Cookie', cookie).send({}).expect(200);
+    });
+
+    it('migra un refresh token antiguo a cookie sin devolverlo en JSON', async () => {
+      await register(t, 'migration@correo.com');
+      const legacy = await login(t, 'migration@correo.com');
+      const migrated = await t.http().post('/auth/refresh')
+        .set('Origin', origin).set('X-Session-Mode', cookieMode)
+        .send({ refreshToken: legacy.refreshToken }).expect(200);
+      expect(migrated.body).toEqual({ accessToken: expect.any(String) });
+      expect(cookieOf(migrated)).toContain('oxt-refresh=');
+    });
+  });
+
   describe('GET /auth/me', () => {
     it('200 con el SessionUser', async () => {
       await register(t, 'ana@correo.com');
