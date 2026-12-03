@@ -57,6 +57,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Arquitectura hexagonal (ADR-022)
+        run: npm run lint:arch
+
       - name: Unit tests
         run: npm run test
 
