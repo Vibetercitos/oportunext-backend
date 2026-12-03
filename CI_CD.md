@@ -91,6 +91,18 @@ Brevo (`MAIL_TRANSPORT=brevo`, `BREVO_API_KEY`) sigue disponible como alternativ
 
 **Worker de notificaciones:** el servicio `notification-worker` de Railway usa la misma imagen que la API, con el comando de arranque `node dist/modules/notification/infrastructure/notification-worker.js` (en *Settings → Deploy* del servicio). El CD lo despliega después de la API. Sus variables son referencias a las del servicio `backend` (`${{backend.DB_HOST}}`, `${{backend.BREVO_API_KEY}}`, etc.), así que se cambian en un solo lugar, más `REDIS_URL=${{Redis.REDIS_URL}}` del servicio Redis del proyecto. La API no usa Redis: deja los avisos en la tabla `notification_outbox` y el worker los encola y los envía.
 
+**Observabilidad (SigNoz, ADR-021):** la API y el worker cargan `dist/observability/telemetry.js` antes de arrancar y envían trazas a SigNoz Cloud con OpenTelemetry. Sin `OTEL_EXPORTER_OTLP_ENDPOINT` no se envía nada. Variables en `backend`:
+
+| Variable | Valor |
+|---|---|
+| `NODE_OPTIONS` | `--import ./dist/observability/telemetry.js` |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | `https://ingest.<región>.signoz.cloud:443` (región de la cuenta: `us`, `eu` o `in`) |
+| `OTEL_EXPORTER_OTLP_HEADERS` | `signoz-ingestion-key=<clave de ingesta>` (secreto, nunca en el repo) |
+| `OTEL_SERVICE_NAME` | `oportunext-api` |
+| `OTEL_RESOURCE_ATTRIBUTES` | `deployment.environment=development` o `deployment.environment=production`, según el entorno de Railway |
+
+En `notification-worker`, las mismas variables por referencia (`${{backend.OTEL_EXPORTER_OTLP_ENDPOINT}}`, etc.), salvo `OTEL_SERVICE_NAME=oportunext-worker`. Las query strings se reemplazan por `redacted` antes de salir (pueden llevar la ubicación exacta del voluntario), y SQL se traza sin valores.
+
 **Archivos de perfiles y organizaciones:** en producción, si `PROFILE_STORAGE_DRIVER` no está definido se usa Cloudinary con las mismas variables `CLOUDINARY_*` de las imágenes de las convocatorias. Con `PROFILE_STORAGE_DRIVER=memory` la API no arranca en producción. Para que el gestor pueda descargar los CV, en la consola de Cloudinary hay que activar *Settings → Security → "Allow delivery of PDF and ZIP files"* (viene desactivado en el plan gratuito).
 
 ## Local / Docker Compose
