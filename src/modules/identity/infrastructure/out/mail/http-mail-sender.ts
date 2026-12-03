@@ -1,5 +1,5 @@
 import { Logger } from '@nestjs/common';
-import type { BrevoClient } from '../../../../../shared/infrastructure/brevo.js';
+import type { HttpMailClient } from '../../../../../shared/infrastructure/http-mail.js';
 import { MailSenderPort } from '../../../application/ports/mail-sender.port.js';
 import {
   type AccountEmail,
@@ -9,15 +9,15 @@ import {
 } from './account-emails.js';
 
 /**
- * Account emails through Brevo's HTTP API, with the same content as the SMTP
- * adapter. Failures are logged without the token or the recipient, and
+ * Account emails through an HTTP email API (Brevo or Resend), with the same
+ * content as the SMTP adapter. Failures are logged without the token or the recipient, and
  * rethrown for the use case to decide.
  */
-export class BrevoMailSender extends MailSenderPort {
-  private readonly logger = new Logger(BrevoMailSender.name);
+export class HttpMailSender extends MailSenderPort {
+  private readonly logger = new Logger(HttpMailSender.name);
 
   constructor(
-    private readonly client: BrevoClient,
+    private readonly client: HttpMailClient,
     private readonly frontendUrl: string,
   ) {
     super();

@@ -9,7 +9,7 @@ import { Clock } from '../../shared/application/clock.port.js';
 import { TransactionManager } from '../../shared/application/transaction-manager.port.js';
 import type { Env } from '../../shared/config/env.js';
 import { ValidationError } from '../../shared/domain/application-error.js';
-import { BrevoClient } from '../../shared/infrastructure/brevo.js';
+import { createHttpMailClient } from '../../shared/infrastructure/http-mail-client.factory.js';
 import { cloudinaryCredentialsFrom } from '../../shared/infrastructure/cloudinary.js';
 import { SecurityModule } from '../../shared/security/security.module.js';
 import { AuditModule } from '../audit/audit.module.js';
@@ -58,7 +58,7 @@ import { AdminOrganizationsController } from './infrastructure/in/http/admin-org
 import { AdminUsersController } from './infrastructure/in/http/admin-users.controller.js';
 import { AuthController } from './infrastructure/in/http/auth.controller.js';
 import { OrganizationProfileController } from './infrastructure/in/http/organization-profile.controller.js';
-import { BrevoMailSender } from './infrastructure/out/mail/brevo-mail-sender.js';
+import { HttpMailSender } from './infrastructure/out/mail/http-mail-sender.js';
 import { SmtpMailSender } from './infrastructure/out/mail/smtp-mail-sender.js';
 import { AccountActionTokenOrmEntity } from './infrastructure/out/persistence/account-action-token.orm.entity.js';
 import { OrganizationOrmEntity } from './infrastructure/out/persistence/organization.orm.entity.js';
@@ -139,18 +139,20 @@ const adminOverview = AdminOverviewPort;
     },
     { provide: tokens, useClass: JwtTokenService },
     {
-      // smtp (Mailpit in development) or brevo (HTTP API; Railway blocks SMTP).
+      // smtp (Mailpit in development), or brevo/resend (HTTP API; Railway blocks SMTP).
       provide: mailer,
-      useFactory: (config: ConfigService<Env, true>) =>
-        config.get('MAIL_TRANSPORT', { infer: true }) === 'brevo'
-          ? new BrevoMailSender(
-              new BrevoClient(
-                config.get('BREVO_API_KEY', { infer: true })!,
-                config.get('MAIL_FROM', { infer: true }),
-              ),
-              config.get('FRONTEND_URL', { infer: true }),
-            )
-          : new SmtpMailSender(config),
+      useFactory: (config: ConfigService<Env, true>) => {
+        const client = createHttpMailClient({
+          MAIL_TRANSPORT: config.get('MAIL_TRANSPORT', { infer: true }),
+          MAIL_FROM: config.get('MAIL_FROM', { infer: true }),
+          MAIL_REPLY_TO: config.get('MAIL_REPLY_TO', { infer: true }),
+          BREVO_API_KEY: config.get('BREVO_API_KEY', { infer: true }),
+          RESEND_API_KEY: config.get('RESEND_API_KEY', { infer: true }),
+        });
+        return client
+          ? new HttpMailSender(client, config.get('FRONTEND_URL', { infer: true }))
+          : new SmtpMailSender(config);
+      },
       inject: [ConfigService],
     },
     {
