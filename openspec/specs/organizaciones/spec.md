@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Gestionar las organizaciones piloto de OportuNext: su alta junto con la cuenta de su gestor, y su activación y desactivación por el administrador.
+Gestionar las organizaciones piloto de oXtunity: su alta junto con la cuenta de su gestor, y su activación y desactivación por el administrador.
 
 ## Requirements
 

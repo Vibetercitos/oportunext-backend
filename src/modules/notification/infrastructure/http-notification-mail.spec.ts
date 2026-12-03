@@ -12,8 +12,8 @@ describe('HttpNotificationMail', () => {
     expect(sent).toEqual([
       {
         to: 'ana@correo.com',
-        subject: 'Tu postulación cambió de estado en OportuNext',
-        text: 'Tu postulación ahora está aceptada. Ingresa a OportuNext para ver los detalles.',
+        subject: 'Tu postulación cambió de estado en oXtunity',
+        text: 'Tu postulación ahora está aceptada. Ingresa a oXtunity para ver los detalles.',
       },
     ]);
   });

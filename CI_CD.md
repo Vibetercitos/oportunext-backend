@@ -82,7 +82,7 @@ Todo lo demás (conexión a la base de datos, `JWT_SECRET`, `ADMIN_EMAIL`/`ADMIN
 
 | Variable | `development` (rama `develop`) | `production` (rama `main`) |
 | --- | --- | --- |
-| `MAIL_FROM` | `Oxtunity Dev <no-reply@oxtunity.com>` | `Oxtunity <no-reply@oxtunity.com>` |
+| `MAIL_FROM` | `oXtunity Dev <no-reply@oxtunity.com>` | `oXtunity <no-reply@oxtunity.com>` |
 | `RESEND_API_KEY` | clave propia de desarrollo | clave propia de producción |
 | `FRONTEND_URL` | URL del frontend de desarrollo | `https://oxtunity.com` |
 | `CORS_ORIGIN` | URL del frontend de desarrollo | `https://oxtunity.com,https://www.oxtunity.com` |

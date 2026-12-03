@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Gestionar las cuentas de usuario de OportuNext y su sesión: registro de voluntarios, inicio y renovación de sesión, recuperación de contraseña, autorización por rol y gestión de cuentas por el administrador.
+Gestionar las cuentas de usuario de oXtunity y su sesión: registro de voluntarios, inicio y renovación de sesión, recuperación de contraseña, autorización por rol y gestión de cuentas por el administrador.
 
 ## Requirements
 

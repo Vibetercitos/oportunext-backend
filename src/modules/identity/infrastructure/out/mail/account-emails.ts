@@ -9,15 +9,15 @@ export interface AccountEmail {
 
 export const SET_PASSWORD: AccountEmail = {
   path: 'set-password',
-  subject: 'Define tu contraseña de OportuNext',
+  subject: 'Define tu contraseña de oXtunity',
   intro:
-    'Tu organización fue registrada en OportuNext. Para entrar como gestor, define tu contraseña en este enlace:',
+    'Tu organización fue registrada en oXtunity. Para entrar como gestor, define tu contraseña en este enlace:',
   validity: 'El enlace vence en 72 horas y solo se puede usar una vez.',
 };
 
 export const PASSWORD_RESET: AccountEmail = {
   path: 'reset-password',
-  subject: 'Recupera tu contraseña de OportuNext',
+  subject: 'Recupera tu contraseña de oXtunity',
   intro:
     'Recibimos un pedido para cambiar tu contraseña. Define una nueva en este enlace:',
   validity:

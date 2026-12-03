@@ -23,7 +23,7 @@ describe('HttpMailSender', () => {
     expect(sent).toHaveLength(1);
     expect(sent[0]).toMatchObject({
       to: 'ana@correo.com',
-      subject: 'Recupera tu contraseña de OportuNext',
+      subject: 'Recupera tu contraseña de oXtunity',
     });
     expect(sent[0].text).toContain('https://oportunext.test/reset-password#token=tok%20en');
     expect(sent[0].html).toContain('href="https://oportunext.test/reset-password#token=tok%20en"');
@@ -35,7 +35,7 @@ describe('HttpMailSender', () => {
 
     await sender.sendSetPasswordLink('gestor@correo.com', 'abc');
 
-    expect(sent[0].subject).toBe('Define tu contraseña de OportuNext');
+    expect(sent[0].subject).toBe('Define tu contraseña de oXtunity');
     expect(sent[0].text).toContain('https://oportunext.test/set-password#token=abc');
   });
 
