@@ -78,6 +78,21 @@ describe('validateEnv', () => {
     ).toBe('brevo');
   });
 
+  it('con Resend exige RESEND_API_KEY y ya no exige SMTP_HOST', () => {
+    const { SMTP_HOST: _omitted, ...withoutHost } = validEnv;
+    expect(() =>
+      validateEnv({ ...withoutHost, MAIL_TRANSPORT: 'resend' }),
+    ).toThrow(/RESEND_API_KEY/);
+    const env = validateEnv({
+      ...withoutHost,
+      MAIL_TRANSPORT: 'resend',
+      RESEND_API_KEY: 're_test',
+      MAIL_REPLY_TO: 'contacto@oxtunity.com',
+    });
+    expect(env.MAIL_TRANSPORT).toBe('resend');
+    expect(env.MAIL_REPLY_TO).toBe('contacto@oxtunity.com');
+  });
+
   it('exige GEOCODING_USER_AGENT cuando Nominatim está activo', () => {
     expect(validateEnv(validEnv).GEOCODING_PROVIDER).toBe('disabled');
     expect(() =>
