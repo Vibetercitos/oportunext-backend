@@ -7,17 +7,21 @@ Guardar y mantener el perfil privado del voluntario como postulante, incluyendo 
 ## Requirements
 
 ### Requirement: Crear y editar perfil de postulante
-El sistema SHALL permitir que un usuario con rol `voluntario` cree y edite su perfil con nombres, apellidos, documento de identidad, fecha de nacimiento, ubicación, foto de perfil, foto de banner, galería de fotos, habilidades, intereses, experiencia, bio, disponibilidad y CV.
+El sistema SHALL permitir que un usuario con rol `voluntario` cree y edite su perfil con documento de identidad, fecha de nacimiento, ubicación, foto de perfil, foto de banner, galería de fotos, habilidades, intereses, experiencia, bio, disponibilidad y CV. Los nombres y apellidos son datos de la cuenta: el perfil los muestra tal como están en la cuenta.
 
-El sistema SHALL requerir como mínimos duros para guardar el perfil: nombres, apellidos, tipo de documento y número de documento.
+El sistema SHALL requerir como mínimos duros para guardar el perfil: tipo de documento y número de documento.
 
 #### Scenario: Guardar perfil con mínimos duros
-- **WHEN** un voluntario envía nombres, apellidos, tipo de documento y número de documento válidos
-- **THEN** el sistema guarda el perfil asociado a su cuenta
+- **WHEN** un voluntario envía tipo de documento y número de documento válidos
+- **THEN** el sistema guarda el perfil asociado a su cuenta y lo devuelve con los nombres y apellidos de la cuenta
 
 #### Scenario: Guardar perfil sin mínimos duros
-- **WHEN** un voluntario intenta guardar el perfil sin nombres, apellidos, tipo de documento o número de documento
+- **WHEN** un voluntario intenta guardar el perfil sin tipo de documento o número de documento
 - **THEN** el sistema rechaza la operación
+
+#### Scenario: Nombres enviados con el perfil
+- **WHEN** un voluntario guarda el perfil enviando también nombres y apellidos válidos
+- **THEN** el sistema actualiza los nombres y apellidos de su cuenta
 
 #### Scenario: Editar un campo del perfil
 - **WHEN** el voluntario actualiza un dato ya guardado de su perfil
@@ -45,15 +49,23 @@ El sistema SHALL calcular `isComplete` al leer el perfil y SHALL devolver `missi
 - **THEN** el sistema devuelve `isComplete = true`
 
 ### Requirement: Habilidades, intereses y disponibilidad
-El sistema SHALL permitir que el voluntario guarde habilidades sugeridas por catálogo y habilidades de texto libre, intereses desde tags/categorías definidas, y disponibilidad desde un catálogo de opciones.
+El sistema SHALL permitir que el voluntario guarde habilidades sugeridas por catálogo y habilidades de texto libre, intereses tomados del catálogo único de causas (educación, medio ambiente, salud, cultura, animales y alimentación), el mismo que usan las convocatorias y las organizaciones, y disponibilidad desde un catálogo de opciones.
 
 #### Scenario: Guardar habilidades mixtas
 - **WHEN** el voluntario envía habilidades de catálogo y habilidades de texto libre válidas
 - **THEN** el sistema las guarda preservando su origen
 
 #### Scenario: Guardar intereses definidos
-- **WHEN** el voluntario envía intereses dentro de las categorías definidas
-- **THEN** el sistema los guarda asociados a su perfil
+- **WHEN** el voluntario envía intereses del catálogo de causas, incluido animales
+- **THEN** el sistema los guarda asociados a su perfil, sin repetidos
+
+#### Scenario: Intereses con los códigos anteriores
+- **WHEN** el voluntario envía intereses con los códigos anteriores en español, como `educacion` o `medio_ambiente`
+- **THEN** el sistema los guarda con el código equivalente del catálogo
+
+#### Scenario: Interés fuera del catálogo
+- **WHEN** el voluntario envía un interés que no corresponde a ninguna causa del catálogo
+- **THEN** el sistema rechaza la actualización sin persistir cambios parciales
 
 #### Scenario: Disponibilidad inválida
 - **WHEN** el voluntario envía una disponibilidad fuera del catálogo

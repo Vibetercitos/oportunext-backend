@@ -7,11 +7,15 @@ Gestionar las organizaciones piloto de oXtunity: su alta junto con la cuenta de 
 ## Requirements
 
 ### Requirement: Alta de una organización piloto con su gestor
-El sistema SHALL permitir que el administrador dé de alta una organización piloto, con su nombre y el correo de su gestor, junto con la cuenta de ese gestor, en una sola operación. La organización queda activa y el gestor recibe el enlace para definir su primera contraseña.
+El sistema SHALL permitir que el administrador dé de alta una organización piloto, con su nombre y los nombres, apellidos y correo de su gestor, junto con la cuenta de ese gestor, en una sola operación. La organización queda activa y el gestor recibe el enlace para definir su primera contraseña.
 
 #### Scenario: Alta exitosa
-- **WHEN** el administrador envía el nombre de la organización y el correo de su gestor
-- **THEN** el sistema crea la organización activa y la cuenta del gestor sin contraseña, le envía el enlace para definirla y responde 201 con la organización y su gestor
+- **WHEN** el administrador envía el nombre de la organización y los nombres, apellidos y correo de su gestor
+- **THEN** el sistema crea la organización activa y la cuenta del gestor sin contraseña y con sus nombres, le envía el enlace para definirla y responde 201 con la organización y su gestor, incluido su nombre
+
+#### Scenario: Alta sin nombres del gestor
+- **WHEN** el administrador envía el alta sin los nombres o sin los apellidos del gestor
+- **THEN** el sistema responde 400 con el código `VALIDATION_ERROR` y no crea la organización ni la cuenta
 
 #### Scenario: Correo del gestor ya registrado
 - **WHEN** el correo del gestor ya pertenece a otra cuenta
@@ -62,15 +66,23 @@ El sistema SHALL permitir que un gestor edite el perfil de su propia organizaci�
 - **THEN** el sistema la publica igual, sin exigir el perfil de la organización
 
 ### Requirement: Rubro/categoría desde catálogo compartido
-El sistema SHALL validar el rubro contra el mismo catálogo de categorías que usan los intereses del perfil de voluntario (educación, medio ambiente, salud, cultura, alimentación).
+El sistema SHALL guardar el rubro de la organización como una lista de hasta 3 causas del catálogo único de causas (educación, medio ambiente, salud, cultura, animales y alimentación), el mismo que usan los intereses del voluntario y las convocatorias.
 
 #### Scenario: Rubro válido
-- **WHEN** un gestor envía un rubro dentro del catálogo
-- **THEN** el sistema lo guarda
+- **WHEN** un gestor envía de 1 a 3 causas del catálogo
+- **THEN** el sistema las guarda, sin repetidas
 
 #### Scenario: Rubro fuera de catálogo
-- **WHEN** un gestor envía un rubro que no está en el catálogo
+- **WHEN** un gestor envía una causa que no está en el catálogo
 - **THEN** el sistema rechaza la actualización sin persistir cambios parciales
+
+#### Scenario: Más de 3 causas
+- **WHEN** un gestor envía más de 3 causas
+- **THEN** el sistema rechaza la actualización sin persistir cambios parciales
+
+#### Scenario: Rubro con un solo valor
+- **WHEN** un gestor envía un único rubro con el formato anterior, incluso con los códigos en español
+- **THEN** el sistema lo guarda como una lista de una causa
 
 ### Requirement: Subir logo y galería de imágenes
 El sistema SHALL permitir que el gestor suba un logo (una imagen vigente, reemplazable) y varias imágenes de galería para su organización, mediante una autorización de subida emitida por el backend, con el mismo patrón de validación de tipo y tamaño que `perfiles`.
