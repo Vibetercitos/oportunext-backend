@@ -76,7 +76,7 @@ export type SearchResult = Page<OpportunitySummaryView> & {
 
 /**
  * Browser location as given (never stored), or the central point of the
- * district written in the volunteer's profile.
+ * district written in the volunteer's profile (signed-in visitors only).
  */
 export class ReferenceResolver {
   constructor(
@@ -85,7 +85,7 @@ export class ReferenceResolver {
   ) {}
 
   async resolve(
-    actor: Actor,
+    actor: Actor | null,
     query: ReferenceQuery,
   ): Promise<Reference | null> {
     if (query.near === 'here') {
@@ -97,6 +97,8 @@ export class ReferenceResolver {
       return { lat: query.lat, lng: query.lng, source: 'browser', place: null };
     }
     if (query.near === 'profile') {
+      // An anonymous visitor has no profile, so no district to start from.
+      if (!actor) throw new ProfileLocationMissingError();
       const names = await this.volunteers.districtOf(actor.userId);
       const district = names
         ? await this.locations.findDistrictByNames(names)
@@ -131,7 +133,7 @@ export class SearchOpportunities {
     private readonly clock: Clock,
   ) {}
 
-  async execute(actor: Actor, query: SearchQuery): Promise<SearchResult> {
+  async execute(actor: Actor | null, query: SearchQuery): Promise<SearchResult> {
     const radiusKm = query.radiusKm ?? 10;
     if (!(SEARCH_RADII_KM as readonly number[]).includes(radiusKm)) {
       throw new ValidationError([
@@ -185,7 +187,7 @@ export class GetOpportunityDetail {
   ) {}
 
   async execute(
-    actor: Actor,
+    actor: Actor | null,
     id: string,
     query: ReferenceQuery,
   ): Promise<OpportunityDetailView> {

@@ -11,7 +11,7 @@ import {
   extractBearerToken,
   toActor,
 } from './access-token.js';
-import { IS_PUBLIC_KEY } from './decorators.js';
+import { IS_OPTIONAL_AUTH_KEY, IS_PUBLIC_KEY } from './decorators.js';
 
 /**
  * Inbound adapter that turns the access token into an Actor. Only HS256 is
@@ -33,7 +33,14 @@ export class JwtAuthGuard implements CanActivate {
 
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
     const token = extractBearerToken(request.headers.authorization);
-    if (!token) throw new UnauthorizedException();
+    if (!token) {
+      const isOptional = this.reflector.getAllAndOverride<boolean>(
+        IS_OPTIONAL_AUTH_KEY,
+        [context.getHandler(), context.getClass()],
+      );
+      if (isOptional) return true;
+      throw new UnauthorizedException();
+    }
 
     let payload: Record<string, unknown>;
     try {

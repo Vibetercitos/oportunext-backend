@@ -8,12 +8,19 @@ import type { Role } from '../domain/role.js';
 import type { AuthenticatedRequest } from './access-token.js';
 
 export const IS_PUBLIC_KEY = 'security:isPublic';
+export const IS_OPTIONAL_AUTH_KEY = 'security:isOptionalAuth';
 export const ROLES_KEY = 'security:roles';
 export const RATE_LIMIT_KEY = 'security:rateLimit';
 export const SKIP_RATE_LIMIT_KEY = 'security:skipRateLimit';
 
 /** Every endpoint is private unless marked with @Public(). */
 export const Public = () => SetMetadata(IS_PUBLIC_KEY, true);
+
+/**
+ * Open to anonymous visitors, who get no Actor. A request with a token still
+ * gets its Actor, and an invalid token is still a 401 so the client refreshes.
+ */
+export const OptionalAuth = () => SetMetadata(IS_OPTIONAL_AUTH_KEY, true);
 
 /** Restricts an endpoint to the given roles. */
 export const Roles = (...roles: Role[]) => SetMetadata(ROLES_KEY, roles);
