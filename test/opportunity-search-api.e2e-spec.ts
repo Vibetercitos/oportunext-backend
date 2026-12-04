@@ -176,7 +176,31 @@ describe('API de búsqueda de convocatorias (e2e)', () => {
         'VALIDATION_ERROR',
       ]);
     }
-    await t.http().get('/opportunities').expect(401);
+    await t
+      .http()
+      .get('/opportunities')
+      .set('Authorization', 'Bearer token-invalido')
+      .expect(401);
+  });
+
+  it('un visitante sin sesión busca y ve el detalle; near=profile le pide ubicación', async () => {
+    const id = await publish({ title: 'Abierta al público', location: WANCHAQ });
+
+    const list = await t.http().get('/opportunities').expect(200);
+    expect(list.body.items.map((item: { id: string }) => item.id)).toEqual([id]);
+    expect(list.body.reference).toBeNull();
+
+    const detail = await t
+      .http()
+      .get(`/opportunities/${id}?near=here&lat=-13.519167&lng=-71.976667`)
+      .expect(200);
+    expect(detail.body).toMatchObject({ id, title: 'Abierta al público', distanceKm: 1.1 });
+
+    const nearProfile = await t.http().get('/opportunities?near=profile').expect(400);
+    expect(nearProfile.body.code).toBe('PROFILE_LOCATION_MISSING');
+    await t.http().get(`/opportunities/${id}?near=profile`).expect(200);
+    await t.http().get('/opportunities/mine').expect(401);
+    await t.http().get('/recommendations').expect(401);
   });
 
   it('el detalle es público solo para convocatorias visibles, y /mine sigue siendo del gestor', async () => {

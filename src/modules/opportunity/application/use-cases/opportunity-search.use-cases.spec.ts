@@ -236,6 +236,22 @@ describe('Búsqueda de convocatorias', () => {
     ).rejects.toThrow(ProfileLocationMissingError);
   });
 
+  it('Visitante anónimo: busca sin sesión, pero near=profile no tiene distrito', async () => {
+    const { searchOpportunities } = setup();
+    const result = await searchOpportunities.execute(null, {
+      page: 1,
+      pageSize: 20,
+    });
+    expect(result.reference).toBeNull();
+    await expect(
+      searchOpportunities.execute(null, {
+        near: 'profile',
+        page: 1,
+        pageSize: 20,
+      }),
+    ).rejects.toThrow(ProfileLocationMissingError);
+  });
+
   it('el radio solo acepta 5, 10, 25 o 50 km, y near=here exige coordenadas', async () => {
     const { searchOpportunities } = setup();
     await expect(

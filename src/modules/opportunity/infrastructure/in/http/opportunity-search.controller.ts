@@ -1,6 +1,6 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import type { Actor } from '../../../../../shared/domain/actor.js';
-import { CurrentActor } from '../../../../../shared/security/decorators.js';
+import { CurrentActor, OptionalAuth } from '../../../../../shared/security/decorators.js';
 import {
   GetOpportunityDetail,
   type OpportunityDetailView,
@@ -16,7 +16,8 @@ import {
 } from './opportunity.schemas.js';
 
 /**
- * What volunteers see: visible opportunities only, for any signed-in user.
+ * What volunteers see: visible opportunities only. Open to anonymous visitors
+ * too, so a shared link shows the opportunity before asking to sign in.
  * Registered after OpportunityController so `/opportunities/mine` wins over
  * `/opportunities/:id`.
  */
@@ -27,20 +28,22 @@ export class OpportunitySearchController {
     private readonly getOpportunityDetail: GetOpportunityDetail,
   ) {}
 
+  @OptionalAuth()
   @Get()
   search(
-    @CurrentActor() actor: Actor,
+    @CurrentActor() actor: Actor | undefined,
     @Query({ schema: searchQuerySchema }) query: SearchQueryParams,
   ): Promise<SearchResult> {
-    return this.searchOpportunities.execute(actor, query);
+    return this.searchOpportunities.execute(actor ?? null, query);
   }
 
+  @OptionalAuth()
   @Get(':id')
   detail(
-    @CurrentActor() actor: Actor,
+    @CurrentActor() actor: Actor | undefined,
     @Param('id', { schema: opportunityIdSchema }) id: string,
     @Query({ schema: referenceQuerySchema }) query: ReferenceQueryParams,
   ): Promise<OpportunityDetailView> {
-    return this.getOpportunityDetail.execute(actor, id, query);
+    return this.getOpportunityDetail.execute(actor ?? null, id, query);
   }
 }
