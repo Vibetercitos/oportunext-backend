@@ -94,6 +94,7 @@ describe('PRONABEC', () => {
     campaign('145205', 'Beca Generación del Bicentenario - Convocatoria 2026', '2026-09-14'),
     campaign('106711', 'Beca Generación del Bicentenario 2025', '2025-04-14'),
     campaign('117075', 'Beca 18 convocatoria 2026', '2025-08-15', 'Para que jóvenes estudien en universidades.'),
+    campaign('122724', 'Beca Permanencia convocatoria 2025', '2025-11-25'),
     campaign('142400', 'Segundo seminario de investigación', '2026-06-02'),
     campaign('72051', 'Beca Perú 2024', '2024-07-25'),
   ].join('');
