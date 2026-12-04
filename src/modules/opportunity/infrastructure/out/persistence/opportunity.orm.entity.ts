@@ -1,3 +1,4 @@
+import type { Funding, OpportunityOrigin, OpportunityType, StudyLevel } from '../../../domain/opportunity-kind.js';
 import {
   Column,
   Entity,
@@ -61,8 +62,9 @@ export class OpportunityOrmEntity {
   @PrimaryColumn({ type: 'uuid', primaryKeyConstraintName: 'PK_opportunities' })
   id: string;
 
-  @Column({ name: 'organization_id', type: 'uuid' })
-  organizationId: string;
+  /** Null only for external opportunities (ADR-023). */
+  @Column({ name: 'organization_id', type: 'uuid', nullable: true })
+  organizationId: string | null;
 
   @ManyToOne(() => OrganizationOrmEntity, { onDelete: 'RESTRICT' })
   @JoinColumn({
@@ -71,8 +73,41 @@ export class OpportunityOrmEntity {
   })
   organization?: OrganizationOrmEntity;
 
-  @Column({ name: 'created_by', type: 'uuid' })
-  createdBy: string;
+  @Column({ name: 'created_by', type: 'uuid', nullable: true })
+  createdBy: string | null;
+
+  @Column({ type: 'varchar', length: 10, default: 'native' })
+  origin: OpportunityOrigin;
+
+  @Column({ type: 'varchar', length: 20, default: 'volunteering' })
+  type: OpportunityType;
+
+  @Column({ name: 'institution_name', type: 'varchar', length: 200, nullable: true })
+  institutionName: string | null;
+
+  @Column({ name: 'official_url', type: 'varchar', length: 500, nullable: true })
+  officialUrl: string | null;
+
+  @Column({ type: 'varchar', length: 10, nullable: true })
+  funding: Funding | null;
+
+  @Column({ name: 'destination_country', type: 'varchar', length: 80, nullable: true })
+  destinationCountry: string | null;
+
+  @Column({ name: 'study_levels', type: 'jsonb', default: () => "'[]'" })
+  studyLevels: StudyLevel[];
+
+  @Column({ type: 'varchar', length: 300, nullable: true })
+  eligibility: string | null;
+
+  @Column({ type: 'varchar', length: 40, nullable: true })
+  source: string | null;
+
+  @Column({ name: 'source_key', type: 'varchar', length: 200, nullable: true })
+  sourceKey: string | null;
+
+  @Column({ name: 'last_checked_at', type: 'timestamptz', nullable: true })
+  lastCheckedAt: Date | null;
 
   @Column({
     type: 'enum',

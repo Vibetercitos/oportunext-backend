@@ -1,3 +1,4 @@
+import type { OpportunityType } from '../../domain/opportunity-kind.js';
 import type { Clock } from '../../../../shared/application/clock.port.js';
 import type { Page } from '../../../../shared/application/pagination.js';
 import type { Actor } from '../../../../shared/domain/actor.js';
@@ -36,6 +37,7 @@ export interface SearchQuery extends ReferenceQuery {
   q?: string;
   category?: OpportunityCategory[];
   modality?: OpportunityModality[];
+  type?: OpportunityType[];
   timeSlot?: TimeSlot[];
   from?: string;
   to?: string;
@@ -144,6 +146,7 @@ export class SearchOpportunities {
     const criteria: SearchCriteria = {
       text: query.q?.trim() || null,
       categories: query.category ?? [],
+      types: query.type ?? [],
       modalities: query.modality ?? [],
       timeSlots: query.timeSlot ?? [],
       from: query.from ?? null,

@@ -28,10 +28,11 @@ export class TypeOrmOpportunityRepository extends OpportunityRepositoryPort {
     return currentEntityManager(this.dataSource);
   }
 
+  /** Only `native` rows are aggregates; external ones belong to the ingestion catalog (ADR-023). */
   async findById(id: string): Promise<Opportunity | null> {
     const row = await this.manager
       .getRepository(OpportunityOrmEntity)
-      .findOneBy({ id });
+      .findOneBy({ id, origin: 'native' });
     if (!row) return null;
     const images = await this.manager
       .getRepository(OpportunityImageOrmEntity)
