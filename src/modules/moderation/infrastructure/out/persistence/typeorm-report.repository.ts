@@ -24,9 +24,9 @@ export class TypeOrmReportRepository extends ReportRepositoryPort {
     return currentEntityManager(this.dataSource).query(`
       SELECT o.id, o.title,
         CASE WHEN o.status = 'published' AND o.end_date < (CURRENT_TIMESTAMP AT TIME ZONE 'America/Lima')::date THEN 'closed' ELSE o.status::text END AS status,
-        org.name AS "organizationName", COALESCE(org.department, ldpt.name) AS department,
+        COALESCE(org.name, o.institution_name) AS "organizationName", COALESCE(org.department, ldpt.name) AS department,
         COALESCE(org.district, ld.name) AS district, o.published_at AS "publishedAt"
-      FROM opportunities o JOIN organizations org ON org.id = o.organization_id
+      FROM opportunities o LEFT JOIN organizations org ON org.id = o.organization_id
       LEFT JOIN location_districts ld ON ld.code = o.district_code
       LEFT JOIN location_provinces lp ON lp.code = ld.province_code
       LEFT JOIN location_departments ldpt ON ldpt.code = lp.department_code

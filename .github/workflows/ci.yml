@@ -138,3 +138,9 @@ jobs:
 
       - name: Deploy notification worker
         run: railway up --project 9d7541ae-9142-4849-a7fc-ad2ed6a18025 --environment "$RAILWAY_ENVIRONMENT" --service notification-worker --ci
+
+      - name: Deploy ingestion cron
+        # Daily cron of ADR-023 (start command `npm run start:ingestion`). Runs
+        # once the Railway service exists and the repo variable names it.
+        if: vars.RAILWAY_INGESTION_SERVICE != ''
+        run: railway up --project 9d7541ae-9142-4849-a7fc-ad2ed6a18025 --environment "$RAILWAY_ENVIRONMENT" --service "${{ vars.RAILWAY_INGESTION_SERVICE }}" --ci
