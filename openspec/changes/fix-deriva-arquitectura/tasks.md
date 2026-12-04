@@ -12,7 +12,7 @@
 - [x] 2.3 `onboarding`, `application` y el adaptador de nombres de `profile` dependen de los puertos; la prueba de `OnboardingGuide` usa dobles de los puertos
 - [x] 2.4 Verificar con `npx depcruise src --config .dependency-cruiser.cjs` (sin línea base) que hay 0 violaciones y regenerar la línea base
 - [x] 2.5 Verificar `npm run lint`, `npm run test` y `npm run build` en local
-- [ ] 2.6 Verificar `npm run test:e2e` en el CI del PR (el cableado de Nest solo se prueba con la app levantada)
+- [x] 2.6 Verificar `npm run test:e2e` en el CI del PR (el cableado de Nest solo se prueba con la app levantada)
 
 ## Workflow follow-up
 
