@@ -1,9 +1,9 @@
 import type { Clock } from '../../../shared/application/clock.port.js';
 import type { Actor } from '../../../shared/domain/actor.js';
 import { ForbiddenError } from '../../../shared/domain/application-error.js';
-import type { OnboardingAccount } from '../../identity/application/onboarding-account.js';
+import type { OnboardingAccountPort } from '../../identity/application/ports/onboarding-account.port.js';
 import type { OrganizationOpportunityMilestone } from '../../opportunity/application/ports/organization-opportunity-milestone.port.js';
-import type { ProfileCompletion } from '../../profile/application/profile-completion.js';
+import type { ProfileCompletionPort } from '../../profile/application/ports/profile-completion.port.js';
 import { allowedAction, initialProgress, transition, welcomeEligible, type OnboardingAction, type OnboardingProgress, type OnboardingScope } from '../domain/onboarding.js';
 import { welcomeEnabledFor } from '../domain/welcome.js';
 import type { OnboardingRepository } from './ports/onboarding.repository.port.js';
@@ -20,8 +20,8 @@ function present(role: OnboardingScope['role'], progress: OnboardingProgress, en
 
 export class OnboardingGuide {
   constructor(
-    private readonly accounts: OnboardingAccount,
-    private readonly profiles: ProfileCompletion,
+    private readonly accounts: OnboardingAccountPort,
+    private readonly profiles: ProfileCompletionPort,
     private readonly opportunities: OrganizationOpportunityMilestone,
     private readonly repository: OnboardingRepository,
     private readonly clock: Clock,
