@@ -58,9 +58,12 @@ export function parsePronabec(html: string, today: string): ExternalOpportunityI
   const since = new Date(`${today}T00:00:00Z`);
   since.setUTCMonth(since.getUTCMonth() - WINDOW_MONTHS);
   const from = since.toISOString().slice(0, 10);
+  const currentYear = Number(today.slice(0, 4));
   const latest = new Map<string, Campaign>();
   for (const campaign of parsePronabecCampaigns(html)) {
     if (!/\bbecas?\b|cr[ée]dito|apoyo econ[óo]mico/i.test(campaign.title) || campaign.publishedAt < from) continue;
+    const campaignYears = [...campaign.title.matchAll(/\b20\d{2}\b/g)].map(([year]) => Number(year));
+    if (campaignYears.length && Math.max(...campaignYears) < currentYear) continue;
     const program = programOf(campaign.title);
     const current = latest.get(program);
     if (!current || campaign.publishedAt > current.publishedAt) latest.set(program, campaign);
