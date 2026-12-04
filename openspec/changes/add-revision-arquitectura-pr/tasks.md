@@ -15,7 +15,7 @@
 ## 3. Verificación
 
 - [x] 3.1 `npm run lint`, `npm run lint:arch`, `npm run test` y `npm run build` en local
-- [ ] 3.2 CI del PR en verde, incluido el job *Arquitectura (LLM)* en verde sin el secret
+- [x] 3.2 CI del PR en verde, incluido el job *Arquitectura (LLM)* en verde sin el secret
 
 ## Workflow follow-up
 
