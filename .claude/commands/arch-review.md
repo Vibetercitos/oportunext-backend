@@ -6,7 +6,7 @@ Revisión de arquitectura del cambio actual (Architecture drift reduction with L
 
 1. **Contexto.** Lee `CLAUDE.md` (secciones "Convenciones de arquitectura hexagonal" e "Idioma del código", con su glosario) y, si el cambio toca un área con decisión registrada, el ADR correspondiente del repo `oportunext-arquitectura` (`docs/adr/`).
 
-2. **Reglas deterministas.** Corre `npm run lint:arch`. Si falla, reporta cada violación nueva con su regla y detente: hay que corregirla antes de seguir.
+2. **Reglas deterministas.** Corre `npm run lint:arch` y `npx vitest run src/architecture.spec.ts` (incluye la regla del SQL que escribe en tablas de otro módulo). Si fallan, reporta cada violación con su regla y la corrección que indica el mensaje, y detente: hay que corregirla antes de seguir.
 
 3. **Diff a revisar.** Si `$ARGUMENTS` trae un número de PR, usa `gh pr diff <número>`; si trae un commit o un rango, `git diff <rango>`. Sin argumentos, `git diff origin/develop...HEAD` más los cambios sin commitear (`git diff` y `git diff --staged`). Revisa solo lo que cambió y lo que eso afecta directamente.
 
@@ -26,6 +26,12 @@ Revisión de arquitectura del cambio actual (Architecture drift reduction with L
    - Rutas sin `@Public()`, `@OptionalAuth()` ni `@Roles(...)`: quedan privadas por defecto, pero el acceso debe ser una decisión explícita.
    - Casos de uso que leen la hora con `new Date()` en lugar del puerto `Clock`.
 
-5. **Reporte.** Una lista ordenada por gravedad. Para cada hallazgo: archivo:línea, qué regla de `CLAUDE.md` o qué ADR contradice, por qué importa y la corrección más pequeña. Separa lo que es una violación de lo que es una duda. Si no hay hallazgos, dilo en una línea. No propongas refactors fuera del alcance del diff.
+5. **Criterio.** Estas reglas aplican siempre:
+   - **Reporta, no juzgues.** No descartes una violación porque "ya existía", "es código legado" o "es un caso especial". Si una excepción está documentada en `CLAUDE.md`, cítala; si no lo está, es un hallazgo.
+   - **Revisa todo lo de la lista.** Cada punto del paso 4 es obligatorio, no una sugerencia.
+   - **Qué ignorar:** `*.spec.ts`, `*.e2e-spec.ts` y fixtures de prueba (salvo que dupliquen lógica de producción), `openspec/`, `docs/`, `package-lock.json` y el contenido de migraciones ya aplicadas. Sí revisa que exista una migración cuando cambia una entidad.
+   - **Sin ruido:** no comentes estilo, formato ni preferencias personales. Si no hay hallazgos, el reporte es una línea.
 
-6. **Registro.** Si el usuario lo pide, publica el reporte como comentario del PR (`gh pr comment <número> --body-file <archivo>`), con el título `Revisión de arquitectura (/arch-review, ADR-022)`. Las correcciones van en commits pequeños, y después de cada una se vuelven a correr `npm run lint:arch` y las pruebas.
+6. **Reporte.** Una lista ordenada por gravedad. Para cada hallazgo: archivo:línea, qué regla de `CLAUDE.md` o qué ADR contradice, por qué importa y la corrección más pequeña. Separa lo que es una violación de lo que es una duda. Si no hay hallazgos, dilo en una línea. No propongas refactors fuera del alcance del diff.
+
+7. **Registro.** Si el usuario lo pide, publica el reporte como comentario del PR (`gh pr comment <número> --body-file <archivo>`), con el título `Revisión de arquitectura (/arch-review, ADR-022)`. Las correcciones van en commits pequeños, y después de cada una se vuelven a correr `npm run lint:arch` y las pruebas.

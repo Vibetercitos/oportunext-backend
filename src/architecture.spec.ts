@@ -22,6 +22,24 @@ function sourceFiles(dir: string): string[] {
   });
 }
 
+/**
+ * Owner module of each table, from the `@Entity('<table>')` of its ORM models.
+ * Folders other than `modules/<module>/` (shared, migrations) are not scanned.
+ */
+function tableOwners(modulesDir: string): Map<string, string> {
+  const owners = new Map<string, string>();
+  for (const file of sourceFiles(modulesDir).filter((path) => path.endsWith('.orm.entity.ts'))) {
+    const module = relative(modulesDir, file).split('/')[0];
+    for (const match of readFileSync(file, 'utf8').matchAll(/@Entity\(\s*(?:\{\s*name:\s*)?'([a-z_]+)'/g)) {
+      owners.set(match[1], module);
+    }
+  }
+  return owners;
+}
+
+/** SQL statements that write a table: INSERT INTO, UPDATE, DELETE FROM and TRUNCATE. */
+const SQL_WRITE = /\b(?:INSERT\s+INTO|UPDATE|DELETE\s+FROM|TRUNCATE(?:\s+TABLE)?)\s+"?([a-z_]+)"?/gi;
+
 function importsOf(file: string): string[] {
   const source = readFileSync(file, 'utf8');
   return [...source.matchAll(/from\s+'([^']+)'/g)].map((match) => match[1]);
@@ -53,5 +71,26 @@ describe('Arquitectura hexagonal', () => {
   it('los archivos de dominio no usan el sufijo .entity.ts', () => {
     const misnamed = coreFiles.filter((file) => file.endsWith('.entity.ts'));
     expect(misnamed).toEqual([]);
+  });
+
+  it('el SQL de un módulo no escribe en tablas de otro módulo', () => {
+    // dependency-cruiser solo ve los import; el SQL escrito en strings lo revisa esta prueba
+    // (ADR-022). Hallazgo de /arch-review convertido en regla determinista.
+    const owners = tableOwners(modulesDir);
+    const violations = sourceFiles(modulesDir).flatMap((file) => {
+      const module = relative(modulesDir, file).split('/')[0];
+      return [...readFileSync(file, 'utf8').matchAll(SQL_WRITE)]
+        .map((match) => match[1].toLowerCase())
+        .filter((table) => owners.has(table) && owners.get(table) !== module)
+        .map(
+          (table) =>
+            `${relative(srcDir, file)} escribe en "${table}", que es de "${owners.get(table)}". ` +
+            `Corrección: usa un puerto público de "${owners.get(table)}" en application/ports/ ` +
+            `(como ExternalOpportunityCatalogPort) y deja el SQL en un adaptador de ese módulo.`,
+        );
+    });
+
+    expect(owners.size).toBeGreaterThan(10);
+    expect(violations).toEqual([]);
   });
 });
