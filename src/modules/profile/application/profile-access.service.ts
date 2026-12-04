@@ -1,10 +1,11 @@
 import { NotFoundError } from '../../../shared/domain/application-error.js';
 import {
-  type ManagerProfileView,
   type ManagerProfileSummary,
+  type ManagerProfileView,
   type OwnerProfileView,
-  ProfilePresenter,
-} from './profile-presenter.js';
+  ProfileAccessPort,
+} from './ports/profile-access.port.js';
+import type { ProfilePresenter } from './profile-presenter.js';
 import type { ProfileRepositoryPort } from './ports/profile.repository.port.js';
 
 /**
@@ -12,11 +13,13 @@ import type { ProfileRepositoryPort } from './ports/profile.repository.port.js';
  * by the caller (for example, postulaciones verifies the manager owns the
  * opportunity); this service only shapes the profile view.
  */
-export class ProfileAccessService {
+export class ProfileAccessService extends ProfileAccessPort {
   constructor(
     private readonly profiles: ProfileRepositoryPort,
     private readonly presenter: ProfilePresenter,
-  ) {}
+  ) {
+    super();
+  }
 
   async managerView(volunteerUserId: string): Promise<ManagerProfileView> {
     const profile = await this.profileFor(volunteerUserId);

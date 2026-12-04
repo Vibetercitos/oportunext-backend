@@ -1,40 +1,12 @@
+import type { AccountName, Profile } from '../domain/profile.js';
 import type {
-  AccountName,
-  Profile,
-  ProfileMissingField,
-  Skill,
-} from '../domain/profile.js';
+  ManagerProfileSummary,
+  ManagerProfileView,
+  OwnerProfileView,
+} from './ports/profile-access.port.js';
 import type { ProfileFileStoragePort } from './ports/profile-file-storage.port.js';
 
-export interface OwnerProfileView {
-  id: string | null;
-  userId: string;
-  firstName: string | null;
-  lastName: string | null;
-  documentType: string | null;
-  documentNumber: string | null;
-  birthDate: string | null;
-  department: string | null;
-  province: string | null;
-  district: string | null;
-  profilePhotoUrl: string | null;
-  bannerPhotoUrl: string | null;
-  galleryPhotoUrls: string[];
-  skills: Skill[];
-  interests: string[];
-  experience: string | null;
-  bio: string | null;
-  availability: string | null;
-  hasCv: boolean;
-  isComplete: boolean;
-  missingFields: ProfileMissingField[];
-}
-
-export type ManagerProfileView = Omit<OwnerProfileView, 'documentNumber'> & {
-  cvDownloadUrl: string | null;
-};
-
-export type ManagerProfileSummary = Omit<ManagerProfileView, 'cvDownloadUrl'>;
+export type { ManagerProfileSummary, ManagerProfileView, OwnerProfileView } from './ports/profile-access.port.js';
 
 export class ProfilePresenter {
   constructor(private readonly storage: ProfileFileStoragePort) {}

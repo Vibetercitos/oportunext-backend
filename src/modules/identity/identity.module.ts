@@ -34,6 +34,8 @@ import { CreateOrganization } from './application/use-cases/create-organization.
 import { GetCurrentSession } from './application/use-cases/get-current-session.use-case.js';
 import { RenameOwnAccount } from './application/use-cases/rename-own-account.use-case.js';
 import { AccountNames } from './application/account-names.js';
+import { AccountNamesPort } from './application/ports/account-names.port.js';
+import { OnboardingAccountPort } from './application/ports/onboarding-account.port.js';
 import { OnboardingAccount } from './application/onboarding-account.js';
 import { GetAdminOrganizationOverview, GetAdminUserOverview } from './application/use-cases/get-admin-overview.use-cases.js';
 import { GetOrganizationProfile } from './application/use-cases/get-organization-profile.use-case.js';
@@ -186,6 +188,7 @@ const adminOverview = AdminOverviewPort;
     // Application services and use cases.
     useCase(SessionIssuer, [refreshTokens, tokens, clock]),
     useCase(OnboardingAccount, [users, organizations]),
+    { provide: OnboardingAccountPort, useExisting: OnboardingAccount },
     useCase(PasswordLinkRedeemer, [
       users,
       actionTokens,
@@ -223,6 +226,7 @@ const adminOverview = AdminOverviewPort;
     useCase(Logout, [refreshTokens, tokens, clock]),
     useCase(GetCurrentSession, [users, organizations]),
     useCase(AccountNames, [users]),
+    { provide: AccountNamesPort, useExisting: AccountNames },
     useCase(RenameOwnAccount, [AccountNames, GetCurrentSession]),
     useCase(VerifyLink, [actionTokens, tokens, clock]),
     useCase(SetInitialPassword, [PasswordLinkRedeemer]),
@@ -276,6 +280,7 @@ const adminOverview = AdminOverviewPort;
       OrganizationProfilePresenter,
     ]),
   ],
-  exports: [AccountNames, OnboardingAccount],
+  // Other modules use only the public ports.
+  exports: [AccountNamesPort, OnboardingAccountPort],
 })
 export class IdentityModule {}

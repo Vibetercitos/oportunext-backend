@@ -1,12 +1,15 @@
 import type { Actor } from '../../../shared/domain/actor.js';
+import { OnboardingAccountPort } from './ports/onboarding-account.port.js';
 import type { OrganizationRepositoryPort } from './ports/organization.repository.port.js';
 import type { UserRepositoryPort } from './ports/user.repository.port.js';
 
-export class OnboardingAccount {
+export class OnboardingAccount extends OnboardingAccountPort {
   constructor(
     private readonly users: UserRepositoryPort,
     private readonly organizations: OrganizationRepositoryPort,
-  ) {}
+  ) {
+    super();
+  }
 
   async find(actor: Actor): Promise<Date | null> {
     if (actor.role === 'admin') return null;

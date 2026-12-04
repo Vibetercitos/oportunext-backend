@@ -8,7 +8,7 @@ Revisión de arquitectura del cambio actual (Architecture drift reduction with L
 
 2. **Reglas deterministas.** Corre `npm run lint:arch`. Si falla, reporta cada violación nueva con su regla y detente: hay que corregirla antes de seguir.
 
-3. **Diff a revisar.** `git diff main...HEAD` más los cambios sin commitear (`git diff` y `git diff --staged`). Revisa solo lo que cambió y lo que eso afecta directamente.
+3. **Diff a revisar.** Si `$ARGUMENTS` trae un número de PR, usa `gh pr diff <número>`; si trae un commit o un rango, `git diff <rango>`. Sin argumentos, `git diff origin/develop...HEAD` más los cambios sin commitear (`git diff` y `git diff --staged`). Revisa solo lo que cambió y lo que eso afecta directamente.
 
 4. **Revisión semántica.** Busca en el diff, con evidencia (archivo:línea):
    - Lógica de negocio fuera del dominio o de los casos de uso: reglas en controllers, adaptadores, mappers o entidades ORM.
@@ -20,5 +20,12 @@ Revisión de arquitectura del cambio actual (Architecture drift reduction with L
    - Términos del dominio en el código que no siguen el glosario (código en inglés, textos al usuario en español).
    - Cambios de entidad sin migración en `src/migrations/`.
    - Código que repite un patrón ya marcado en `.dependency-cruiser-known-violations.json` (la deriva que ya existe no debe crecer).
+   - SQL escrito en strings (`query(...)`, `createQueryBuilder` con SQL crudo) que toca tablas de otro módulo. dependency-cruiser solo ve los `import`, no el SQL. Escribir en una tabla ajena es una violación. Leerla fuera de un adaptador de consulta para listados es una duda.
+   - Reglas de negocio escondidas en el SQL de un adaptador: transiciones de estado, valores de enum con significado de negocio o condiciones que deberían estar en el dominio.
+   - El puerto de persistencia de otro módulo (`*.repository.port.ts`) usado como si fuera su puerto público.
+   - Rutas sin `@Public()`, `@OptionalAuth()` ni `@Roles(...)`: quedan privadas por defecto, pero el acceso debe ser una decisión explícita.
+   - Casos de uso que leen la hora con `new Date()` en lugar del puerto `Clock`.
 
 5. **Reporte.** Una lista ordenada por gravedad. Para cada hallazgo: archivo:línea, qué regla de `CLAUDE.md` o qué ADR contradice, por qué importa y la corrección más pequeña. Separa lo que es una violación de lo que es una duda. Si no hay hallazgos, dilo en una línea. No propongas refactors fuera del alcance del diff.
+
+6. **Registro.** Si el usuario lo pide, publica el reporte como comentario del PR (`gh pr comment <número> --body-file <archivo>`), con el título `Revisión de arquitectura (/arch-review, ADR-022)`. Las correcciones van en commits pequeños, y después de cada una se vuelven a correr `npm run lint:arch` y las pruebas.

@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
-import { AccountNames } from '../../../../identity/application/account-names.js';
+import { AccountNamesPort } from '../../../../identity/application/ports/account-names.port.js';
 import { AccountNamePort } from '../../../application/ports/account-name.port.js';
 import type { AccountName } from '../../../domain/profile.js';
 
-/** Delegates to the public names service of the identity module. */
+/** Delegates to the public names port of the identity module. */
 @Injectable()
 export class IdentityAccountName extends AccountNamePort {
-  constructor(private readonly names: AccountNames) {
+  constructor(private readonly names: AccountNamesPort) {
     super();
   }
 
