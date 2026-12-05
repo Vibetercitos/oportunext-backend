@@ -234,6 +234,12 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
       builder.andWhere('o.end_date >= :from', { from: criteria.from });
     if (criteria.to)
       builder.andWhere('o.start_date <= :to', { to: criteria.to });
+    if (criteria.deadline) {
+      builder.andWhere('o.end_date BETWEEN :deadlineFrom AND :deadlineTo', {
+        deadlineFrom: criteria.deadline.from,
+        deadlineTo: criteria.deadline.to,
+      });
+    }
     if (criteria.area) {
       const { level, code } = criteria.area;
       const length = { department: 2, province: 4, district: 6 }[level];
@@ -255,6 +261,9 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
         .andWhere(`earth_box(${FROM}, :radiusM) @> ${POINT}`)
         .andWhere(`${DISTANCE_M} <= :radiusM`, { radiusM })
         .orderBy('distance_m', 'ASC');
+    } else if (criteria.deadline) {
+      // Calendar: the deadline that comes first, first.
+      builder.orderBy('o.end_date', 'ASC');
     } else {
       // Opportunities published in oXtunity first, then the external catalog.
       builder

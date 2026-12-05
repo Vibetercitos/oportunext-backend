@@ -94,6 +94,20 @@ describe('Oportunidades externas de fuentes oficiales (e2e)', () => {
     expect(item).toMatchObject({ endDate: daysFromToday(200), deadlineEstimated: true });
   });
 
+  it('calendario: solo las que cierran en el rango, la más próxima primero', async () => {
+    await sync([
+      scholarship('late', { deadline: daysFromToday(20) }),
+      scholarship('soon', { deadline: daysFromToday(5) }),
+      scholarship('outside', { deadline: daysFromToday(60) }),
+      scholarship('rolling'),
+    ]);
+    const page = await search(`?deadlineFrom=${daysFromToday(0)}&deadlineTo=${daysFromToday(30)}`);
+    expect(page.body.items.map((item: { title: string }) => item.title)).toEqual([
+      'Beca de maestría soon',
+      'Beca de maestría late',
+    ]);
+  });
+
   it('la base exige los datos de una oportunidad externa', async () => {
     await expect(
       db.query(
