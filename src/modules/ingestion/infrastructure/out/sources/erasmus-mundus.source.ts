@@ -32,6 +32,7 @@ export function parseErasmusMundusPage(html: string): ExternalOpportunityInput[]
         ].join(' '),
         requirements: 'Grado de bachiller o equivalente al iniciar la maestría.',
         deadline: null,
+        deadlineEstimated: false,
         funding: 'full',
         destinationCountry: 'Unión Europea',
         studyLevels: ['masters'],

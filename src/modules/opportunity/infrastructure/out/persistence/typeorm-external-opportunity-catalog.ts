@@ -27,12 +27,14 @@ export class TypeOrmExternalOpportunityCatalog extends ExternalOpportunityCatalo
         const rows = (await manager.query(
           `INSERT INTO opportunities (id, origin, type, status, title, description, requirements, skills,
              modality, end_date, institution_name, official_url, funding, destination_country, study_levels,
-             eligibility, source, source_key, last_checked_at, published_at, created_at, updated_at)
+             eligibility, source, source_key, last_checked_at, published_at, created_at, updated_at,
+             deadline_estimated)
            VALUES ($1, 'external', $2, 'published', $3, $4, $5, '[]', $6, $7, $8, $9, $10, $11, $12::jsonb,
-             $13, $14, $15, $16, $16, $16, $16)
+             $13, $14, $15, $16, $16, $16, $16, $18)
            ON CONFLICT (source, source_key) WHERE source IS NOT NULL DO UPDATE SET
              type = EXCLUDED.type, title = EXCLUDED.title, description = EXCLUDED.description,
              requirements = EXCLUDED.requirements, modality = EXCLUDED.modality, end_date = EXCLUDED.end_date,
+             deadline_estimated = EXCLUDED.deadline_estimated,
              institution_name = EXCLUDED.institution_name, official_url = EXCLUDED.official_url,
              funding = EXCLUDED.funding, destination_country = EXCLUDED.destination_country,
              study_levels = EXCLUDED.study_levels, eligibility = EXCLUDED.eligibility,
@@ -61,6 +63,7 @@ export class TypeOrmExternalOpportunityCatalog extends ExternalOpportunityCatalo
             item.sourceKey,
             now,
             SOURCE_GONE_REASON,
+            item.deadlineEstimated,
           ],
         )) as { inserted: boolean }[];
         if (rows[0]?.inserted) created += 1;

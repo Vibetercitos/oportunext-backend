@@ -4,6 +4,7 @@ import type {
 } from '../../../../opportunity/application/ports/external-opportunity-catalog.port.js';
 import { OpportunitySource, type PageFetcher } from '../../../application/ports/opportunity-source.port.js';
 import { textOf } from '../http/html.js';
+import { isoDate } from './deadlines.js';
 
 const SITE = 'https://www.gob.pe';
 const CAMPAIGNS = `${SITE}/institucion/pronabec/campa%C3%B1as`;
@@ -83,6 +84,7 @@ export function parsePronabec(html: string, today: string): ExternalOpportunityI
       ].filter(Boolean).join(' '),
       requirements: null,
       deadline: null,
+      deadlineEstimated: false,
       funding: loan ? 'partial' : 'full',
       destinationCountry: abroad(campaign.title) ? null : 'Perú',
       studyLevels: levelsOf(campaign.title),
@@ -90,6 +92,26 @@ export function parsePronabec(html: string, today: string): ExternalOpportunityI
       remote: false,
     } satisfies ExternalOpportunityInput;
   });
+}
+
+const APPLICATION_PHASE =
+  /postulaci[oó]n[^:.]{0,80}:\s*del\s+(\d{1,2})\/(\d{1,2})\/(\d{4})\s+al\s+(\d{1,2})\/(\d{1,2})\/(\d{4})/gi;
+
+/**
+ * Deadline of a campaign page: the end of its application phase in the
+ * «Cronograma» ("Fase de postulación…: del 30/10/2026 al 13/11/2026"). With
+ * several phases, the next one to close; if all closed, the last one, so the
+ * call stops showing as open.
+ */
+export function pronabecDeadline(html: string, today: string): string | null {
+  const text = textOf(html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' '));
+  const schedule = text.search(/cronograma/i);
+  const scope = schedule >= 0 ? text.slice(schedule, schedule + 3000) : text;
+  const ends = [...scope.matchAll(APPLICATION_PHASE)]
+    .map((match) => isoDate(Number(match[6]), Number(match[5]), Number(match[4])))
+    .filter((date): date is string => date !== null)
+    .sort();
+  return ends.find((date) => date >= today) ?? ends.at(-1) ?? null;
 }
 
 /** Scholarship campaigns PRONABEC publishes on gob.pe. */
@@ -104,6 +126,14 @@ export class PronabecSource extends OpportunitySource {
   }
 
   async fetch(): Promise<ExternalOpportunityInput[]> {
-    return parsePronabec(await this.pages.text(CAMPAIGNS), this.today());
+    const today = this.today();
+    const items = parsePronabec(await this.pages.text(CAMPAIGNS), today);
+    const withDeadlines: ExternalOpportunityInput[] = [];
+    for (const item of items) {
+      // A campaign page that fails only loses its deadline, not the call.
+      const page = await this.pages.text(item.officialUrl).catch(() => null);
+      withDeadlines.push({ ...item, deadline: page ? pronabecDeadline(page, today) : null });
+    }
+    return withDeadlines;
   }
 }

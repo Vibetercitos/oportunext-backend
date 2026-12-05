@@ -62,6 +62,8 @@ export interface OpportunitySummaryRecord {
   destinationCountry: string | null;
   studyLevels: StudyLevel[];
   eligibility: string | null;
+  /** The deadline (`endDate`) was estimated from the previous cycle of the source. */
+  deadlineEstimated: boolean;
   place: { district: string; province: string; department: string } | null;
   point: GeoPoint | null;
   coverPublicId: string | null;
