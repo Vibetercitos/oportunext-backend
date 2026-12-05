@@ -3,7 +3,7 @@ import { UnauthorizedManagerError } from '../../domain/errors.js';
 import type { ApplicationRepositoryPort, PaginatedResult } from '../ports/application.repository.port.js';
 import type { OpportunityPort } from '../ports/opportunity.port.js';
 import type { ProfileLookupPort } from '../ports/profile-lookup.port.js';
-import type { ManagerProfileSummary } from '../../../profile/application/profile-presenter.js';
+import type { ManagerProfileSummary } from '../../../profile/application/ports/profile-access.port.js';
 import { AuditLogPort } from '../../../audit/application/ports/audit-log.port.js';
 
 export interface ApplicantView {

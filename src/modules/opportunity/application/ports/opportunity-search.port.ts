@@ -1,3 +1,4 @@
+import type { Funding, OpportunityOrigin, OpportunityType, StudyLevel } from '../../domain/opportunity-kind.js';
 import type {
   Page,
   PageQuery,
@@ -33,6 +34,15 @@ export interface SearchCriteria extends PageQuery {
   near: { point: GeoPoint; radiusKm: SearchRadiusKm } | null;
   /** Lima calendar date: published and ending today or later are visible. */
   today: string;
+  /** Kinds to include (ADR-023); empty or absent = all. */
+  types?: OpportunityType[];
+  /**
+   * Calendar of deadlines: only opportunities whose deadline (end date) falls
+   * in this range, soonest first. Null = no deadline filter.
+   */
+  deadline?: { from: string; to: string } | null;
+  /** Only one origin; absent = both. Recommendations use native only. */
+  origin?: OpportunityOrigin;
 }
 
 /** An opportunity as volunteers see it; never internal data. */
@@ -47,7 +57,18 @@ export interface OpportunitySummaryRecord {
   endDate: string | null;
   slots: number | null;
   skills: string[];
-  organization: { id: string; name: string };
+  /** Null for external opportunities, which have an institution instead. */
+  organization: { id: string; name: string } | null;
+  origin: OpportunityOrigin;
+  type: OpportunityType;
+  institutionName: string | null;
+  officialUrl: string | null;
+  funding: Funding | null;
+  destinationCountry: string | null;
+  studyLevels: StudyLevel[];
+  eligibility: string | null;
+  /** The deadline (`endDate`) was estimated from the previous cycle of the source. */
+  deadlineEstimated: boolean;
   place: { district: string; province: string; department: string } | null;
   point: GeoPoint | null;
   coverPublicId: string | null;
@@ -63,8 +84,9 @@ export interface OpportunityDetailRecord extends OpportunitySummaryRecord {
 }
 
 /**
- * Read side for volunteers. Visible = published, not past its end date and
- * of an active organization; anything else does not exist for them.
+ * Read side for volunteers. Visible = published, not past its end date and,
+ * if native, of an active organization; external ones without a deadline
+ * stay visible until their source stops publishing them.
  */
 export abstract class OpportunitySearchPort {
   abstract search(

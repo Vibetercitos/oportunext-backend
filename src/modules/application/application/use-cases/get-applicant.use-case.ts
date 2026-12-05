@@ -1,5 +1,5 @@
 import { AuditLogPort } from '../../../audit/application/ports/audit-log.port.js';
-import type { ManagerProfileSummary } from '../../../profile/application/profile-presenter.js';
+import type { ManagerProfileSummary } from '../../../profile/application/ports/profile-access.port.js';
 import { ApplicationNotFoundError, UnauthorizedManagerError } from '../../domain/errors.js';
 import type { Application } from '../../domain/application.js';
 import type { ApplicationRepositoryPort } from '../ports/application.repository.port.js';

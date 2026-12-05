@@ -1,3 +1,4 @@
+import { OPPORTUNITY_TYPES } from '../../../domain/opportunity-kind.js';
 import { z } from 'zod';
 import {
   DEFAULT_PAGE_SIZE,
@@ -105,9 +106,12 @@ export const searchQuerySchema = referenceQuerySchema.extend({
   q: z.string().max(100).optional(),
   category: listOf(OPPORTUNITY_CATEGORIES),
   modality: listOf(OPPORTUNITY_MODALITIES),
+  type: listOf(OPPORTUNITY_TYPES),
   timeSlot: listOf(TIME_SLOTS),
   from: date.optional(),
   to: date.optional(),
+  deadlineFrom: date.optional(),
+  deadlineTo: date.optional(),
   department: z
     .string()
     .regex(/^\d{2}$/)

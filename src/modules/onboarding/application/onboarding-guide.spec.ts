@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
-import { OnboardingAccount } from '../../identity/application/onboarding-account.js';
-import { ProfileCompletion } from '../../profile/application/profile-completion.js';
+import type { OnboardingAccountPort } from '../../identity/application/ports/onboarding-account.port.js';
+import type { ProfileCompletionPort } from '../../profile/application/ports/profile-completion.port.js';
 import { initialProgress, type OnboardingProgress } from '../domain/onboarding.js';
 import { OnboardingGuide } from './onboarding-guide.js';
 import type { OnboardingRepository } from './ports/onboarding.repository.port.js';
@@ -8,10 +8,9 @@ import type { OnboardingRepository } from './ports/onboarding.repository.port.js
 describe('OnboardingGuide', () => {
   it('consulta sin mutar, conserva pasos al retomar y no confirma si falla un hito', async () => {
     const now = new Date('2026-12-01T00:00:00Z');
-    const account = vi.spyOn(OnboardingAccount.prototype, 'find').mockResolvedValue(now);
-    const complete = vi.spyOn(ProfileCompletion.prototype, 'isComplete').mockResolvedValue(false);
-    const accounts = Object.create(OnboardingAccount.prototype) as OnboardingAccount;
-    const profiles = Object.create(ProfileCompletion.prototype) as ProfileCompletion;
+    const complete = vi.fn<ProfileCompletionPort['isComplete']>().mockResolvedValue(false);
+    const accounts: OnboardingAccountPort = { find: async () => now };
+    const profiles: ProfileCompletionPort = { isComplete: complete };
     let stored: OnboardingProgress | null = null;
     const repository: OnboardingRepository = {
       find: async () => stored,
@@ -35,7 +34,6 @@ describe('OnboardingGuide', () => {
       complete.mockResolvedValue(true);
       expect(await guide.act(actor, 'resume')).toMatchObject({ status: 'completed', steps: { volunteer_profile: 'completed', explore_opportunities: 'completed' } });
     } finally {
-      account.mockRestore();
       complete.mockRestore();
     }
   });

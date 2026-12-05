@@ -12,7 +12,9 @@ module.exports = {
     {
       name: 'domain-sin-frameworks',
       severity: 'error',
-      comment: 'El dominio no depende de NestJS, TypeORM, BullMQ, Redis ni de la infraestructura.',
+      comment:
+        'El dominio no depende de NestJS, TypeORM, BullMQ, Redis ni de la infraestructura. ' +
+        'Corrección: deja en domain/ solo reglas y tipos propios; lo técnico va en infrastructure/ detrás de un puerto de application/ports/.',
       from: { path: '^src/modules/[^/]+/domain/' },
       to: {
         path: [
@@ -25,7 +27,9 @@ module.exports = {
     {
       name: 'application-sin-infraestructura',
       severity: 'error',
-      comment: 'Los casos de uso definen puertos; no conocen adaptadores ni TypeORM.',
+      comment:
+        'Los casos de uso definen puertos; no conocen adaptadores ni TypeORM. ' +
+        'Corrección: declara una clase abstracta en application/ports/, impórtala en el caso de uso y cablea el adaptador en <modulo>.module.ts.',
       from: { path: '^src/modules/[^/]+/application/' },
       to: { path: ['^src/modules/[^/]+/infrastructure/', 'node_modules/(@nestjs/typeorm|typeorm)/'] },
     },
@@ -35,7 +39,9 @@ module.exports = {
       comment:
         'Otro módulo se usa por sus puertos públicos (application/ports). Excepciones documentadas: ' +
         'importar su clase de módulo de NestJS (cableado) y sus modelos ORM (claves foráneas, ' +
-        'lecturas de solo lectura y el outbox de notificaciones).',
+        'lecturas de solo lectura y el outbox de notificaciones). ' +
+        'Corrección: crea un puerto (clase abstracta) en application/ports/ del módulo dueño, haz que su servicio lo implemente, ' +
+        'expórtalo en su <modulo>.module.ts e inyecta el puerto (ejemplo: ProfileCompletionPort).',
       from: { path: '^src/modules/([^/]+)/' },
       to: {
         path: '^src/modules/',
@@ -50,13 +56,18 @@ module.exports = {
     {
       name: 'orm-ajeno-solo-en-infraestructura',
       severity: 'error',
-      comment: 'Los modelos ORM de otro módulo solo se usan desde infraestructura o el cableado del módulo.',
+      comment:
+        'Los modelos ORM de otro módulo solo se usan desde infraestructura o el cableado del módulo. ' +
+        'Corrección: mueve el uso a un adaptador en infrastructure/out/ o pide el dato por el puerto público del otro módulo.',
       from: { path: '^src/modules/([^/]+)/(domain|application)/' },
       to: { path: '\\.orm\\.entity\\.ts$', pathNot: '^src/modules/$1/' },
     },
     {
       name: 'sin-ciclos',
       severity: 'error',
+      comment:
+        'Hay un ciclo de dependencias. Corrección: el módulo que provee expone un puerto y el que consume lo inyecta; ' +
+        'ninguno importa el cableado (.module.ts) del otro en ambos sentidos.',
       from: { path: '^src/' },
       to: { circular: true },
     },

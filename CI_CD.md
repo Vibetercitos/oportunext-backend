@@ -19,6 +19,20 @@ Se ejecuta en cada push y pull request hacia `main` o `develop`.
 
 Job adicional `docker-build`: construye la imagen Docker (`Dockerfile`) para validar que el contenedor de producción compila correctamente. Se ejecuta solo si el job anterior pasa.
 
+### Control de arquitectura (ADR-022)
+
+- **Bloquean el PR** (dentro de `ci.yml`):
+  - `npm run lint:arch` (dependency-cruiser): imports entre capas y módulos. Cada mensaje incluye la corrección.
+  - `src/architecture.spec.ts` (dentro de `npm run test`): dominio sin frameworks y SQL que escribe en tablas de otro módulo.
+- **Comenta sin bloquear** (`arch-review.yml`, *Arquitectura (LLM)*): en cada PR a `develop` o `main` que toca `src/` o `test/`, Claude sigue `.claude/commands/arch-review.md` sobre el diff.
+  - Deja comentarios en las líneas con violaciones y un resumen que se actualiza en cada push.
+  - El autor corrige (con Claude Code) y el siguiente push vuelve a revisar.
+  - La action toma `.claude/` de la rama base, así que los cambios al comando rigen después de fusionarse.
+- **Requisitos de `arch-review.yml`** (una vez, admin del repo):
+  1. Instalar la [Claude GitHub App](https://github.com/apps/claude) en el repo.
+  2. Crear el secret de repositorio `CLAUDE_CODE_OAUTH_TOKEN` con el token de `claude setup-token` (suscripción de Claude, sin costo por uso).
+  - Sin el secret, el job termina en verde con un aviso.
+
 ## CD — `cd.yml`
 
 Se ejecuta en cada push a `main`. Despliega a **Railway** (proyecto `oportunext-backend`, servicio `backend`, único entorno de desarrollo compartido por el equipo).
@@ -73,6 +87,8 @@ Comandos disponibles (`package.json`):
 - **`migrationsRun` en la app está controlado por `DB_MIGRATIONS_RUN`** (por defecto `false`, pero `true` en el servicio de Railway de este proyecto — ver la nota en la sección CD). Si en algún momento se agrega una segunda instancia del backend corriendo en paralelo, hay que volver a `false` y correr las migraciones como paso explícito (único) antes del deploy, para evitar condiciones de carrera entre instancias arrancando al mismo tiempo.
 
 ## Variables y secretos necesarios
+
+**Secreto de repositorio** (*Settings → Secrets and variables → Actions*): **`CLAUDE_CODE_OAUTH_TOKEN`**, para la revisión de arquitectura con LLM (ver arriba).
 
 **Secreto de GitHub** (*Settings → Environments → development* del repo): solo **`RAILWAY_TOKEN`** — un token de proyecto generado desde el dashboard de Railway (*Project Settings → Tokens*), con acceso al proyecto `oportunext-backend`.
 

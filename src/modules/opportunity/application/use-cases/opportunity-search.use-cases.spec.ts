@@ -46,6 +46,15 @@ const SUMMARY: OpportunitySummaryRecord = {
   slots: 10,
   skills: ['Paciencia'],
   organization: { id: 'org-1', name: 'Techo Perú' },
+  origin: 'native',
+  type: 'volunteering',
+  institutionName: null,
+  officialUrl: null,
+  funding: null,
+  destinationCountry: null,
+  studyLevels: [],
+  eligibility: null,
+  deadlineEstimated: false,
   place: { district: 'Wanchaq', province: 'Cusco', department: 'Cusco' },
   point: { lat: -13.52, lng: -71.97 },
   coverPublicId: 'opp/cover',
@@ -124,10 +133,12 @@ describe('Búsqueda de convocatorias', () => {
     expect(search.criteria).toEqual({
       text: null,
       categories: [],
+      types: [],
       modalities: [],
       timeSlots: [],
       from: null,
       to: null,
+      deadline: null,
       area: null,
       includeRemote: false,
       near: null,
@@ -267,6 +278,38 @@ describe('Búsqueda de convocatorias', () => {
     await expect(
       searchOpportunities.execute(VOLUNTEER, {
         near: 'here',
+        page: 1,
+        pageSize: 20,
+      }),
+    ).rejects.toThrow(ValidationError);
+  });
+});
+
+describe('Calendario de cierres', () => {
+  it('filtra por la fecha de cierre dentro del rango pedido', async () => {
+    const { search, searchOpportunities } = setup();
+    await searchOpportunities.execute(null, {
+      type: ['scholarship'],
+      deadlineFrom: '2026-12-01',
+      deadlineTo: '2026-12-31',
+      page: 1,
+      pageSize: 50,
+    });
+    expect(search.criteria).toMatchObject({
+      types: ['scholarship'],
+      deadline: { from: '2026-12-01', to: '2026-12-31' },
+    });
+  });
+
+  it('exige las dos fechas y un rango en orden', async () => {
+    const { searchOpportunities } = setup();
+    await expect(
+      searchOpportunities.execute(null, { deadlineFrom: '2026-12-01', page: 1, pageSize: 20 }),
+    ).rejects.toThrow(ValidationError);
+    await expect(
+      searchOpportunities.execute(null, {
+        deadlineFrom: '2026-12-31',
+        deadlineTo: '2026-12-01',
         page: 1,
         pageSize: 20,
       }),

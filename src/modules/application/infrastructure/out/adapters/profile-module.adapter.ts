@@ -1,18 +1,17 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { ProfileAccessService } from '../../../../profile/application/profile-access.service.js';
-import { ProfileRepositoryPort } from '../../../../profile/application/ports/profile.repository.port.js';
+import { ProfileAccessPort } from '../../../../profile/application/ports/profile-access.port.js';
+import { ProfileCompletionPort } from '../../../../profile/application/ports/profile-completion.port.js';
 import { ProfileLookupPort } from '../../../application/ports/profile-lookup.port.js';
 
 @Injectable()
 export class ProfileModuleAdapter extends ProfileLookupPort {
   constructor(
-    @Inject(ProfileRepositoryPort) private readonly profiles: ProfileRepositoryPort,
-    @Inject(ProfileAccessService) private readonly access: ProfileAccessService,
+    @Inject(ProfileCompletionPort) private readonly completion: ProfileCompletionPort,
+    @Inject(ProfileAccessPort) private readonly access: ProfileAccessPort,
   ) { super(); }
 
-  async isProfileComplete(userId: string): Promise<boolean> {
-    const profile = await this.profiles.findByUserId(userId);
-    return profile?.isComplete ?? false;
+  isProfileComplete(userId: string): Promise<boolean> {
+    return this.completion.isComplete(userId);
   }
 
   getApplicantProfile(volunteerUserId: string) {

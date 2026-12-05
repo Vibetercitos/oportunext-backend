@@ -1,3 +1,4 @@
+import type { Funding, OpportunityOrigin, OpportunityType, StudyLevel } from '../../../domain/opportunity-kind.js';
 import { Injectable } from '@nestjs/common';
 import { Brackets, DataSource, type SelectQueryBuilder } from 'typeorm';
 import type { Page } from '../../../../../shared/application/pagination.js';
@@ -40,8 +41,17 @@ interface Row {
   latitude: string | null;
   longitude: string | null;
   published_at: Date;
-  organization_id: string;
-  organization_name: string;
+  organization_id: string | null;
+  organization_name: string | null;
+  origin: OpportunityOrigin;
+  type: OpportunityType;
+  institution_name: string | null;
+  official_url: string | null;
+  funding: Funding | null;
+  destination_country: string | null;
+  study_levels: StudyLevel[];
+  eligibility: string | null;
+  deadline_estimated: boolean;
   district_name: string | null;
   province_name: string | null;
   department_name: string | null;
@@ -70,7 +80,19 @@ function toSummary(row: Row): OpportunitySummaryRecord {
     endDate: row.end_date,
     slots: row.slots,
     skills: row.skills,
-    organization: { id: row.organization_id, name: row.organization_name },
+    organization:
+      row.organization_id && row.organization_name
+        ? { id: row.organization_id, name: row.organization_name }
+        : null,
+    origin: row.origin,
+    type: row.type,
+    institutionName: row.institution_name,
+    officialUrl: row.official_url,
+    funding: row.funding,
+    destinationCountry: row.destination_country,
+    studyLevels: row.study_levels,
+    eligibility: row.eligibility,
+    deadlineEstimated: row.deadline_estimated,
     place: row.district_name
       ? {
           district: row.district_name,
@@ -110,7 +132,7 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
     const builder = this.manager
       .getRepository(OpportunityOrmEntity)
       .createQueryBuilder('o')
-      .innerJoin('o.organization', 'org')
+      .leftJoin('o.organization', 'org')
       .leftJoin('o.district', 'd')
       .leftJoin('d.province', 'p')
       .leftJoin('p.department', 'dep')
@@ -130,6 +152,15 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
         'o.published_at AS published_at',
         'org.id AS organization_id',
         'org.name AS organization_name',
+        'o.origin AS origin',
+        'o.type AS type',
+        'o.institution_name AS institution_name',
+        'o.official_url AS official_url',
+        'o.funding AS funding',
+        'o.destination_country AS destination_country',
+        'o.study_levels AS study_levels',
+        'o.eligibility AS eligibility',
+        'o.deadline_estimated AS deadline_estimated',
         'd.name AS district_name',
         'p.name AS province_name',
         'dep.name AS department_name',
@@ -145,8 +176,12 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
         'cover_public_id',
       )
       .where(`o.status = 'published'`)
-      .andWhere('o.end_date >= :today', { today })
-      .andWhere('org.is_active = true');
+      // External ones without a deadline stay until their source drops them.
+      .andWhere(
+        `(o.end_date >= :today OR (o.origin = 'external' AND o.end_date IS NULL))`,
+        { today },
+      )
+      .andWhere(`(o.origin = 'external' OR org.is_active = true)`);
     if (from) {
       builder
         .addSelect(
@@ -165,6 +200,12 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
   ): Promise<Page<OpportunitySummaryRecord>> {
     const builder = this.visible(criteria.today, criteria.near?.point ?? null);
 
+    if (criteria.types?.length) {
+      builder.andWhere('o.type IN (:...types)', { types: criteria.types });
+    }
+    if (criteria.origin) {
+      builder.andWhere('o.origin = :origin', { origin: criteria.origin });
+    }
     if (criteria.text) {
       builder.andWhere(
         `o.search_vector @@ websearch_to_tsquery('spanish', ${NORMALIZE(':text')})`,
@@ -193,6 +234,12 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
       builder.andWhere('o.end_date >= :from', { from: criteria.from });
     if (criteria.to)
       builder.andWhere('o.start_date <= :to', { to: criteria.to });
+    if (criteria.deadline) {
+      builder.andWhere('o.end_date BETWEEN :deadlineFrom AND :deadlineTo', {
+        deadlineFrom: criteria.deadline.from,
+        deadlineTo: criteria.deadline.to,
+      });
+    }
     if (criteria.area) {
       const { level, code } = criteria.area;
       const length = { department: 2, province: 4, district: 6 }[level];
@@ -214,8 +261,14 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
         .andWhere(`earth_box(${FROM}, :radiusM) @> ${POINT}`)
         .andWhere(`${DISTANCE_M} <= :radiusM`, { radiusM })
         .orderBy('distance_m', 'ASC');
+    } else if (criteria.deadline) {
+      // Calendar: the deadline that comes first, first.
+      builder.orderBy('o.end_date', 'ASC');
     } else {
-      builder.orderBy('o.published_at', 'DESC');
+      // Opportunities published in oXtunity first, then the external catalog.
+      builder
+        .orderBy(`CASE WHEN o.origin = 'native' THEN 0 ELSE 1 END`, 'ASC')
+        .addOrderBy('o.published_at', 'DESC');
     }
     builder.addOrderBy('o.id', 'ASC');
 

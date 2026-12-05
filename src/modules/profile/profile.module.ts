@@ -9,6 +9,8 @@ import { Clock } from '../../shared/application/clock.port.js';
 import type { Env } from '../../shared/config/env.js';
 import { ValidationError } from '../../shared/domain/application-error.js';
 import { cloudinaryCredentialsFrom } from '../../shared/infrastructure/cloudinary.js';
+import { ProfileAccessPort } from './application/ports/profile-access.port.js';
+import { ProfileCompletionPort } from './application/ports/profile-completion.port.js';
 import { ProfileAccessService } from './application/profile-access.service.js';
 import { ProfileCompletion } from './application/profile-completion.js';
 import { ProfilePresenter } from './application/profile-presenter.js';
@@ -48,7 +50,7 @@ const storage = ProfileFileStoragePort;
 const clock = Clock;
 
 @Module({
-  // IdentityModule provides AccountNames; it does not depend on this module.
+  // IdentityModule provides AccountNamesPort; it does not depend on this module.
   imports: [TypeOrmModule.forFeature([ProfileOrmEntity]), IdentityModule],
   controllers: [ProfileController],
   providers: [
@@ -81,6 +83,8 @@ const clock = Clock;
     useCase(ProfilePresenter, [storage]),
     useCase(ProfileAccessService, [profiles, ProfilePresenter]),
     useCase(ProfileCompletion, [profiles]),
+    { provide: ProfileAccessPort, useExisting: ProfileAccessService },
+    { provide: ProfileCompletionPort, useExisting: ProfileCompletion },
     useCase(GetOwnProfile, [profiles, ProfilePresenter, AccountNamePort]),
     useCase(SaveOwnProfile, [profiles, ProfilePresenter, clock, AccountNamePort]),
     useCase(RequestProfileFileUpload, [storage]),
@@ -88,6 +92,7 @@ const clock = Clock;
     useCase(ConfirmProfileImage, [profiles, storage, ProfilePresenter, clock]),
     useCase(DeleteProfileImage, [profiles, ProfilePresenter, clock]),
   ],
-  exports: [profiles, ProfilePresenter, ProfileAccessService, ProfileCompletion],
+  // Other modules use only the public ports (recommendation reads profiles through the repository port).
+  exports: [profiles, ProfileAccessPort, ProfileCompletionPort],
 })
 export class ProfileModule {}

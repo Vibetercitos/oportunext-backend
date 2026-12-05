@@ -98,9 +98,12 @@ export class VolunteerOpportunityCatalog extends OpportunityCatalogPort {
       today: limaDate(this.clock.now()),
       page: 1,
       pageSize: MAX_PAGE_SIZE,
+      origin: 'native',
     };
     const present = (items: Parameters<typeof presentSummary>[1][]) =>
-      items.map((item) => presentSummary(this.storage, item));
+      items
+        .map((item) => presentSummary(this.storage, item))
+        .filter((item): item is VolunteerCatalog['items'][number] => item.organization !== null);
 
     if (!point) {
       const all = await this.search.search(base);

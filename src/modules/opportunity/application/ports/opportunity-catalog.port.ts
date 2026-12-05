@@ -3,7 +3,8 @@ import type { OpportunitySummaryView } from '../use-cases/opportunity-search.use
 export interface VolunteerCatalog {
   /** Whether distances were measured from the district in the volunteer's profile. */
   hasDistrict: boolean;
-  items: OpportunitySummaryView[];
+  /** Native opportunities only: recommendations cover what is applied to in oXtunity. */
+  items: (OpportunitySummaryView & { organization: { id: string; name: string } })[];
 }
 
 /**

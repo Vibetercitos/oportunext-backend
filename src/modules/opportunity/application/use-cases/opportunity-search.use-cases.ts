@@ -1,3 +1,4 @@
+import type { OpportunityType } from '../../domain/opportunity-kind.js';
 import type { Clock } from '../../../../shared/application/clock.port.js';
 import type { Page } from '../../../../shared/application/pagination.js';
 import type { Actor } from '../../../../shared/domain/actor.js';
@@ -36,9 +37,12 @@ export interface SearchQuery extends ReferenceQuery {
   q?: string;
   category?: OpportunityCategory[];
   modality?: OpportunityModality[];
+  type?: OpportunityType[];
   timeSlot?: TimeSlot[];
   from?: string;
   to?: string;
+  deadlineFrom?: string;
+  deadlineTo?: string;
   department?: string;
   province?: string;
   district?: string;
@@ -140,14 +144,27 @@ export class SearchOpportunities {
         { field: 'radiusKm', message: 'Must be 5, 10, 25 or 50' },
       ]);
     }
+    if (!query.deadlineFrom !== !query.deadlineTo) {
+      throw new ValidationError([
+        { field: query.deadlineFrom ? 'deadlineTo' : 'deadlineFrom', message: 'Send both deadlineFrom and deadlineTo' },
+      ]);
+    }
+    if (query.deadlineFrom && query.deadlineTo && query.deadlineFrom > query.deadlineTo) {
+      throw new ValidationError([{ field: 'deadlineTo', message: 'Must be on or after deadlineFrom' }]);
+    }
     const reference = await this.references.resolve(actor, query);
     const criteria: SearchCriteria = {
       text: query.q?.trim() || null,
       categories: query.category ?? [],
+      types: query.type ?? [],
       modalities: query.modality ?? [],
       timeSlots: query.timeSlot ?? [],
       from: query.from ?? null,
       to: query.to ?? null,
+      deadline:
+        query.deadlineFrom && query.deadlineTo
+          ? { from: query.deadlineFrom, to: query.deadlineTo }
+          : null,
       area: query.district
         ? { level: 'district', code: query.district }
         : query.province

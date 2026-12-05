@@ -13,6 +13,11 @@ export function opportunityToProps(
   row: OpportunityOrmEntity,
   images: OpportunityImageOrmEntity[],
 ): OpportunityProps {
+  // The manager's aggregate only covers native opportunities; external ones
+  // are written by the ingestion port and never loaded here.
+  if (row.organizationId === null || row.createdBy === null) {
+    throw new Error(`Opportunity ${row.id} is external and has no manager aggregate`);
+  }
   const hasLocation =
     row.districtCode !== null || row.address !== null || row.latitude !== null;
   return {
