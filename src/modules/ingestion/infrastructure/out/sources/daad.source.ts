@@ -4,6 +4,7 @@ import type {
   StudyLevel,
 } from '../../../../opportunity/application/ports/external-opportunity-catalog.port.js';
 import { OpportunitySource, type PageFetcher } from '../../../application/ports/opportunity-source.port.js';
+import { annualDateIn, nextAnnual, type SourceDeadline } from './deadlines.js';
 
 const DATA = 'https://www2.daad.de/bundles/daadstipendiendatenbanklsh/data/a/js';
 /** Country id of Peru in the DAAD scholarship database. */
@@ -22,6 +23,7 @@ interface DaadProgram {
 
 interface DaadDeadline {
   id: number;
+  general?: { en: string };
   countries: Record<string, { en: string }[]> | [];
 }
 
@@ -58,16 +60,30 @@ function typeOf(intentions: number[]): OpportunityType {
   return 'scholarship';
 }
 
-/** Earliest deadline for Peru that has not passed (dates come as DD.MM.YYYY). */
-export function nextDeadline(deadline: DaadDeadline | undefined, today: string): string | null {
-  if (!deadline || Array.isArray(deadline.countries)) return null;
-  const texts = (deadline.countries[String(DAAD_PERU)] ?? []).map((entry) => entry.en);
-  const dates = texts
+/**
+ * Next deadline for Peru (dates come as DD.MM.YYYY):
+ * 1. the earliest published one that has not passed;
+ * 2. a recurring date of the general text ("31 July of each year");
+ * 3. if every published date passed, the same date a year later, flagged as
+ *    estimated: the DAAD says deadlines are usually in the same period as the
+ *    previous year and updates them once a year.
+ */
+export function nextDeadline(deadline: DaadDeadline | undefined, today: string): SourceDeadline | null {
+  if (!deadline) return null;
+  const texts = Array.isArray(deadline.countries)
+    ? []
+    : (deadline.countries[String(DAAD_PERU)] ?? []).map((entry) => entry.en);
+  const published = texts
     .flatMap((text) => [...text.matchAll(/\b(\d{2})\.(\d{2})\.(\d{4})\b/g)])
-    .map(([, day, month, year]) => `${year}-${month}-${day}`)
-    .filter((date) => date >= today)
-    .sort();
-  return dates[0] ?? null;
+    .map(([, day, month, year]) => ({ day: Number(day), month: Number(month), date: `${year}-${month}-${day}` }))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const upcoming = published.find(({ date }) => date >= today);
+  if (upcoming) return { date: upcoming.date, estimated: false };
+  const annual = annualDateIn(deadline.general?.en ?? '', today);
+  if (annual) return { date: annual, estimated: false };
+  const last = published.at(-1);
+  const estimate = last ? nextAnnual(last.month, last.day, today) : null;
+  return estimate ? { date: estimate, estimated: true } : null;
 }
 
 const list = (items: string[]) =>
@@ -92,6 +108,7 @@ export function parseDaad(scholarships: string, deadlines: string, today: string
         studyLevels.length ? `Dirigido a ${list(studyLevels.map((level) => LEVEL_NAMES[level]))}.` : '',
         'Los montos, requisitos y fechas de postulación están en la ficha oficial del DAAD.',
       ].filter(Boolean).join(' ');
+      const deadline = nextDeadline(byProgram.get(program.sapProgid), today);
       return {
         sourceKey: String(program.sapProgid),
         type: typeOf(program.intentions),
@@ -100,7 +117,8 @@ export function parseDaad(scholarships: string, deadlines: string, today: string
         officialUrl: `${DETAIL}${program.sapProgid}`,
         summary,
         requirements: null,
-        deadline: nextDeadline(byProgram.get(program.sapProgid), today),
+        deadline: deadline?.date ?? null,
+        deadlineEstimated: deadline?.estimated ?? false,
         funding: null,
         destinationCountry: 'Alemania',
         studyLevels,

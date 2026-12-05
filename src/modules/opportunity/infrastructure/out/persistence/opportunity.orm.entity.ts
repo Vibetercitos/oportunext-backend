@@ -100,6 +100,9 @@ export class OpportunityOrmEntity {
   @Column({ type: 'varchar', length: 300, nullable: true })
   eligibility: string | null;
 
+  @Column({ name: 'deadline_estimated', type: 'boolean', default: false })
+  deadlineEstimated: boolean;
+
   @Column({ type: 'varchar', length: 40, nullable: true })
   source: string | null;
 

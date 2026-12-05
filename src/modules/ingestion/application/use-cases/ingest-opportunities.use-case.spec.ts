@@ -14,6 +14,7 @@ const item = (sourceKey: string): ExternalOpportunityInput => ({
   summary: 'Resumen',
   requirements: null,
   deadline: null,
+  deadlineEstimated: false,
   funding: 'full',
   destinationCountry: null,
   studyLevels: [],

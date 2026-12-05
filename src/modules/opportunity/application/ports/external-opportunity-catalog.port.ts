@@ -17,6 +17,8 @@ export interface ExternalOpportunityInput {
   requirements: string | null;
   /** Application deadline (YYYY-MM-DD); null when it changes every year or is not published. */
   deadline: string | null;
+  /** True when the source only published last cycle's date and this one repeats it a year later. */
+  deadlineEstimated: boolean;
   funding: Funding | null;
   destinationCountry: string | null;
   studyLevels: StudyLevel[];

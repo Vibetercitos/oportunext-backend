@@ -51,6 +51,7 @@ interface Row {
   destination_country: string | null;
   study_levels: StudyLevel[];
   eligibility: string | null;
+  deadline_estimated: boolean;
   district_name: string | null;
   province_name: string | null;
   department_name: string | null;
@@ -91,6 +92,7 @@ function toSummary(row: Row): OpportunitySummaryRecord {
     destinationCountry: row.destination_country,
     studyLevels: row.study_levels,
     eligibility: row.eligibility,
+    deadlineEstimated: row.deadline_estimated,
     place: row.district_name
       ? {
           district: row.district_name,
@@ -158,6 +160,7 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
         'o.destination_country AS destination_country',
         'o.study_levels AS study_levels',
         'o.eligibility AS eligibility',
+        'o.deadline_estimated AS deadline_estimated',
         'd.name AS district_name',
         'p.name AS province_name',
         'dep.name AS department_name',

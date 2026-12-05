@@ -13,6 +13,7 @@ const scholarship = (sourceKey: string, overrides: Partial<ExternalOpportunityIn
   summary: 'Programa para estudiar una maestría en Alemania.',
   requirements: null,
   deadline: null,
+  deadlineEstimated: false,
   funding: 'full',
   destinationCountry: 'Alemania',
   studyLevels: ['masters'],
@@ -85,6 +86,12 @@ describe('Oportunidades externas de fuentes oficiales (e2e)', () => {
   it('oculta las que ya cerraron su plazo', async () => {
     await sync([scholarship('1', { deadline: daysFromToday(-1) })]);
     expect((await search()).body.total).toBe(0);
+  });
+
+  it('expone si el cierre es estimado', async () => {
+    await sync([scholarship('est', { deadline: daysFromToday(200), deadlineEstimated: true })]);
+    const [item] = (await search()).body.items;
+    expect(item).toMatchObject({ endDate: daysFromToday(200), deadlineEstimated: true });
   });
 
   it('calendario: solo las que cierran en el rango, la más próxima primero', async () => {

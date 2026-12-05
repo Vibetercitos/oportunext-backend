@@ -54,6 +54,7 @@ const SUMMARY: OpportunitySummaryRecord = {
   destinationCountry: null,
   studyLevels: [],
   eligibility: null,
+  deadlineEstimated: false,
   place: { district: 'Wanchaq', province: 'Cusco', department: 'Cusco' },
   point: { lat: -13.52, lng: -71.97 },
   coverPublicId: 'opp/cover',
