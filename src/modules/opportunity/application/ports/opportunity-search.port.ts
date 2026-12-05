@@ -36,6 +36,11 @@ export interface SearchCriteria extends PageQuery {
   today: string;
   /** Kinds to include (ADR-023); empty or absent = all. */
   types?: OpportunityType[];
+  /**
+   * Calendar of deadlines: only opportunities whose deadline (end date) falls
+   * in this range, soonest first. Null = no deadline filter.
+   */
+  deadline?: { from: string; to: string } | null;
   /** Only one origin; absent = both. Recommendations use native only. */
   origin?: OpportunityOrigin;
 }

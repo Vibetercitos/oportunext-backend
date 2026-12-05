@@ -110,6 +110,8 @@ export const searchQuerySchema = referenceQuerySchema.extend({
   timeSlot: listOf(TIME_SLOTS),
   from: date.optional(),
   to: date.optional(),
+  deadlineFrom: date.optional(),
+  deadlineTo: date.optional(),
   department: z
     .string()
     .regex(/^\d{2}$/)
