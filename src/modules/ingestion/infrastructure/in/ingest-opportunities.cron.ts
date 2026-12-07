@@ -4,6 +4,8 @@ import { IngestOpportunities } from '../../application/use-cases/ingest-opportun
 import { PolitePageFetcher } from '../out/http/polite-page-fetcher.js';
 import { DaadSource } from '../out/sources/daad.source.js';
 import { ErasmusMundusSource } from '../out/sources/erasmus-mundus.source.js';
+import { FundacionCarolinaSource } from '../out/sources/fundacion-carolina.source.js';
+import { ProcienciaSource } from '../out/sources/prociencia.source.js';
 import { PronabecSource } from '../out/sources/pronabec.source.js';
 
 /**
@@ -15,7 +17,13 @@ async function main(): Promise<void> {
   try {
     const pages = new PolitePageFetcher();
     const ingest = new IngestOpportunities(
-      [new DaadSource(pages), new ErasmusMundusSource(pages), new PronabecSource(pages)],
+      [
+        new DaadSource(pages),
+        new ErasmusMundusSource(pages),
+        new PronabecSource(pages),
+        new FundacionCarolinaSource(pages),
+        new ProcienciaSource(pages),
+      ],
       ExternalOpportunityCatalogModule.standalone(dataSource),
     );
     const reports = await ingest.execute();

@@ -1,6 +1,6 @@
 import { PageFetcher } from '../../../application/ports/opportunity-source.port.js';
 import { nextDeadline } from './daad.source.js';
-import { annualDateIn, isoDate, nextAnnual } from './deadlines.js';
+import { annualDateIn, isoDate, nextAnnual, publishedOrNextYear, spanishDate } from './deadlines.js';
 import { PronabecSource, pronabecDeadline } from './pronabec.source.js';
 
 const TODAY = '2026-12-05';
@@ -86,5 +86,25 @@ describe('PRONABEC: cierre del cronograma', () => {
       ['1', '2026-12-20'],
       ['2', null],
     ]);
+  });
+});
+
+describe('fechas en español', () => {
+  it('reconoce los meses, también «setiembre»', () => {
+    expect(spanishDate('8', 'Octubre', '2026')).toBe('2026-10-08');
+    expect(spanishDate('3', 'setiembre', 2027)).toBe('2027-09-03');
+    expect(spanishDate('31', 'febrero', 2027)).toBeNull();
+    expect(spanishDate('1', 'brumario', 2027)).toBeNull();
+  });
+
+  it('usa la fecha publicada o, si pasó, la estima un año después', () => {
+    expect(publishedOrNextYear('2027-03-02', '2026-12-07')).toEqual({
+      date: '2027-03-02',
+      estimated: false,
+    });
+    expect(publishedOrNextYear('2026-03-02', '2026-12-07')).toEqual({
+      date: '2027-03-02',
+      estimated: true,
+    });
   });
 });
