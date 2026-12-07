@@ -11,8 +11,8 @@ const n = (value: unknown) => Number(value ?? 0);
 const rate = (numerator: number, denominator: number): CountRate => ({
   numerator, denominator, rate: denominator ? numerator / denominator : null,
 });
-const START = `($1::date AT TIME ZONE 'America/Lima')`;
-const END = `(($2::date + 1) AT TIME ZONE 'America/Lima')`;
+const START = `($1::date::timestamp AT TIME ZONE 'America/Lima')`;
+const END = `(($2::date + 1)::timestamp AT TIME ZONE 'America/Lima')`;
 const ORG = `($3::uuid IS NULL OR o.organization_id = $3::uuid)`;
 const TODAY = `(CURRENT_TIMESTAMP AT TIME ZONE 'America/Lima')::date`;
 
