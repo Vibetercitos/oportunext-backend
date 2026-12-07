@@ -31,4 +31,17 @@ describe('Onboarding transitions', () => {
     expect(act('skip_organization_review').progress.primary).toBe('omitted');
     expect(act('review_organization', true).progress).toMatchObject({ status: 'completed', primary: 'omitted' });
   });
+
+  it('keeps the guided position separate from business milestones', () => {
+    const act = run('volunteer');
+    act('tour_resume');
+    act('tour_next');
+    act('tour_next');
+    expect(act('tour_pause').progress).toMatchObject({ tourStep: 2, tourPaused: true, primary: 'pending', secondary: 'pending' });
+    expect(act('tour_next').progress.tourStep).toBe(2);
+    act('tour_resume');
+    act('tour_next');
+    expect(act('tour_finish').progress).toMatchObject({ tourStep: 3, tourPaused: true, tourFinishedAt: expect.any(Date) });
+    expect(act('tour_back').progress.tourStep).toBe(3);
+  });
 });
