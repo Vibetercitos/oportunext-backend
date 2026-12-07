@@ -44,7 +44,7 @@ import {
   type PasswordFromLinkBody,
   passwordFromLinkSchema,
   type RefreshTokenBody,
-  refreshTokenSchema,
+  optionalRefreshTokenSchema,
   type RegisterBody,
   registerSchema,
   type RenameAccountBody,
@@ -108,7 +108,7 @@ export class AuthController {
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
   async refresh(
-    @Body({ schema: refreshTokenSchema.partial() }) body: Partial<RefreshTokenBody>,
+    @Body({ schema: optionalRefreshTokenSchema }) body: Partial<RefreshTokenBody>,
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ): Promise<SessionTokens | Pick<SessionTokens, 'accessToken'>> {
@@ -129,7 +129,7 @@ export class AuthController {
   @Post('logout')
   @HttpCode(HttpStatus.NO_CONTENT)
   async signOut(
-    @Body({ schema: refreshTokenSchema.partial() }) body: Partial<RefreshTokenBody>,
+    @Body({ schema: optionalRefreshTokenSchema }) body: Partial<RefreshTokenBody>,
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ): Promise<void> {

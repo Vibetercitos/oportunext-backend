@@ -55,6 +55,6 @@ export function createTestDataSource(): DataSource {
 /** The territorial division is reference data loaded by a migration: never truncated. */
 export async function truncateIdentityTables(dataSource: DataSource) {
   await dataSource.query(
-    'TRUNCATE denuncias, notification_deliveries, notification_outbox, audit_logs, applications, opportunity_images, opportunities, geocoding_cache, account_action_tokens, refresh_tokens, profiles, users, organizations CASCADE',
+    'TRUNCATE denuncias, notification_deliveries, notification_outbox, audit_logs, applications, recommendations, opportunity_views, external_outbound_clicks, opportunity_images, opportunities, geocoding_cache, account_action_tokens, refresh_tokens, profiles, users, organizations CASCADE',
   );
 }

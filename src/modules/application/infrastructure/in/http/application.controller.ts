@@ -9,7 +9,7 @@ import { ChangeApplicationStatusUseCase } from '../../../application/use-cases/c
 import { GetApplicationCvUrlUseCase } from '../../../application/use-cases/get-application-cv-url.use-case.js';
 import { FindOwnApplicationUseCase } from '../../../application/use-cases/find-own-application.use-case.js';
 import { GetApplicantUseCase } from '../../../application/use-cases/get-applicant.use-case.js';
-import { applicationIdSchema, applicationListQuerySchema, changeStatusSchema, type ApplicationListQuery, type ChangeStatusBody } from './application.schemas.js';
+import { applicationIdSchema, applicationListQuerySchema, applySchema, changeStatusSchema, type ApplyBody, type ApplicationListQuery, type ChangeStatusBody } from './application.schemas.js';
 
 @Controller()
 export class ApplicationController {
@@ -27,8 +27,9 @@ export class ApplicationController {
   @Post('opportunities/:id/applications')
   @Roles('volunteer')
   @HttpCode(HttpStatus.CREATED)
-  async apply(@Param('id', { schema: applicationIdSchema }) opportunityId: string, @CurrentActor() actor: Actor) {
-    const application = await this.applyUseCase.execute({ opportunityId, volunteerUserId: actor.userId });
+  async apply(@Param('id', { schema: applicationIdSchema }) opportunityId: string, @CurrentActor() actor: Actor,
+    @Body({ schema: applySchema }) body: ApplyBody) {
+    const application = await this.applyUseCase.execute({ opportunityId, volunteerUserId: actor.userId, ...body });
     return { id: application.id, opportunityId: application.opportunityId, volunteerId: application.volunteerId, status: application.status, createdAt: application.createdAt };
   }
 
