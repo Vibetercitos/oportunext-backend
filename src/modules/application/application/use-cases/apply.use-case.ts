@@ -1,4 +1,6 @@
-import { Application } from '../../domain/application.js';
+import { Application, type ApplicationSource } from '../../domain/application.js';
+import { ValidationError } from '../../../../shared/domain/application-error.js';
+import type { AttributableRecommendationPort } from '../../../recommendation/application/ports/attributable-recommendation.port.js';
 import {
   ApplicationDuplicateError,
   ProfileIncompleteError,
@@ -11,6 +13,8 @@ import { OpportunityNotFoundError } from '../../domain/errors.js';
 export interface ApplyInput {
   opportunityId: string;
   volunteerUserId: string;
+  source?: ApplicationSource;
+  recommendationId?: string;
 }
 
 export class ApplyUseCase {
@@ -18,6 +22,7 @@ export class ApplyUseCase {
     private readonly applicationRepo: ApplicationRepositoryPort,
     private readonly perfilLookup: ProfileLookupPort,
     private readonly opportunities: OpportunityPort,
+    private readonly recommendations?: AttributableRecommendationPort,
   ) {}
 
   async execute(input: ApplyInput): Promise<Application> {
@@ -44,9 +49,21 @@ export class ApplyUseCase {
       throw new ApplicationDuplicateError();
     }
 
+    const source = input.source ?? 'direct';
+    if (source === 'recommendation') {
+      if (!input.recommendationId || !this.recommendations ||
+        !(await this.recommendations.wasOpenedBy(input.recommendationId, input.volunteerUserId, input.opportunityId))) {
+        throw new ValidationError([{ field: 'recommendationId', message: 'La recomendación no corresponde a esta postulación.' }]);
+      }
+    } else if (input.recommendationId) {
+      throw new ValidationError([{ field: 'recommendationId', message: 'Solo se permite con origen recommendation.' }]);
+    }
+
     const application = Application.create({
       opportunityId: input.opportunityId,
       volunteerId: input.volunteerUserId,
+      source,
+      recommendationId: input.recommendationId ?? null,
     });
 
     await this.applicationRepo.save(application);

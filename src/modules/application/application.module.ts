@@ -4,6 +4,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ProfileModule } from '../profile/profile.module.js';
 import { ApplicationCountModule } from './application-count.module.js';
 import { OpportunityModule } from '../opportunity/opportunity.module.js';
+import { RecommendationModule } from '../recommendation/recommendation.module.js';
+import { AttributableRecommendationPort } from '../recommendation/application/ports/attributable-recommendation.port.js';
 import { OpportunityPort as PublicOpportunityPort } from '../opportunity/application/ports/opportunity.port.js';
 import { OpportunityQueryPort } from '../opportunity/application/ports/opportunity.query.port.js';
 import { AuditModule } from '../audit/audit.module.js';
@@ -29,7 +31,7 @@ import { GetApplicantUseCase } from './application/use-cases/get-applicant.use-c
 import { ApplicationController } from './infrastructure/in/http/application.controller.js';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([ApplicationOrmEntity, NotificationOutboxOrmEntity]), ProfileModule, AuditModule, OpportunityModule, ApplicationCountModule],
+  imports: [TypeOrmModule.forFeature([ApplicationOrmEntity, NotificationOutboxOrmEntity]), ProfileModule, AuditModule, OpportunityModule, RecommendationModule, ApplicationCountModule],
   controllers: [ApplicationController],
   providers: [
     { provide: ApplicationRepositoryPort, useClass: TypeOrmApplicationRepository },
@@ -38,9 +40,9 @@ import { ApplicationController } from './infrastructure/in/http/application.cont
     { provide: EventEmitterPort, useClass: EventEmitterAdapter },
     {
       provide: ApplyUseCase,
-      useFactory: (repo: ApplicationRepositoryPort, profile: ProfileLookupPort, opportunities: OpportunityPort) =>
-        new ApplyUseCase(repo, profile, opportunities),
-      inject: [ApplicationRepositoryPort, ProfileLookupPort, OpportunityPort],
+      useFactory: (repo: ApplicationRepositoryPort, profile: ProfileLookupPort, opportunities: OpportunityPort, recommendations: AttributableRecommendationPort) =>
+        new ApplyUseCase(repo, profile, opportunities, recommendations),
+      inject: [ApplicationRepositoryPort, ProfileLookupPort, OpportunityPort, AttributableRecommendationPort],
     },
     {
       provide: ListOwnApplicationsUseCase,

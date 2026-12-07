@@ -11,11 +11,15 @@ export const APPLICATION_STATUSES = [
   'withdrawn',
 ] as const;
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
+export const APPLICATION_SOURCES = ['search', 'map', 'recommendation', 'organization_profile', 'direct'] as const;
+export type ApplicationSource = (typeof APPLICATION_SOURCES)[number];
 
 export interface CreateApplicationParams {
   id?: string;
   opportunityId: string;
   volunteerId: string;
+  source?: ApplicationSource;
+  recommendationId?: string | null;
   now?: Date;
 }
 
@@ -24,6 +28,8 @@ export interface ApplicationProps {
   opportunityId: string;
   volunteerId: string;
   status: ApplicationStatus;
+  source?: ApplicationSource;
+  recommendationId?: string | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -38,6 +44,8 @@ export class Application {
       opportunityId: params.opportunityId,
       volunteerId: params.volunteerId,
       status: 'submitted',
+      source: params.source ?? 'direct',
+      recommendationId: params.recommendationId ?? null,
       createdAt: now,
       updatedAt: now,
     });
@@ -62,6 +70,9 @@ export class Application {
   get status(): ApplicationStatus {
     return this.props.status;
   }
+
+  get source(): ApplicationSource { return this.props.source ?? 'direct'; }
+  get recommendationId(): string | null { return this.props.recommendationId ?? null; }
 
   get createdAt(): Date {
     return this.props.createdAt;

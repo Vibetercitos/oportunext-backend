@@ -10,7 +10,7 @@ import {
 } from 'typeorm';
 import { UserOrmEntity } from '../../../../identity/infrastructure/out/persistence/user.orm.entity.js';
 import { OpportunityOrmEntity } from '../../../../opportunity/infrastructure/out/persistence/opportunity.orm.entity.js';
-import { APPLICATION_STATUSES, type ApplicationStatus } from '../../../domain/application.js';
+import { APPLICATION_STATUSES, type ApplicationStatus, type ApplicationSource } from '../../../domain/application.js';
 
 /**
  * The relations to `opportunities` and `users` only protect integrity; this
@@ -47,6 +47,12 @@ export class ApplicationOrmEntity {
 
   @Column({ type: 'enum', enum: APPLICATION_STATUSES, enumName: 'application_status' })
   status!: ApplicationStatus;
+
+  @Column({ type: 'varchar', length: 24, default: 'direct' })
+  source!: ApplicationSource;
+
+  @Column({ name: 'recommendation_id', type: 'uuid', nullable: true })
+  recommendationId!: string | null;
 
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt!: Date;

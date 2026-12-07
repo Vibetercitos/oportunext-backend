@@ -17,6 +17,7 @@ import { AuditModule } from './modules/audit/audit.module.js';
 import { ModerationModule } from './modules/moderation/moderation.module.js';
 import { RecommendationModule } from './modules/recommendation/recommendation.module.js';
 import { OnboardingModule } from './modules/onboarding/onboarding.module.js';
+import { MetricsModule } from './modules/metrics/metrics.module.js';
 import { SharedModule } from './shared/infrastructure/shared.module.js';
 import { SecurityModule } from './shared/security/security.module.js';
 
@@ -66,6 +67,7 @@ const ext = __filename.endsWith('.ts') ? 'ts' : 'js';
     ModerationModule,
     RecommendationModule,
     OnboardingModule,
+    MetricsModule,
   ],
   controllers: [HealthController],
   providers: [
