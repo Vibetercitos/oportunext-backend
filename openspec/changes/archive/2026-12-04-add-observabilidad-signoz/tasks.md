@@ -8,7 +8,7 @@
 ## 2. Despliegue
 
 - [x] 2.1 Documentar las variables en `CI_CD.md` y `.env.example`
-- [ ] 2.2 Con la cuenta de SigNoz Cloud del equipo: configurar las variables en `backend` y `notification-worker` en Railway, y verificar que los dos servicios aparecen en SigNoz con trazas de una recomendación
+- [x] 2.2 Con la cuenta de SigNoz Cloud del equipo: configurar las variables en `backend` y `notification-worker` en Railway, y verificar que los dos servicios aparecen en SigNoz con trazas de una recomendación
 
 ## Workflow follow-up
 

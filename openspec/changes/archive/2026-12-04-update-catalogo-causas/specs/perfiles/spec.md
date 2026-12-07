@@ -9,7 +9,7 @@ El sistema SHALL permitir que el voluntario guarde habilidades sugeridas por cat
 - **WHEN** el voluntario envía habilidades de catálogo y habilidades de texto libre válidas
 - **THEN** el sistema las guarda preservando su origen
 
-#### Scenario: Guardar intereses del catálogo
+#### Scenario: Guardar intereses definidos
 - **WHEN** el voluntario envía intereses del catálogo de causas, incluido animales
 - **THEN** el sistema los guarda asociados a su perfil, sin repetidos
 
