@@ -29,7 +29,7 @@ import {
 } from './in-memory-adapters.js';
 
 export const CONSENT_VERSION = '2026-10';
-export const PASSWORD = 'contrasena-segura';
+export const PASSWORD = 'Contrasena-segura1!';
 
 class InMemoryAuditLog extends AuditLogPort {
   readonly events: AuditEventInput[] = [];

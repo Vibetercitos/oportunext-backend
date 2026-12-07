@@ -11,7 +11,7 @@ import {
   registerVolunteer,
 } from '../testing/identity-harness.js';
 
-const NEW_PASSWORD = 'nueva-contrasena-1';
+const NEW_PASSWORD = 'Nueva-contrasena-1!';
 const HOUR = 60 * 60 * 1000;
 
 let h: IdentityHarness;

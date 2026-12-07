@@ -438,12 +438,12 @@ describe('Contrato de la API de identity (e2e)', () => {
       await t
         .http()
         .post('/auth/reset-password')
-        .send({ token, password: 'nueva-contrasena-1' })
+        .send({ token, password: 'Nueva-contrasena-1!' })
         .expect(204);
       const reused = await t
         .http()
         .post('/auth/reset-password')
-        .send({ token, password: 'nueva-contrasena-2' })
+        .send({ token, password: 'Nueva-contrasena-2!' })
         .expect(400);
       expect(reused.body.code).toBe('INVALID_OR_EXPIRED_LINK');
     });

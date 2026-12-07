@@ -1,4 +1,5 @@
 import { JwtService } from '@nestjs/jwt';
+import bcrypt from 'bcryptjs';
 import { buildAccountLink } from './mail/account-links.js';
 import { BcryptPasswordHasher } from './security/bcrypt-password-hasher.js';
 import { JwtTokenService } from './security/jwt-token.service.js';
@@ -9,15 +10,25 @@ describe('BcryptPasswordHasher', () => {
   const hasher = new BcryptPasswordHasher(4);
 
   it('hash y verificación son consistentes', async () => {
-    const hash = await hasher.hash('contrasena-segura');
+    const hash = await hasher.hash('Contrasena-segura1!');
 
-    expect(hash).toMatch(/^\$2[aby]\$04\$/);
-    expect(await hasher.verify('contrasena-segura', hash)).toBe(true);
+    expect(hash).toMatch(/^v2:\$2[aby]\$04\$/);
+    expect(await hasher.verify('Contrasena-segura1!', hash)).toBe(true);
     expect(await hasher.verify('otra-contrasena', hash)).toBe(false);
   });
 
   it('sin hash compara contra uno ficticio y devuelve false', async () => {
-    expect(await hasher.verify('contrasena-segura', null)).toBe(false);
+    expect(await hasher.verify('Contrasena-segura1!', null)).toBe(false);
+  });
+
+  it('admite contraseñas Unicode largas y conserva el acceso con hashes anteriores', async () => {
+    const unicodePassword = 'Áa1!' + '👍'.repeat(60);
+    const currentHash = await hasher.hash(unicodePassword);
+    expect(await hasher.verify(unicodePassword, currentHash)).toBe(true);
+    expect(await hasher.verify(`${unicodePassword}x`, currentHash)).toBe(false);
+
+    const oldHash = await bcrypt.hash('contrasena-segura', 4);
+    expect(await hasher.verify('contrasena-segura', oldHash)).toBe(true);
   });
 });
 

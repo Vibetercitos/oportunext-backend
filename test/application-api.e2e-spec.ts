@@ -33,7 +33,7 @@ async function completeVolunteerProfile(session: Session) {
 
 async function setupActors() {
   await seedAdmin(t);
-  const admin = await login(t, 'admin@oportunext.pe', 'admin-contrasena');
+  const admin = await login(t, 'admin@oportunext.pe', 'Admin-contrasena1!');
   const organization = await createManager(t, admin, 'manager@correo.com');
   const manager = await login(t, 'manager@correo.com');
   await register(t, 'volunteer@correo.com').expect(201);

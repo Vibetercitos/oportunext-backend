@@ -16,32 +16,41 @@ describe('Política de contraseña y formato del correo', () => {
       expect((error as ValidationError).fields).toEqual([
         {
           field: 'password',
-          message: 'Password must have at least 10 characters',
+          message: 'La contraseña debe tener al menos 10 caracteres.',
         },
       ]);
     }
   });
 
-  it('Contraseña demasiado larga: cuenta bytes, no caracteres', () => {
-    // 40 characters, 80 bytes in UTF-8.
-    const accented = 'á'.repeat(40);
-    expect(() => assertPasswordPolicy(accented)).toThrow(ValidationError);
+  it('limita la longitud por caracteres, incluso con tildes o emojis', () => {
+    const accented = 'Áa1!' + 'á'.repeat(60);
+    expect(() => assertPasswordPolicy(accented)).not.toThrow();
+    expect(() => assertPasswordPolicy(`${accented}á`)).toThrow(ValidationError);
     try {
-      assertPasswordPolicy(accented);
+      assertPasswordPolicy(`${accented}á`);
     } catch (error) {
       expect((error as ValidationError).fields?.[0].message).toMatch(
-        /72 bytes/,
+        /64 caracteres/,
       );
     }
-    expect(() => assertPasswordPolicy('a'.repeat(72))).not.toThrow();
+    expect(() => assertPasswordPolicy('Aa1!' + '👍'.repeat(60))).not.toThrow();
   });
 
   it('cuenta un emoji como un solo carácter', () => {
     expect(() => assertPasswordPolicy('👍'.repeat(9))).toThrow(ValidationError);
   });
 
-  it('acepta una contraseña de 10 caracteres', () => {
-    expect(() => assertPasswordPolicy('1234567890')).not.toThrow();
+  it('exige mayúscula, minúscula, número y símbolo', () => {
+    const messageFor = (password: string) => {
+      try { assertPasswordPolicy(password); } catch (error) {
+        return (error as ValidationError).fields?.[0].message;
+      }
+    };
+    expect(messageFor('abcdefghij1!')).toMatch(/mayúscula/);
+    expect(messageFor('ABCDEFGHIJ1!')).toMatch(/minúscula/);
+    expect(messageFor('Abcdefghij!')).toMatch(/número/);
+    expect(messageFor('Abcdefghij1')).toMatch(/símbolo/);
+    expect(() => assertPasswordPolicy('Ábcdefghi1!')).not.toThrow();
   });
 
   it('Mismo correo con distinta escritura: normaliza mayúsculas y espacios', () => {
