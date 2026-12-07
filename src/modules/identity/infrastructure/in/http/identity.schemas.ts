@@ -38,6 +38,12 @@ export const loginSchema = z.object({ email, password });
 
 export const refreshTokenSchema = z.object({ refreshToken: opaqueToken });
 
+/**
+ * Refresh and logout in cookie mode: the browser sends no body at all (the
+ * token travels in the HttpOnly cookie), so a missing body counts as `{}`.
+ */
+export const optionalRefreshTokenSchema = refreshTokenSchema.partial().default({});
+
 export const verifyLinkSchema = z.object({
   token: opaqueToken,
   type: z.enum(ACCOUNT_ACTION_TYPES),

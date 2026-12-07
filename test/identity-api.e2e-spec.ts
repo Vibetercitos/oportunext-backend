@@ -233,6 +233,37 @@ describe('Contrato de la API de identity (e2e)', () => {
         .set('Cookie', secondCookie).send({}).expect(401);
     });
 
+    it('renueva y cierra la sesión sin cuerpo, como el navegador al recargar', async () => {
+      await register(t, 'recarga@correo.com');
+      const loginResponse = await t.http().post('/auth/login')
+        .set('Origin', origin).set('X-Session-Mode', cookieMode)
+        .send({ email: 'recarga@correo.com', password: PASSWORD }).expect(200);
+
+      // The frontend posts /auth/refresh and /auth/logout with no body and no
+      // Content-Type: the token travels only in the cookie.
+      const renewed = await t.http().post('/auth/refresh')
+        .set('Origin', origin).set('X-Session-Mode', cookieMode)
+        .set('Cookie', cookieOf(loginResponse)).expect(200);
+      expect(renewed.body).toEqual({ accessToken: expect.any(String) });
+
+      const cookie = cookieOf(renewed);
+      const loggedOut = await t.http().post('/auth/logout')
+        .set('Origin', origin).set('X-Session-Mode', cookieMode)
+        .set('Cookie', cookie).expect(204);
+      expect(loggedOut.headers['set-cookie'][0]).toContain('Expires=');
+      await t.http().post('/auth/refresh')
+        .set('Origin', origin).set('X-Session-Mode', cookieMode)
+        .set('Cookie', cookie).expect(401);
+    });
+
+    it('sin cookie ni cuerpo responde 401, no un error de validación', async () => {
+      await t.http().post('/auth/refresh')
+        .set('Origin', origin).set('X-Session-Mode', cookieMode).expect(401);
+      await t.http().post('/auth/logout')
+        .set('Origin', origin).set('X-Session-Mode', cookieMode).expect(204);
+      await t.http().post('/auth/refresh').expect(401);
+    });
+
     it('rechaza un origen ausente o ajeno antes de usar la cookie', async () => {
       await register(t, 'csrf@correo.com');
       const loginResponse = await t.http().post('/auth/login')
