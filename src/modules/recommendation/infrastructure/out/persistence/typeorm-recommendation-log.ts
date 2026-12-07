@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { AttributableRecommendationPort } from '../../../application/ports/attributable-recommendation.port.js';
 import { DataSource, IsNull } from 'typeorm';
 import type { Clock } from '../../../../../shared/application/clock.port.js';
 import { currentEntityManager } from '../../../../../shared/infrastructure/typeorm-transaction-manager.js';
@@ -25,6 +26,19 @@ export class TypeOrmRecommendationLog extends RecommendationLogPort {
     await currentEntityManager(this.dataSource)
       .getRepository(RecommendationLogOrmEntity)
       .insert(entries.map((entry) => ({ ...entry, createdAt })));
+  }
+}
+
+@Injectable()
+export class TypeOrmAttributableRecommendation extends AttributableRecommendationPort {
+  constructor(private readonly dataSource: DataSource) { super(); }
+  async wasOpenedBy(id: string, volunteerId: string, opportunityId: string): Promise<boolean> {
+    const rows = await currentEntityManager(this.dataSource).query(
+      `SELECT 1 FROM recommendations WHERE id = $1 AND volunteer_id = $2
+         AND opportunity_id = $3 AND clicked_at IS NOT NULL`,
+      [id, volunteerId, opportunityId],
+    ) as Array<{ '?column?': number }>;
+    return rows.length > 0;
   }
 }
 

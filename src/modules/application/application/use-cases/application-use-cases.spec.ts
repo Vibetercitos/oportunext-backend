@@ -12,6 +12,7 @@ import { ChangeApplicationStatusUseCase } from './change-application-status.use-
 import { ListApplicantsUseCase } from './list-applicants.use-case.js';
 import { GetApplicationCvUrlUseCase } from './get-application-cv-url.use-case.js';
 import { AuditLogPort, type AuditEventInput } from '../../../audit/application/ports/audit-log.port.js';
+import { AttributableRecommendationPort } from '../../../recommendation/application/ports/attributable-recommendation.port.js';
 
 const opportunity: OpportunitySnapshot = {
   id: 'opp1', organizationId: 'org1', status: 'published',
@@ -86,7 +87,25 @@ class FakeAudit extends AuditLogPort {
   async listForUser() { return { items: [], total: 0, page: 1, pageSize: 20 }; }
 }
 
+class FakeAttributableRecommendation extends AttributableRecommendationPort {
+  async wasOpenedBy(id: string, volunteerId: string, opportunityId: string): Promise<boolean> {
+    return id === 'rec1' && volunteerId === 'vol1' && opportunityId === 'opp1';
+  }
+}
+
 describe('application use cases', () => {
+  it('attributes only a clicked recommendation belonging to the applicant and opportunity', async () => {
+    const repo = new MemoryApplications();
+    const apply = new ApplyUseCase(repo, new FakeProfiles(), new FakeOpportunities(), new FakeAttributableRecommendation());
+    await expect(apply.execute({ opportunityId: 'opp1', volunteerUserId: 'vol2', source: 'recommendation', recommendationId: 'rec1' })).rejects.toThrow();
+    await expect(apply.execute({ opportunityId: 'opp1', volunteerUserId: 'vol1', source: 'recommendation', recommendationId: 'rec2' })).rejects.toThrow();
+    await expect(apply.execute({ opportunityId: 'opp1', volunteerUserId: 'vol1', source: 'direct', recommendationId: 'rec1' })).rejects.toThrow();
+    expect(repo.items).toHaveLength(0);
+    const attributed = await apply.execute({ opportunityId: 'opp1', volunteerUserId: 'vol1', source: 'recommendation', recommendationId: 'rec1' });
+    expect(attributed.source).toBe('recommendation');
+    expect(attributed.recommendationId).toBe('rec1');
+    await expect(apply.execute({ opportunityId: 'opp1', volunteerUserId: 'vol1', source: 'recommendation', recommendationId: 'rec1' })).rejects.toThrow(ApplicationDuplicateError);
+  });
   it('rejects arbitrary or inactive opportunities and incomplete profiles', async () => {
     const repo = new MemoryApplications();
     const profiles = new FakeProfiles();
