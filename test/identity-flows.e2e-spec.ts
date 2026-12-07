@@ -130,10 +130,10 @@ describe('Flujos de identity (e2e)', () => {
     await t
       .http()
       .post('/auth/reset-password')
-      .send({ token, password: 'nueva-contrasena-1' })
+      .send({ token, password: 'Nueva-contrasena-1!' })
       .expect(204);
 
-    await login(t, 'ana@correo.com', 'nueva-contrasena-1');
+    await login(t, 'ana@correo.com', 'Nueva-contrasena-1!');
     await t
       .http()
       .post('/auth/login')

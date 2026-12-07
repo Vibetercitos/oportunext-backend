@@ -19,7 +19,7 @@ beforeEach(() => {
 });
 
 const page = { page: 1, pageSize: 20 };
-const ADMIN = { email: 'admin@oportunext.pe', password: 'admin-contrasena' };
+const ADMIN = { email: 'admin@oportunext.pe', password: 'Admin-contrasena1!' };
 
 describe('Gestión de cuentas por el administrador', () => {
   it('Listar cuentas: voluntarios y gestores con rol y estado, sin administradores', async () => {
