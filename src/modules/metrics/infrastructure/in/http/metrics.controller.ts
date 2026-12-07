@@ -6,7 +6,7 @@ import { GetMetricsReport, RecordOpportunityView, RecordOutboundClick } from '..
 
 const eventSchema = z.object({ eventId: z.uuid(), visitorId: z.uuid() });
 const outboundSchema = z.object({ eventId: z.uuid() });
-const rangeSchema = z.object({ from: z.iso.date(), to: z.iso.date() });
+const rangeSchema = z.object({ from: z.iso.date(), to: z.iso.date(), opportunityId: z.uuid().optional() });
 const idSchema = z.uuid();
 
 @Controller('opportunities')
@@ -37,20 +37,6 @@ export class MetricsReportController {
   @Get('organization')
   @Roles('manager')
   manager(@CurrentActor() actor: Actor, @Query({ schema: rangeSchema }) range: z.infer<typeof rangeSchema>) {
-    return this.reports.forManager(actor, range);
-  }
-
-  @Get('admin')
-  @Roles('admin')
-  admin(@CurrentActor() actor: Actor, @Query({ schema: rangeSchema }) range: z.infer<typeof rangeSchema>) {
-    return this.reports.forAdmin(actor, range, null);
-  }
-
-  @Get('admin/organizations/:id')
-  @Roles('admin')
-  adminOrganization(@CurrentActor() actor: Actor,
-    @Param('id', { schema: idSchema }) id: string,
-    @Query({ schema: rangeSchema }) range: z.infer<typeof rangeSchema>) {
-    return this.reports.forAdmin(actor, range, id);
+    return this.reports.forManager(actor, { from: range.from, to: range.to }, range.opportunityId ?? null);
   }
 }

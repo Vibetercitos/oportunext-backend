@@ -36,9 +36,7 @@ El navegador genera un identificador aleatorio opaco con `crypto.randomUUID()` y
 
 ## API de reportes
 
-- `GET /metrics/organization?from=YYYY-MM-DD&to=YYYY-MM-DD`: solo gestor; el `orgId` sale del actor, nunca de un parámetro del cliente.
-- `GET /metrics/admin?from=YYYY-MM-DD&to=YYYY-MM-DD`: solo administrador; totales de plataforma y segmentos `native`/`external`. La interfaz obtiene la lista de organizaciones del endpoint administrativo existente y consulta cada desglose con la ruta siguiente.
-- `GET /metrics/admin/organizations/:id?from=YYYY-MM-DD&to=YYYY-MM-DD`: solo administrador; desglose de una organización.
+- `GET /metrics/organization?from=YYYY-MM-DD&to=YYYY-MM-DD[&opportunityId=UUID]`: solo gestor; el `orgId` sale del actor y el servidor verifica que la convocatoria opcional sea de su organización.
 
 Los reportes devuelven conteos, numeradores, denominadores y tasas calculadas por el servidor, además de `from`, `to`, `calculatedAt` y `availableFrom` por familia de datos. Las cifras de vistas, visitantes y atribución anteriores al despliegue se señalan como «sin medición». Los datos personales no se devuelven. Los desgloses por características de voluntarios con menos de cinco personas se suprimen; el primer diseño de «perfiles demandados» usa solo requisitos de convocatorias y no necesita ese desglose.
 

@@ -40,7 +40,7 @@ El sistema SHALL registrar los clics en el enlace oficial de una oportunidad ext
 - **THEN** el sistema rechaza el evento y no cambia los contadores
 
 ### Requirement: Reporte del gestor
-El sistema SHALL permitir que el gestor consulte métricas de su propia organización por un rango de fechas y SHALL impedirle consultar datos de otra organización.
+El sistema SHALL permitir que el gestor consulte métricas de su propia organización o de una convocatoria suya por un rango de fechas y SHALL impedirle consultar datos de otra organización.
 
 #### Scenario: Gestor autorizado
 - **WHEN** un gestor consulta sus métricas
@@ -50,16 +50,17 @@ El sistema SHALL permitir que el gestor consulte métricas de su propia organiza
 - **WHEN** un gestor intenta consultar métricas de otra organización
 - **THEN** el sistema deniega el acceso sin revelar sus datos
 
-### Requirement: Reporte del administrador
-El sistema SHALL permitir que el administrador consulte métricas globales y por organización, con oportunidades nativas y externas separadas.
+#### Scenario: Convocatoria propia
+- **WHEN** un gestor filtra el informe por una convocatoria propia
+- **THEN** recibe únicamente las métricas de esa convocatoria
 
-#### Scenario: Totales globales
-- **WHEN** el administrador consulta un rango
-- **THEN** recibe los seis grupos de RF-11 y segmentos separados para oportunidades nativas y externas
+#### Scenario: Convocatoria ajena
+- **WHEN** un gestor filtra por una convocatoria de otra organización
+- **THEN** el sistema responde que la convocatoria no existe para él
 
-#### Scenario: Oportunidades externas
-- **WHEN** el administrador consulta el segmento externo
-- **THEN** recibe vistas, visitantes únicos estimados y salidas al sitio oficial, sin tasas de postulación interna
+#### Scenario: Administrador
+- **WHEN** un administrador intenta consultar el informe de una organización
+- **THEN** el sistema deniega el acceso
 
 ### Requirement: Fórmulas y cobertura de los reportes
 El sistema SHALL aplicar las fórmulas de `design.md`, interpretar los días en `America/Lima`, devolver numerador y denominador de cada tasa, usar `null` cuando el denominador sea cero e informar desde cuándo hay medición para cada familia de eventos.
