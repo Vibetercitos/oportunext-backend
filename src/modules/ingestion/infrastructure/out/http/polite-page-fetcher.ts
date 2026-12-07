@@ -16,6 +16,7 @@ export class PolitePageFetcher extends PageFetcher {
   constructor(
     private readonly minDelayMs = 1000,
     private readonly timeoutMs = 30_000,
+    private readonly retryDelayMs = 5_000,
   ) {
     super();
   }
@@ -26,7 +27,12 @@ export class PolitePageFetcher extends PageFetcher {
     if (!isAllowed(rules, `${target.pathname}${target.search}`)) {
       throw new Error(`robots.txt no permite leer ${url}`);
     }
-    const response = await this.get(target, rules);
+    let response = await this.get(target, rules).catch(() => null);
+    if (!response || isTransient(response.status)) {
+      // A momentary failure (network, timeout, 5xx, 429) gets one more try after a pause.
+      await sleep(this.retryDelayMs);
+      response = await this.get(target, rules);
+    }
     if (!response.ok) throw new Error(`${url} respondió ${response.status}`);
     return response.text();
   }
@@ -53,5 +59,7 @@ export class PolitePageFetcher extends PageFetcher {
     });
   }
 }
+
+const isTransient = (status: number) => status >= 500 || status === 429;
 
 const EMPTY: RobotsRules = { disallow: [], allow: [], crawlDelaySeconds: null };
