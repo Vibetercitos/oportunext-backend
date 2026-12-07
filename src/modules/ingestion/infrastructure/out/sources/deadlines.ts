@@ -32,3 +32,51 @@ export function annualDateIn(text: string, today: string): string | null {
   if (!match) return null;
   return nextAnnual(MONTHS.indexOf(match[2].toLowerCase()) + 1, Number(match[1]), today);
 }
+
+const MESES = [
+  'enero',
+  'febrero',
+  'marzo',
+  'abril',
+  'mayo',
+  'junio',
+  'julio',
+  'agosto',
+  'septiembre',
+  'octubre',
+  'noviembre',
+  'diciembre',
+];
+
+/** Month number (1-12) of a Spanish month name ("setiembre" too), or 0. */
+export function spanishMonth(name: string): number {
+  const month = name.toLowerCase().replace(/^setiembre$/, 'septiembre');
+  return MESES.indexOf(month) + 1;
+}
+
+/** YYYY-MM-DD from "8", "octubre", "2026", or null if it is not a date. */
+export function spanishDate(
+  day: string,
+  month: string,
+  year: string | number,
+): string | null {
+  const number = spanishMonth(month);
+  return number ? isoDate(Number(year), number, Number(day)) : null;
+}
+
+/**
+ * The deadline a source published for its last call: as is if it has not
+ * passed; otherwise the same day a year later, marked as estimated.
+ */
+export function publishedOrNextYear(
+  date: string,
+  today: string,
+): SourceDeadline {
+  if (date >= today) return { date, estimated: false };
+  const next = nextAnnual(
+    Number(date.slice(5, 7)),
+    Number(date.slice(8, 10)),
+    today,
+  );
+  return next ? { date: next, estimated: true } : { date, estimated: false };
+}
