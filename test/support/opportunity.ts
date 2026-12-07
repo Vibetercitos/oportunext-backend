@@ -1,3 +1,4 @@
+import { limaDate } from '../../src/modules/opportunity/domain/opportunity.js';
 import { GeocodingPort } from '../../src/modules/opportunity/application/ports/geocoding.port.js';
 import { OpportunityImageStoragePort } from '../../src/modules/opportunity/application/ports/opportunity-image-storage.port.js';
 import {
@@ -61,10 +62,9 @@ export async function adminAndManager(
 }
 
 /** YYYY-MM-DD, `days` from today: the e2e runs with the real clock. */
+/** Date `days` from today in Lima, the "today" the API uses (UTC is a day ahead from 19:00). */
 export function daysFromToday(days: number): string {
-  return new Date(Date.now() + days * 24 * 60 * 60 * 1000)
-    .toISOString()
-    .slice(0, 10);
+  return limaDate(new Date(Date.now() + days * 24 * 60 * 60 * 1000));
 }
 
 /** Everything a published in-person opportunity in Cusco needs. */
