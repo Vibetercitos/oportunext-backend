@@ -2,13 +2,13 @@
 
 ## Why
 
-RF-11 de [la arquitectura](../../../../oportunext-arquitectura/docs/arquitectura.md) pide métricas de difusión, postulaciones, aceptación, perfiles demandados, abandono y efectividad del matching para gestores y administradores. Hoy existen conteos puntuales y registros de recomendaciones, pero no un módulo de reportes ni captura de vistas. El equipo decidió entregar las seis áreas juntas, con las definiciones del `design.md` de este change.
+RF-11 de [la arquitectura](../../../../oportunext-arquitectura/docs/arquitectura.md) pide métricas de difusión, postulaciones, aceptación, perfiles demandados, abandono y efectividad del matching para gestores de organización. Hoy existen conteos puntuales y registros de recomendaciones, pero no un módulo de reportes ni captura de vistas. El equipo decidió entregar las seis áreas juntas, con las definiciones del `design.md` de este change.
 
 ## What Changes
 
 - Registrar cada apertura completada del detalle de una oportunidad y cada salida hacia el sitio oficial de una oportunidad externa. La vista total cuenta cada apertura; el visitante único es una estimación por navegador con identificador aleatorio de 30 días.
 - Guardar el origen y la recomendación concreta de una postulación. Solo una postulación hecha en el recorrido directo desde esa recomendación se atribuye al matching; el backend valida dueño y convocatoria.
-- Exponer reportes agregados por rango de fechas en `America/Lima`: el gestor ve únicamente su organización y el administrador ve la plataforma y cada organización.
+- Exponer reportes agregados por rango de fechas en `America/Lima`: el gestor ve únicamente su organización y puede filtrar por una convocatoria propia.
 - Separar oportunidades nativas y externas. Las externas tienen vistas y salidas al sitio oficial, pero no postulaciones ni tasas internas.
 - Mostrar demanda declarada mediante causas y habilidades de las convocatorias nativas publicadas; llamar «tasa de retiro» al indicador de postulaciones retiradas.
 - Entregar la UI hermana en `oportunext-frontend/openspec/changes/add-metricas-rf11/`.

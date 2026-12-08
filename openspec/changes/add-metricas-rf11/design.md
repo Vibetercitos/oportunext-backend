@@ -2,7 +2,7 @@
 
 ## Decisiones de producto
 
-Las decisiones 1–19 acordadas para RF-11 son la fuente de este diseño. Primer lanzamiento: las seis áreas juntas; gestor limitado a su organización y administrador con alcance global; últimos 30 días por defecto y rango seleccionable; `America/Lima`; oportunidades externas separadas; consultas al abrir el panel; desgloses de características de voluntarios con grupos de menos de cinco personas ocultos.
+Las decisiones de RF-11 son la fuente de este diseño. Primer lanzamiento: las seis áreas juntas para el gestor, limitadas a su organización o a una convocatoria propia; últimos 30 días por defecto y rango seleccionable; `America/Lima`; consultas al abrir el panel; desgloses de características de voluntarios con grupos de menos de cinco personas ocultos.
 
 ## Fórmulas y cohortes
 
