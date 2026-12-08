@@ -11,11 +11,12 @@ describe('metrics API', () => {
   let admin: Session;
   let manager: Session;
   let volunteer: Session;
+  let organizationId: string;
 
   beforeAll(async () => { t = await createOpportunityTestApp(); });
   beforeEach(async () => {
     await t.reset();
-    ({ admin, manager } = await adminAndManager(t));
+    ({ admin, manager, organizationId } = await adminAndManager(t));
     await register(t, 'voluntaria@correo.com').expect(201);
     volunteer = await login(t, 'voluntaria@correo.com');
   });
@@ -50,6 +51,8 @@ describe('metrics API', () => {
     expect(own.body.external).toBeNull();
     await t.http().get(`/metrics/organization?${range()}`).set('Authorization', bearer(volunteer)).expect(403);
     await t.http().get(`/metrics/organization?${range()}`).set('Authorization', bearer(admin)).expect(403);
+    await t.http().get(`/metrics/admin?${range()}`).set('Authorization', bearer(admin)).expect(404);
+    await t.http().get(`/metrics/admin/organizations/${organizationId}?${range()}`).set('Authorization', bearer(admin)).expect(404);
     const scoped = await t.http().get(`/metrics/organization?${range()}&opportunityId=${id}`).set('Authorization', bearer(manager)).expect(200);
     expect(scoped.body.native.views).toBe(2);
     await t.http().get(`/metrics/organization?${range()}&opportunityId=${otherCreated.body.id}`).set('Authorization', bearer(manager)).expect(404);
