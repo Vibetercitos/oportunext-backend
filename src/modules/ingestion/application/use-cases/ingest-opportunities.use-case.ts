@@ -2,6 +2,7 @@ import type {
   ExternalOpportunityCatalogPort,
   IngestionResult,
 } from '../../../opportunity/application/ports/external-opportunity-catalog.port.js';
+import type { Clock } from '../../../../shared/application/clock.port.js';
 import type { OpportunitySource } from '../ports/opportunity-source.port.js';
 
 export type SourceReport =
@@ -16,7 +17,7 @@ export class IngestOpportunities {
   constructor(
     private readonly sources: OpportunitySource[],
     private readonly catalog: ExternalOpportunityCatalogPort,
-    private readonly now: () => Date = () => new Date(),
+    private readonly clock: Clock,
   ) {}
 
   async execute(): Promise<SourceReport[]> {
@@ -28,7 +29,7 @@ export class IngestOpportunities {
           reports.push({ source: source.key, status: 'skipped', reason: 'La fuente no devolvió oportunidades' });
           continue;
         }
-        const result = await this.catalog.sync(source.key, items, this.now());
+        const result = await this.catalog.sync(source.key, items, this.clock.now());
         reports.push({ source: source.key, status: 'synced', fetched: items.length, ...result });
       } catch (error) {
         reports.push({ source: source.key, status: 'failed', reason: error instanceof Error ? error.message : String(error) });

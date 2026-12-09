@@ -1,5 +1,9 @@
 import bcrypt from 'bcryptjs';
+import { createHash } from 'node:crypto';
 import { PasswordHasherPort } from '../../../application/ports/password-hasher.port.js';
+
+const CURRENT_PREFIX = 'v2:';
+const digest = (plain: string) => createHash('sha256').update(plain, 'utf8').digest('hex');
 
 /**
  * bcrypt through bcryptjs (pure JavaScript, no native binding to build in the
@@ -13,7 +17,7 @@ export class BcryptPasswordHasher extends PasswordHasherPort {
   }
 
   hash(plain: string): Promise<string> {
-    return bcrypt.hash(plain, this.cost);
+    return bcrypt.hash(digest(plain), this.cost).then((hash) => `${CURRENT_PREFIX}${hash}`);
   }
 
   async verify(plain: string, hash: string | null): Promise<boolean> {
@@ -23,6 +27,7 @@ export class BcryptPasswordHasher extends PasswordHasherPort {
       await bcrypt.compare(plain, await this.dummyHash);
       return false;
     }
+    if (hash.startsWith(CURRENT_PREFIX)) return bcrypt.compare(digest(plain), hash.slice(CURRENT_PREFIX.length));
     return bcrypt.compare(plain, hash);
   }
 }

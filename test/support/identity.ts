@@ -14,10 +14,10 @@ import { createTestApp } from './create-test-app.js';
 import { truncateIdentityTables } from './database.js';
 
 export const CONSENT_VERSION = '2026-10';
-export const PASSWORD = 'contrasena-segura';
+export const PASSWORD = 'Contrasena-segura1!';
 export const ADMIN = {
   email: 'admin@oportunext.pe',
-  password: 'admin-contrasena',
+  password: 'Admin-contrasena1!',
 };
 
 export interface IdentityTestApp {

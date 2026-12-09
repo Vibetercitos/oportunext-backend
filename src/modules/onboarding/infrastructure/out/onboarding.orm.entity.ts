@@ -13,4 +13,7 @@ export class OnboardingOrmEntity {
   @Column('timestamptz', { name: 'welcome_claimed_at', nullable: true }) welcomeClaimedAt: Date | null;
   @Column('timestamptz', { name: 'completed_at', nullable: true }) completedAt: Date | null;
   @Column('timestamptz', { name: 'acknowledged_at', nullable: true }) acknowledgedAt: Date | null;
+  @Column('smallint', { name: 'tour_step', default: 0 }) tourStep: number;
+  @Column('boolean', { name: 'tour_paused', default: true }) tourPaused: boolean;
+  @Column('timestamptz', { name: 'tour_finished_at', nullable: true }) tourFinishedAt: Date | null;
 }

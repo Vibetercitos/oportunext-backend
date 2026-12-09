@@ -11,9 +11,9 @@ const n = (value: unknown) => Number(value ?? 0);
 const rate = (numerator: number, denominator: number): CountRate => ({
   numerator, denominator, rate: denominator ? numerator / denominator : null,
 });
-const START = `($1::date AT TIME ZONE 'America/Lima')`;
-const END = `(($2::date + 1) AT TIME ZONE 'America/Lima')`;
-const ORG = `($3::uuid IS NULL OR o.organization_id = $3::uuid)`;
+const START = `($1::date::timestamp AT TIME ZONE 'America/Lima')`;
+const END = `(($2::date + 1)::timestamp AT TIME ZONE 'America/Lima')`;
+const ORG = `o.organization_id = $3::uuid AND ($4::uuid IS NULL OR o.id = $4::uuid)`;
 const TODAY = `(CURRENT_TIMESTAMP AT TIME ZONE 'America/Lima')::date`;
 
 @Injectable()
@@ -59,14 +59,14 @@ export class TypeOrmMetricsRepository extends MetricsPort {
     return rows.length > 0;
   }
 
-  async organizationExists(id: string): Promise<boolean> {
-    const rows = await this.db.query('SELECT 1 FROM organizations WHERE id = $1', [id]) as Row[];
+  async opportunityBelongsToOrganization(opportunityId: string, organizationId: string): Promise<boolean> {
+    const rows = await this.db.query("SELECT 1 FROM opportunities WHERE id = $1 AND organization_id = $2 AND origin = 'native'", [opportunityId, organizationId]) as Row[];
     return rows.length > 0;
   }
 
-  async report(range: DateRange, organizationId: string | null): Promise<MetricsReport> {
-    const p = [range.from, range.to, organizationId];
-    const [views, apps, causes, skills, matching, outbound, coverage] = await Promise.all([
+  async report(range: DateRange, organizationId: string, opportunityId: string | null): Promise<MetricsReport> {
+    const p = [range.from, range.to, organizationId, opportunityId];
+    const [views, apps, causes, skills, matching, coverage] = await Promise.all([
       this.db.query(`SELECT o.origin, COUNT(*)::int AS views, COUNT(DISTINCT v.visitor_key)::int AS unique_visitors
         FROM opportunity_views v JOIN opportunities o ON o.id = v.opportunity_id
         WHERE v.viewed_at >= ${START} AND v.viewed_at < ${END} AND ${ORG}
@@ -93,9 +93,6 @@ export class TypeOrmMetricsRepository extends MetricsPort {
         FROM recommendations r JOIN opportunities o ON o.id = r.opportunity_id
         LEFT JOIN applications a ON a.recommendation_id = r.id
         WHERE r.created_at >= ${START} AND r.created_at < ${END} AND o.origin = 'native' AND ${ORG}`, p) as Promise<Row[]>,
-      this.db.query(`SELECT COUNT(*)::int AS total FROM external_outbound_clicks c
-        JOIN opportunities o ON o.id = c.opportunity_id
-        WHERE c.clicked_at >= ${START} AND c.clicked_at < ${END} AND ${ORG}`, p) as Promise<Row[]>,
       this.db.query('SELECT family, started_at FROM metrics_measurement') as Promise<Row[]>,
     ]);
     const byOrigin = new Map(views.map((row) => [String(row.origin), row]));
@@ -128,11 +125,7 @@ export class TypeOrmMetricsRepository extends MetricsPort {
           acceptanceConversion: rate(attributedAcceptances, attributedApplications),
         },
       },
-      external: organizationId ? null : {
-        views: n(byOrigin.get('external')?.views),
-        uniqueVisitors: n(byOrigin.get('external')?.unique_visitors),
-        outboundClicks: n(outbound[0]?.total),
-      },
+      external: null,
     };
   }
 

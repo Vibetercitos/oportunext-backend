@@ -44,7 +44,7 @@ export interface MetricsReport {
 export abstract class MetricsPort {
   abstract recordView(input: { eventId: string; opportunityId: string; visitorId: string }): Promise<void>;
   abstract recordOutboundClick(input: { eventId: string; opportunityId: string }): Promise<void>;
-  abstract report(range: DateRange, organizationId: string | null): Promise<MetricsReport>;
-  abstract organizationExists(id: string): Promise<boolean>;
+  abstract report(range: DateRange, organizationId: string, opportunityId: string | null): Promise<MetricsReport>;
+  abstract opportunityBelongsToOrganization(opportunityId: string, organizationId: string): Promise<boolean>;
   abstract purgeOldEvents(): Promise<void>;
 }

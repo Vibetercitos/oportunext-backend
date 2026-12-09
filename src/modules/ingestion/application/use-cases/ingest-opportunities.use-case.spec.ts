@@ -2,6 +2,7 @@ import type {
   ExternalOpportunityCatalogPort,
   ExternalOpportunityInput,
 } from '../../../opportunity/application/ports/external-opportunity-catalog.port.js';
+import type { Clock } from '../../../../shared/application/clock.port.js';
 import { OpportunitySource } from '../ports/opportunity-source.port.js';
 import { IngestOpportunities } from './ingest-opportunities.use-case.js';
 
@@ -36,13 +37,14 @@ class FakeSource extends OpportunitySource {
 
 describe('IngestOpportunities', () => {
   const now = new Date('2026-12-04T05:00:00Z');
+  const clock: Clock = { now: () => now };
 
   it('syncs each source with its unique items', async () => {
     const sync = vi.fn().mockResolvedValue({ created: 1, updated: 0, retired: 0 });
     const ingest = new IngestOpportunities(
       [new FakeSource('daad', async () => [item('a'), item('a')])],
       { sync } as unknown as ExternalOpportunityCatalogPort,
-      () => now,
+      clock,
     );
     await expect(ingest.execute()).resolves.toEqual([
       { source: 'daad', status: 'synced', fetched: 1, created: 1, updated: 0, retired: 0 },
@@ -59,7 +61,7 @@ describe('IngestOpportunities', () => {
         new FakeSource('ok', async () => [item('b')]),
       ],
       { sync } as unknown as ExternalOpportunityCatalogPort,
-      () => now,
+      clock,
     );
     const reports = await ingest.execute();
     expect(reports.map((report) => report.status)).toEqual(['failed', 'skipped', 'synced']);

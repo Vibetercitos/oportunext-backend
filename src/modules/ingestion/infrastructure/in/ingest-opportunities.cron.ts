@@ -1,4 +1,5 @@
 import dataSource from '../../../../database/data-source.js';
+import { SystemClock } from '../../../../shared/infrastructure/system-clock.js';
 import { ExternalOpportunityCatalogModule } from '../../../opportunity/external-opportunity-catalog.module.js';
 import { IngestOpportunities } from '../../application/use-cases/ingest-opportunities.use-case.js';
 import { PolitePageFetcher } from '../out/http/polite-page-fetcher.js';
@@ -25,6 +26,7 @@ async function main(): Promise<void> {
         new ProcienciaSource(pages),
       ],
       ExternalOpportunityCatalogModule.standalone(dataSource),
+      new SystemClock(),
     );
     const reports = await ingest.execute();
     for (const report of reports) console.log(JSON.stringify({ event: 'ingestion', ...report }));

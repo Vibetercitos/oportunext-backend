@@ -31,6 +31,7 @@ describe('API de onboarding', () => {
     await act(account, 'review_organization').expect(403);
     const initial = await read(account).expect(200);
     expect(initial.body).toEqual({ role: 'volunteer', status: 'not_started', welcomeEligible: true,
+      tourStep: 0, tourPaused: true, tourFinished: false,
       completionPending: false, steps: { volunteer_profile: 'pending', explore_opportunities: 'pending' } });
     const db = app.app.get(DataSource);
     expect(await db.query('SELECT id FROM onboarding_progress')).toEqual([]);
@@ -53,8 +54,25 @@ describe('API de onboarding', () => {
     await act(manager, 'skip_organization_review').expect(200);
     await app.http().post('/opportunities').set('Authorization', bearer(manager)).send({ title: 'Borrador local' }).expect(201);
     expect((await act(manager, 'reconcile').expect(200)).body).toEqual({ role: 'manager', status: 'completed', welcomeEligible: false, completionPending: true,
+      tourStep: 0, tourPaused: true, tourFinished: false,
       steps: { organization_profile: 'omitted', first_opportunity: 'completed' } });
     expect((await act(other, 'start').expect(200)).body.steps.first_opportunity).toBe('pending');
     expect((await act(manager, 'acknowledge_completion').expect(200)).body.completionPending).toBe(false);
+  });
+
+  it('persiste el paso guiado entre sesiones sin completar los hitos de negocio', async () => {
+    const account = await volunteer();
+    await act(account, 'tour_resume').expect(200);
+    await act(account, 'tour_next').expect(200);
+    await act(account, 'tour_pause').expect(200);
+    expect((await read(await login(app, account.user.email)).expect(200)).body).toMatchObject({
+      tourStep: 1, tourPaused: true, tourFinished: false,
+      steps: { volunteer_profile: 'pending', explore_opportunities: 'pending' },
+    });
+    await act(account, 'tour_resume').expect(200);
+    await act(account, 'tour_next').expect(200);
+    await act(account, 'tour_next').expect(200);
+    await act(account, 'tour_finish').expect(200);
+    expect((await read(account).expect(200)).body).toMatchObject({ tourStep: 3, tourFinished: true });
   });
 });

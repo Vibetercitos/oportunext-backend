@@ -12,8 +12,7 @@ import { ACCOUNT_ACTION_TYPES } from '../../../domain/account-action-token.js';
  */
 
 const email = z.string().max(254);
-// Generous upper bound so a huge body never reaches bcrypt; the policy (72
-// bytes) is checked by the domain.
+// Generous request bound; the 10–64 visible-character policy is checked by the domain.
 const password = z.string().max(1024);
 const opaqueToken = z.string().min(1).max(200);
 // Shape only: the length rule (2..80 after trimming) lives in PersonName.

@@ -1,6 +1,7 @@
 export const ONBOARDING_ACTIONS = [
   'claim_welcome', 'start', 'resume', 'dismiss', 'reconcile', 'explore',
   'review_organization', 'skip_organization_review', 'acknowledge_completion',
+  'tour_resume', 'tour_pause', 'tour_next', 'tour_back', 'tour_finish',
 ] as const;
 export type OnboardingAction = typeof ONBOARDING_ACTIONS[number];
 export type OnboardingScope = { userId: string } & (
@@ -14,11 +15,15 @@ export interface OnboardingProgress {
   welcomeClaimedAt: Date | null;
   completedAt: Date | null;
   acknowledgedAt: Date | null;
+  tourStep: number;
+  tourPaused: boolean;
+  tourFinishedAt: Date | null;
 }
 
 export function initialProgress(): OnboardingProgress {
   return { status: 'not_started', primary: 'pending', secondary: 'pending',
-    welcomeClaimedAt: null, completedAt: null, acknowledgedAt: null };
+    welcomeClaimedAt: null, completedAt: null, acknowledgedAt: null,
+    tourStep: 0, tourPaused: true, tourFinishedAt: null };
 }
 
 export function allowedAction(role: OnboardingScope['role'], action: OnboardingAction): boolean {
@@ -40,6 +45,18 @@ export function transition(
     const welcomeGranted = welcomeEligible(progress, input.welcomeEnabled);
     if (welcomeGranted) progress.welcomeClaimedAt = input.now;
     return { progress, welcomeGranted };
+  }
+  if (action.startsWith('tour_')) {
+    if (progress.tourFinishedAt) return { progress };
+    if (action === 'tour_resume') progress.tourPaused = false;
+    if (action === 'tour_pause') progress.tourPaused = true;
+    if (action === 'tour_next' && !progress.tourPaused) progress.tourStep = Math.min(3, progress.tourStep + 1);
+    if (action === 'tour_back' && !progress.tourPaused) progress.tourStep = Math.max(0, progress.tourStep - 1);
+    if (action === 'tour_finish' && !progress.tourPaused && progress.tourStep === 3) {
+      progress.tourFinishedAt = input.now;
+      progress.tourPaused = true;
+    }
+    return { progress };
   }
   if (!allowedAction(role, action)) return { progress };
   if (progress.status === 'completed') {

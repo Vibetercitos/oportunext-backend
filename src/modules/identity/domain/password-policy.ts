@@ -1,10 +1,8 @@
 import { ValidationError } from '../../../shared/domain/application-error.js';
 
 export const PASSWORD_MIN_LENGTH = 10;
-/** bcrypt ignores everything after 72 bytes. */
-export const PASSWORD_MAX_BYTES = 72;
+export const PASSWORD_MAX_LENGTH = 64;
 
-const encoder = new TextEncoder();
 const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 
 /** Counts characters as the user sees them (an emoji or "á" is one). */
@@ -23,16 +21,25 @@ export function assertPasswordPolicy(
     throw new ValidationError([
       {
         field,
-        message: `Password must have at least ${PASSWORD_MIN_LENGTH} characters`,
+        message: `La contraseña debe tener al menos ${PASSWORD_MIN_LENGTH} caracteres.`,
       },
     ]);
   }
-  if (encoder.encode(password).length > PASSWORD_MAX_BYTES) {
+  if (characterCount(password) > PASSWORD_MAX_LENGTH) {
     throw new ValidationError([
       {
         field,
-        message: `Password must have at most ${PASSWORD_MAX_BYTES} bytes`,
+        message: `La contraseña debe tener como máximo ${PASSWORD_MAX_LENGTH} caracteres.`,
       },
     ]);
+  }
+  const requirements: Array<[RegExp, string]> = [
+    [/\p{Lu}/u, 'Incluye al menos una letra mayúscula.'],
+    [/\p{Ll}/u, 'Incluye al menos una letra minúscula.'],
+    [/\p{Nd}/u, 'Incluye al menos un número.'],
+    [/[^\p{L}\p{N}\s]/u, 'Incluye al menos un símbolo, como !, @ o #.'],
+  ];
+  for (const [pattern, message] of requirements) {
+    if (!pattern.test(password)) throw new ValidationError([{ field, message }]);
   }
 }

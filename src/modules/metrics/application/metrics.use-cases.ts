@@ -36,16 +36,12 @@ export class RecordOutboundClick {
 export class GetMetricsReport {
   constructor(private readonly metrics: MetricsPort) {}
 
-  async forManager(actor: Actor, range: DateRange): Promise<MetricsReport> {
+  async forManager(actor: Actor, range: DateRange, opportunityId: string | null = null): Promise<MetricsReport> {
     if (actor.role !== 'manager' || !actor.orgId) throw new ForbiddenError();
     validateMetricsRange(range);
-    return this.metrics.report(range, actor.orgId);
-  }
-
-  async forAdmin(actor: Actor, range: DateRange, organizationId: string | null): Promise<MetricsReport> {
-    if (actor.role !== 'admin') throw new ForbiddenError();
-    validateMetricsRange(range);
-    if (organizationId && !(await this.metrics.organizationExists(organizationId))) throw new NotFoundError('Organization');
-    return this.metrics.report(range, organizationId);
+    if (opportunityId && !(await this.metrics.opportunityBelongsToOrganization(opportunityId, actor.orgId))) {
+      throw new NotFoundError('Opportunity');
+    }
+    return this.metrics.report(range, actor.orgId, opportunityId);
   }
 }

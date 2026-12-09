@@ -11,6 +11,7 @@ import type { OnboardingRepository } from './ports/onboarding.repository.port.js
 function present(role: OnboardingScope['role'], progress: OnboardingProgress, enabled: boolean) {
   return {
     role, status: progress.status, welcomeEligible: welcomeEligible(progress, enabled),
+    tourStep: progress.tourStep, tourPaused: progress.tourPaused, tourFinished: progress.tourFinishedAt !== null,
     completionPending: progress.status === 'completed' && progress.acknowledgedAt === null,
     steps: role === 'volunteer'
       ? { volunteer_profile: progress.primary, explore_opportunities: progress.secondary }
