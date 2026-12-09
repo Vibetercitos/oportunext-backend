@@ -13,9 +13,11 @@ export const SEMANTIC_CANDIDATES = 30;
 
 /**
  * Minimum cosine similarity for a semantic candidate. E5 scores sit close
- * together, so it was calibrated with `npm run eval:search`, not guessed.
+ * together, so it was calibrated with `npm run eval:search` (9/12/2026): from
+ * 0.78 to 0.82 MRR@10 stays at 0.960 while the results per search drop from
+ * 9.9 to 7.6; at 0.84 it falls to 0.900.
  */
-export const SEMANTIC_MIN_SIMILARITY = 0.8;
+export const SEMANTIC_MIN_SIMILARITY = 0.82;
 
 /** The search answers by words alone if the query vector takes longer. */
 export const QUERY_EMBEDDING_TIMEOUT_MS = 1500;
