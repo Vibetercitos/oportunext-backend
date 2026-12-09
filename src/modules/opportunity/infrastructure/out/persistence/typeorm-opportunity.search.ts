@@ -15,6 +15,9 @@ import type {
   OpportunityModality,
   TimeSlot,
 } from '../../../domain/opportunity.js';
+import { reciprocalRankFusion } from '../../../domain/semantic-search.js';
+import { OpportunityEmbeddingOrmEntity } from '../embedding/opportunity-embedding.orm.entity.js';
+import { toVectorLiteral } from '../embedding/pgvector.js';
 import {
   OpportunityImageOrmEntity,
   OpportunityOrmEntity,
@@ -198,6 +201,94 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
   async search(
     criteria: SearchCriteria,
   ): Promise<Page<OpportunitySummaryRecord>> {
+    const builder = this.filtered(criteria);
+    if (criteria.text) return this.searchText(criteria, criteria.text, builder);
+
+    this.orderBy(builder, criteria);
+    const total = await builder.clone().orderBy().getCount();
+    const rows = await builder
+      .offset((criteria.page - 1) * criteria.pageSize)
+      .limit(criteria.pageSize)
+      .getRawMany<Row>();
+    return this.page(criteria, rows.map(toSummary), total);
+  }
+
+  /**
+   * With text: the full-text ranking (`ts_rank_cd`) fused by RRF with the
+   * nearest in meaning, when the query brings a vector. "Cerca de mí" and the
+   * calendar keep their order; the fusion only decides which ones enter.
+   */
+  private async searchText(
+    criteria: SearchCriteria,
+    text: string,
+    builder: SelectQueryBuilder<OpportunityOrmEntity>,
+  ): Promise<Page<OpportunitySummaryRecord>> {
+    const query = `websearch_to_tsquery('spanish', ${NORMALIZE(':text')})`;
+    const byWords = await builder
+      .clone()
+      .select('o.id', 'id')
+      .addSelect(`ts_rank_cd(o.search_vector, ${query})`, 'fts_rank')
+      .andWhere(`o.search_vector @@ ${query}`, { text })
+      .orderBy('fts_rank', 'DESC')
+      .addOrderBy('o.id', 'ASC')
+      .getRawMany<{ id: string }>();
+    const rankings = [byWords.map((row) => row.id)];
+
+    const { semantic } = criteria;
+    if (semantic) {
+      const distance = 'e.embedding <=> CAST(:queryVector AS vector)';
+      const byMeaning = await builder
+        .clone()
+        .select('o.id', 'id')
+        .innerJoin(
+          OpportunityEmbeddingOrmEntity,
+          'e',
+          'e.opportunity_id = o.id AND e.model_version = :modelVersion',
+          { modelVersion: semantic.modelVersion },
+        )
+        .addSelect(distance, 'semantic_distance')
+        .andWhere(`1 - (${distance}) >= :minSimilarity`, {
+          queryVector: toVectorLiteral(semantic.vector),
+          minSimilarity: semantic.minSimilarity,
+        })
+        .orderBy('semantic_distance', 'ASC')
+        .addOrderBy('o.id', 'ASC')
+        .limit(semantic.candidates)
+        .getRawMany<{ id: string }>();
+      rankings.push(byMeaning.map((row) => row.id));
+    }
+
+    const fused = reciprocalRankFusion(rankings);
+    if (fused.length === 0) return this.page(criteria, [], 0);
+    const offset = (criteria.page - 1) * criteria.pageSize;
+
+    if (criteria.near || criteria.deadline) {
+      builder.andWhere('o.id IN (:...fusedIds)', { fusedIds: fused });
+      this.orderBy(builder, criteria);
+      const rows = await builder
+        .offset(offset)
+        .limit(criteria.pageSize)
+        .getRawMany<Row>();
+      return this.page(criteria, rows.map(toSummary), fused.length);
+    }
+
+    const pageIds = fused.slice(offset, offset + criteria.pageSize);
+    if (pageIds.length === 0) return this.page(criteria, [], fused.length);
+    const rows = await builder
+      .andWhere('o.id IN (:...pageIds)', { pageIds })
+      .getRawMany<Row>();
+    const byId = new Map(rows.map((row) => [row.id, row]));
+    const items = pageIds
+      .map((id) => byId.get(id))
+      .filter((row): row is Row => row !== undefined)
+      .map(toSummary);
+    return this.page(criteria, items, fused.length);
+  }
+
+  /** Visible opportunities that pass every filter but the text, unordered. */
+  private filtered(
+    criteria: SearchCriteria,
+  ): SelectQueryBuilder<OpportunityOrmEntity> {
     const builder = this.visible(criteria.today, criteria.near?.point ?? null);
 
     if (criteria.types?.length) {
@@ -205,12 +296,6 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
     }
     if (criteria.origin) {
       builder.andWhere('o.origin = :origin', { origin: criteria.origin });
-    }
-    if (criteria.text) {
-      builder.andWhere(
-        `o.search_vector @@ websearch_to_tsquery('spanish', ${NORMALIZE(':text')})`,
-        { text: criteria.text },
-      );
     }
     if (criteria.categories.length) {
       builder.andWhere('o.category IN (:...categories)', {
@@ -259,8 +344,18 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
         .andWhere('o.latitude IS NOT NULL AND o.longitude IS NOT NULL')
         // The box contains the circle and uses the GiST index; the distance trims it.
         .andWhere(`earth_box(${FROM}, :radiusM) @> ${POINT}`)
-        .andWhere(`${DISTANCE_M} <= :radiusM`, { radiusM })
-        .orderBy('distance_m', 'ASC');
+        .andWhere(`${DISTANCE_M} <= :radiusM`, { radiusM });
+    }
+    return builder;
+  }
+
+  /** Order without text: distance, deadline, or native first and newest first. */
+  private orderBy(
+    builder: SelectQueryBuilder<OpportunityOrmEntity>,
+    criteria: SearchCriteria,
+  ): void {
+    if (criteria.near) {
+      builder.orderBy('distance_m', 'ASC');
     } else if (criteria.deadline) {
       // Calendar: the deadline that comes first, first.
       builder.orderBy('o.end_date', 'ASC');
@@ -271,18 +366,14 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
         .addOrderBy('o.published_at', 'DESC');
     }
     builder.addOrderBy('o.id', 'ASC');
+  }
 
-    const total = await builder.clone().orderBy().getCount();
-    const rows = await builder
-      .offset((criteria.page - 1) * criteria.pageSize)
-      .limit(criteria.pageSize)
-      .getRawMany<Row>();
-    return {
-      items: rows.map(toSummary),
-      total,
-      page: criteria.page,
-      pageSize: criteria.pageSize,
-    };
+  private page(
+    criteria: SearchCriteria,
+    items: OpportunitySummaryRecord[],
+    total: number,
+  ): Page<OpportunitySummaryRecord> {
+    return { items, total, page: criteria.page, pageSize: criteria.pageSize };
   }
 
   async findVisible(

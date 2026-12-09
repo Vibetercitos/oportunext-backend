@@ -93,6 +93,16 @@ export const envSchema = z
     GEOCODING_USER_AGENT: optionalNonEmpty,
     GEOCODING_BASE_URL: z.url().default('https://nominatim.openstreetmap.org'),
 
+    /**
+     * Semantic search: `transformers` loads multilingual-e5-small in the API
+     * (~450 MB of RAM); `disabled` searches by words alone.
+     */
+    EMBEDDINGS_PROVIDER: z.enum(['transformers', 'disabled']).default('disabled'),
+    /** Where the model is cached; the Docker image bakes it in /app/models. */
+    EMBEDDINGS_CACHE_DIR: optionalNonEmpty,
+    /** Minutes between runs of the job that computes the vectors. */
+    EMBEDDINGS_REFRESH_MINUTES: positiveInt(10),
+
     /** Images and CVs on Cloudinary (ADR-017); without them uploads answer 503. */
     CLOUDINARY_CLOUD_NAME: optionalNonEmpty,
     CLOUDINARY_API_KEY: optionalNonEmpty,

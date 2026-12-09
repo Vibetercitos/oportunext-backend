@@ -1,4 +1,5 @@
 import { limaDate } from '../../src/modules/opportunity/domain/opportunity.js';
+import { EmbeddingPort } from '../../src/modules/opportunity/application/ports/embedding.port.js';
 import { GeocodingPort } from '../../src/modules/opportunity/application/ports/geocoding.port.js';
 import { OpportunityImageStoragePort } from '../../src/modules/opportunity/application/ports/opportunity-image-storage.port.js';
 import {
@@ -27,18 +28,22 @@ export interface OpportunityTestApp extends IdentityTestApp {
  * calls external services.
  */
 export async function createOpportunityTestApp(
-  options: { clock?: FixedClock } = {},
+  options: { clock?: FixedClock; embedder?: EmbeddingPort } = {},
 ): Promise<OpportunityTestApp> {
   const geocoder = new FakeGeocoder();
   const storage = new FakeImageStorage();
   const t = await createIdentityTestApp({
     clock: options.clock,
-    override: (builder) =>
-      builder
+    override: (builder) => {
+      const overridden = builder
         .overrideProvider(GeocodingPort)
         .useValue(geocoder)
         .overrideProvider(OpportunityImageStoragePort)
-        .useValue(storage),
+        .useValue(storage);
+      return options.embedder
+        ? overridden.overrideProvider(EmbeddingPort).useValue(options.embedder)
+        : overridden;
+    },
   });
   return { ...t, geocoder, storage };
 }

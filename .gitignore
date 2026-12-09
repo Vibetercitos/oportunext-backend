@@ -31,3 +31,6 @@ Thumbs.db
 
 # Docker
 docker-compose.override.yml
+
+# Embedding model downloaded by Transformers.js (busqueda semantica)
+.cache/
