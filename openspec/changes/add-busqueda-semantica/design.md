@@ -70,7 +70,10 @@ resultado = fts ∪ sem, ordenado por score DESC, id; paginado; total = |fts ∪
 
 - **Corte semántico:** solo entran las 30 más cercanas **y** con similitud ≥ `SEMANTIC_MIN_SIMILARITY` (0,82). Sin corte, toda búsqueda devolvería todo el catálogo. Las puntuaciones de E5 quedan muy juntas (0,83–0,84 en la prueba técnica), así que el umbral se calibra con el conjunto de evaluación y no se adivina.
 - **"Cerca de mí"** sigue ordenando por distancia, y el **calendario**, por fecha de cierre. En ambos casos la fusión solo decide **qué** convocatorias entran.
-- **Sin vector de consulta** (el modelo no cargó, o hubo un timeout en la opción B): solo full-text, ahora ordenado por `ts_rank_cd`. Se registra en OpenTelemetry.
+- **Sin vector de consulta** (el modelo no cargó, la cola de inferencias está llena o se pasó el tiempo límite de 1,5 s): solo full-text, ordenado por `ts_rank_cd`. Si falla el SQL semántico, pasa lo mismo. Los fallos de carga del modelo y del SQL se registran en el log; los timeouts no, porque el caso de uso es TypeScript puro.
+- **Protección del API:** una inferencia a la vez con una cola de 4; más allá, se rechaza al momento y se busca por palabras. Hay una caché de los últimos 256 vectores de consulta (al paginar se repite la misma consulta). Si el modelo no carga, no se reintenta durante 5 minutos.
+- **Costo acotado:** full-text aporta como máximo 500 candidatos (`FULL_TEXT_CANDIDATES`), así que el `total` de una búsqueda con texto queda acotado.
+- **Modelo fijado:** revisión `761b726` de `Xenova/multilingual-e5-small`, que forma parte de `modelVersion`. La imagen no descarga modelos en runtime (`EMBEDDINGS_ALLOW_REMOTE=false`).
 - El puerto no cambia de firma: `SearchCriteria` suma `queryEmbedding: number[] | null`, que llena el caso de uso con el `EmbeddingPort`. El adaptador SQL no conoce el modelo.
 
 ### 5. Evaluación (MRR@10)
@@ -87,6 +90,7 @@ resultado = fts ∪ sem, ordenado por score DESC, id; paginado; total = |fts ∪
   Imprime la tabla comparativa, que es la evidencia de la métrica.
 - `MIN_MRR_AT_10` se fija con el valor medido, redondeado hacia abajo a 0,05, como en `matching-eval`. Corre en CI con el modelo en caché (`actions/cache` de `~/.cache/huggingface`). No entra en `verify.sh`, que no debe depender de la red.
 - Las etiquetas las escribe una persona y **el equipo debe revisarlas** (misma advertencia que en `matching-eval`).
+- **Sesgo conocido:** el umbral se calibró con las mismas 40 búsquedas que validan el mínimo, así que el MRR reportado es optimista. Para una medición independiente, hay que sumar un conjunto de validación aparte.
 
 **Resultado (9/12/2026, `multilingual-e5-small-q8`, 58 convocatorias y 40 búsquedas):**
 
