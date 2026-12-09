@@ -1,13 +1,27 @@
+import { Logger } from '@nestjs/common';
+import { DataSource } from 'typeorm';
+import { vi } from 'vitest';
 import { RefreshOpportunityEmbeddings } from '../src/modules/opportunity/application/use-cases/refresh-opportunity-embeddings.use-case.js';
 import { ConceptEmbedder } from './support/concept-embedder.js';
 import { login, register, type Session } from './support/identity.js';
+import { EmbeddingPort } from '../src/modules/opportunity/application/ports/embedding.port.js';
 import {
   adminAndManager,
   bearer,
   completeOpportunity,
   createOpportunityTestApp,
+  daysFromToday,
   type OpportunityTestApp,
 } from './support/opportunity.js';
+
+/** Vectors of the wrong dimension: pgvector rejects the semantic query. */
+class WrongDimensionEmbedder extends EmbeddingPort {
+  readonly modelVersion = 'concepts-v1';
+
+  embed(texts: string[]): Promise<number[][]> {
+    return Promise.resolve(texts.map(() => [1, 0, 0]));
+  }
+}
 
 /**
  * Semantic search (openspec add-busqueda-semantica), with a deterministic
@@ -139,6 +153,42 @@ describe('Búsqueda semántica de convocatorias (e2e)', () => {
       expect(result.titles).toEqual(['Clases de lectura', 'Mentoría escolar']);
     });
 
+    it('pagina el resultado fusionado sin duplicados ni huecos, con el total constante', async () => {
+      for (let i = 1; i <= 22; i++) {
+        await publish(t, { title: `Taller de lectura ${i}`, description: 'Cuentos para la comunidad.' });
+      }
+      await t.app.get(RefreshOpportunityEmbeddings).execute();
+
+      // 22 by words and by meaning, plus the mentoring, which matches only in meaning.
+      const pages = [];
+      for (const page of [1, 2, 3, 4]) {
+        pages.push(await titles(t, `q=lectura&page=${page}&pageSize=10`));
+      }
+
+      expect(pages.map((p) => p.total)).toEqual([23, 23, 23, 23]);
+      expect(pages.map((p) => p.titles.length)).toEqual([10, 10, 3, 0]);
+      const all = pages.flatMap((p) => p.titles);
+      expect(new Set(all).size).toBe(23);
+      expect(all).toContain('Mentoría escolar');
+    });
+
+    it('CA4: con texto y calendario ordena por fecha de cierre lo encontrado por palabras y por significado', async () => {
+      await publish(t, {
+        title: 'Clases de lectura',
+        description: 'Leemos cuentos con niños del barrio.',
+        endDate: daysFromToday(30),
+      });
+      await t.app.get(RefreshOpportunityEmbeddings).execute();
+
+      // Mentoría escolar closes in 60 days (completeOpportunity).
+      const result = await titles(
+        t,
+        `q=${encodeURIComponent('ayudar a niños')}&deadlineFrom=${daysFromToday(0)}&deadlineTo=${daysFromToday(90)}`,
+      );
+
+      expect(result.titles).toEqual(['Clases de lectura', 'Mentoría escolar']);
+    });
+
     it('CA5: una segunda corrida sin cambios no recalcula nada; editar el texto sí', async () => {
       const refresh = t.app.get(RefreshOpportunityEmbeddings);
       expect(await refresh.execute()).toEqual({ embedded: 0, unchanged: 3 });
@@ -185,6 +235,37 @@ describe('Búsqueda semántica de convocatorias (e2e)', () => {
         total: 0,
         titles: [],
       });
+    });
+  });
+
+  describe('con la consulta semántica rechazada por la base de datos', () => {
+    let t: OpportunityTestApp;
+
+    beforeAll(async () => {
+      t = await createOpportunityTestApp({ embedder: new WrongDimensionEmbedder() });
+    });
+
+    beforeEach(async () => {
+      await setup(t);
+      const id = await publish(t, BEACH);
+      // A stored 384-dimension vector: comparing it with the 3-dimension query fails.
+      await t.app.get(DataSource).query(
+        `INSERT INTO opportunity_embeddings (opportunity_id, embedding, content_hash, model_version, embedded_at)
+         VALUES ($1, $2::vector, repeat('0', 64), 'concepts-v1', now())`,
+        [id, `[${Array.from({ length: 384 }, (_, i) => (i === 0 ? 1 : 0)).join(',')}]`],
+      );
+    });
+
+    afterAll(async () => {
+      await t.app.close();
+    });
+
+    it('CA3: vuelve a buscar solo por palabras en vez de responder 500', async () => {
+      const errors = vi.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
+
+      expect((await titles(t, 'q=playas')).titles).toEqual(['Limpieza de playas']);
+      expect(errors).toHaveBeenCalledWith(expect.stringContaining('Semantic search failed'));
+      errors.mockRestore();
     });
   });
 });

@@ -1,5 +1,5 @@
 import type { Funding, OpportunityOrigin, OpportunityType, StudyLevel } from '../../../domain/opportunity-kind.js';
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { Brackets, DataSource, type SelectQueryBuilder } from 'typeorm';
 import type { Page } from '../../../../../shared/application/pagination.js';
 import { currentEntityManager } from '../../../../../shared/infrastructure/typeorm-transaction-manager.js';
@@ -9,13 +9,17 @@ import {
   OpportunitySearchPort,
   type OpportunitySummaryRecord,
   type SearchCriteria,
+  type SemanticQuery,
 } from '../../../application/ports/opportunity-search.port.js';
 import type {
   OpportunityCategory,
   OpportunityModality,
   TimeSlot,
 } from '../../../domain/opportunity.js';
-import { reciprocalRankFusion } from '../../../domain/semantic-search.js';
+import {
+  FULL_TEXT_CANDIDATES,
+  reciprocalRankFusion,
+} from '../../../domain/semantic-search.js';
 import { OpportunityEmbeddingOrmEntity } from '../embedding/opportunity-embedding.orm.entity.js';
 import { toVectorLiteral } from '../embedding/pgvector.js';
 import {
@@ -119,6 +123,8 @@ function toSummary(row: Row): OpportunitySummaryRecord {
  */
 @Injectable()
 export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
+  private readonly logger = new Logger(TypeOrmOpportunitySearch.name);
+
   constructor(private readonly dataSource: DataSource) {
     super();
   }
@@ -217,6 +223,7 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
    * With text: the full-text ranking (`ts_rank_cd`) fused by RRF with the
    * nearest in meaning, when the query brings a vector. "Cerca de mí" and the
    * calendar keep their order; the fusion only decides which ones enter.
+   * At most FULL_TEXT_CANDIDATES match by words, so `total` is capped there.
    */
   private async searchText(
     criteria: SearchCriteria,
@@ -231,39 +238,26 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
       .andWhere(`o.search_vector @@ ${query}`, { text })
       .orderBy('fts_rank', 'DESC')
       .addOrderBy('o.id', 'ASC')
+      .limit(FULL_TEXT_CANDIDATES)
       .getRawMany<{ id: string }>();
     const rankings = [byWords.map((row) => row.id)];
-
-    const { semantic } = criteria;
-    if (semantic) {
-      const distance = 'e.embedding <=> CAST(:queryVector AS vector)';
-      const byMeaning = await builder
-        .clone()
-        .select('o.id', 'id')
-        .innerJoin(
-          OpportunityEmbeddingOrmEntity,
-          'e',
-          'e.opportunity_id = o.id AND e.model_version = :modelVersion',
-          { modelVersion: semantic.modelVersion },
+    const byMeaning = criteria.semantic
+      ? await this.nearestInMeaning(criteria.semantic, builder).catch(
+          (error: unknown) => {
+            // Same promise as a model that is down: words alone, never a 500.
+            this.logger.error(`Semantic search failed: ${String(error)}`);
+            return [];
+          },
         )
-        .addSelect(distance, 'semantic_distance')
-        .andWhere(`1 - (${distance}) >= :minSimilarity`, {
-          queryVector: toVectorLiteral(semantic.vector),
-          minSimilarity: semantic.minSimilarity,
-        })
-        .orderBy('semantic_distance', 'ASC')
-        .addOrderBy('o.id', 'ASC')
-        .limit(semantic.candidates)
-        .getRawMany<{ id: string }>();
-      rankings.push(byMeaning.map((row) => row.id));
-    }
+      : [];
+    if (byMeaning.length > 0) rankings.push(byMeaning);
 
     const fused = reciprocalRankFusion(rankings);
     if (fused.length === 0) return this.page(criteria, [], 0);
     const offset = (criteria.page - 1) * criteria.pageSize;
 
     if (criteria.near || criteria.deadline) {
-      builder.andWhere('o.id IN (:...fusedIds)', { fusedIds: fused });
+      builder.andWhere('o.id = ANY(CAST(:fusedIds AS uuid[]))', { fusedIds: fused });
       this.orderBy(builder, criteria);
       const rows = await builder
         .offset(offset)
@@ -275,7 +269,7 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
     const pageIds = fused.slice(offset, offset + criteria.pageSize);
     if (pageIds.length === 0) return this.page(criteria, [], fused.length);
     const rows = await builder
-      .andWhere('o.id IN (:...pageIds)', { pageIds })
+      .andWhere('o.id = ANY(CAST(:pageIds AS uuid[]))', { pageIds })
       .getRawMany<Row>();
     const byId = new Map(rows.map((row) => [row.id, row]));
     const items = pageIds
@@ -283,6 +277,33 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
       .filter((row): row is Row => row !== undefined)
       .map(toSummary);
     return this.page(criteria, items, fused.length);
+  }
+
+  /** Ids of the nearest visible opportunities in meaning, nearest first. */
+  private async nearestInMeaning(
+    semantic: SemanticQuery,
+    builder: SelectQueryBuilder<OpportunityOrmEntity>,
+  ): Promise<string[]> {
+    const distance = 'e.embedding <=> CAST(:queryVector AS vector)';
+    const byMeaning = await builder
+      .clone()
+      .select('o.id', 'id')
+      .innerJoin(
+        OpportunityEmbeddingOrmEntity,
+        'e',
+        'e.opportunity_id = o.id AND e.model_version = :modelVersion',
+        { modelVersion: semantic.modelVersion },
+      )
+      .addSelect(distance, 'semantic_distance')
+      .andWhere(`1 - (${distance}) >= :minSimilarity`, {
+        queryVector: toVectorLiteral(semantic.vector),
+        minSimilarity: semantic.minSimilarity,
+      })
+      .orderBy('semantic_distance', 'ASC')
+      .addOrderBy('o.id', 'ASC')
+      .limit(semantic.candidates)
+      .getRawMany<{ id: string }>();
+    return byMeaning.map((row) => row.id);
   }
 
   /** Visible opportunities that pass every filter but the text, unordered. */

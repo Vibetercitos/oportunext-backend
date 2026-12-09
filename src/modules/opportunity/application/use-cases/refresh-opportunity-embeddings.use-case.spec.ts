@@ -113,4 +113,16 @@ describe('Vectores de las convocatorias', () => {
     await expect(refresh.execute()).rejects.toThrow('model failed');
     expect(repository.saved).toEqual([]);
   });
+
+  it('si el modelo devuelve menos vectores que textos, falla con un mensaje claro y no guarda', async () => {
+    const repository = new InMemoryEmbeddings([candidate('o1', 'A'), candidate('o2', 'B')]);
+    const refresh = new RefreshOpportunityEmbeddings(
+      repository,
+      new FakeEmbedder(() => Promise.resolve([[1, 0, 0]])),
+      new FixedClock(),
+    );
+
+    await expect(refresh.execute()).rejects.toThrow('returned 1 vectors for 2 passages');
+    expect(repository.saved).toEqual([]);
+  });
 });

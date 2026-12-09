@@ -100,6 +100,8 @@ export const envSchema = z
     EMBEDDINGS_PROVIDER: z.enum(['transformers', 'disabled']).default('disabled'),
     /** Where the model is cached; the Docker image bakes it in /app/models. */
     EMBEDDINGS_CACHE_DIR: optionalNonEmpty,
+    /** False in the Docker image, which bakes the model in: never download it at runtime. */
+    EMBEDDINGS_ALLOW_REMOTE: z.enum(['true', 'false']).default('true').transform((value) => value === 'true'),
     /** Minutes between runs of the job that computes the vectors. */
     EMBEDDINGS_REFRESH_MINUTES: positiveInt(10),
 

@@ -3,6 +3,9 @@
 # (prueba técnica de ONNX, openspec add-busqueda-semantica).
 FROM node:24-slim AS build
 WORKDIR /app
+# ONNX Runtime trae en su paquete los binarios para CPU; sin esto, en linux/x64
+# descarga además los de CUDA desde NuGet, sin verificar su integridad.
+ENV ONNXRUNTIME_NODE_INSTALL=skip
 COPY package*.json ./
 RUN npm ci
 COPY . .
@@ -14,13 +17,17 @@ RUN node -e "import('./dist/modules/opportunity/infrastructure/out/embedding/tra
 FROM node:24-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
+ENV ONNXRUNTIME_NODE_INSTALL=skip
 ENV EMBEDDINGS_CACHE_DIR=/app/models
+ENV EMBEDDINGS_ALLOW_REMOTE=false
 COPY package*.json ./
 # npm solo hace falta para instalar: se quita de la imagen final, que arranca
 # con node, para no arrastrar las vulnerabilidades de sus dependencias.
-# De ONNX Runtime quedan solo los binarios de Linux (~220 MB menos).
+# De ONNX Runtime quedan solo los binarios de Linux (~220 MB menos); el
+# backend web de ONNX y sharp (imágenes) no los usa la extracción de texto.
 RUN npm ci --omit=dev \
   && rm -rf node_modules/onnxruntime-node/bin/napi-v6/darwin node_modules/onnxruntime-node/bin/napi-v6/win32 \
+  && rm -rf node_modules/onnxruntime-web node_modules/sharp node_modules/@img \
   && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 # Arreglos de seguridad de Debian que la etiqueta node:24-slim aún no trae
 # (el security gate de Trivy falla con vulnerabilidades corregidas sin aplicar).

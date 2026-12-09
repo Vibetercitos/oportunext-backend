@@ -180,6 +180,7 @@ const clock = Clock;
         }
         const embedder = new TransformersEmbedder({
           cacheDir: config.get('EMBEDDINGS_CACHE_DIR', { infer: true }),
+          allowRemoteModels: config.get('EMBEDDINGS_ALLOW_REMOTE', { infer: true }),
         });
         // Loads in the background so the first search does not pay it.
         embedder.warmUp();

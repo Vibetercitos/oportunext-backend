@@ -47,6 +47,9 @@ export class RefreshOpportunityEmbeddings {
     for (let start = 0; start < pending.length; start += BATCH_SIZE) {
       const batch = pending.slice(start, start + BATCH_SIZE);
       const vectors = await this.embeddings.embed(batch.map((item) => item.passage));
+      if (vectors.length !== batch.length) {
+        throw new Error(`The model returned ${vectors.length} vectors for ${batch.length} passages`);
+      }
       const embeddedAt = this.clock.now();
       await this.repository.save(
         batch.map((item, index) => ({

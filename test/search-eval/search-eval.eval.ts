@@ -186,7 +186,7 @@ describe('Evaluación fuera de línea de la búsqueda semántica (MRR@10)', () =
       );
       const calibration: Record<string, string>[] = [];
       for (const threshold of THRESHOLDS) {
-        const ranked = [];
+        const ranked: string[][] = [];
         for (const query of QUERIES) ranked.push(await adapter(query, threshold));
         calibration.push({
           umbral: threshold.toFixed(2),

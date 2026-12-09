@@ -8,6 +8,12 @@ import type { Cause } from '../../../shared/domain/cause.js';
 /** Constant of Reciprocal Rank Fusion (Cormack, Clarke and Büttcher, 2009). */
 export const RRF_K = 60;
 
+/**
+ * Best full-text matches that enter the fusion: beyond a few hundred, RRF
+ * barely scores them, and it bounds the cost of a common word ("beca").
+ */
+export const FULL_TEXT_CANDIDATES = 500;
+
 /** Nearest opportunities taken from the semantic ranking before the fusion. */
 export const SEMANTIC_CANDIDATES = 30;
 
