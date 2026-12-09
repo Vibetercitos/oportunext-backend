@@ -1,5 +1,12 @@
 # Diseño: búsqueda semántica de convocatorias
 
+## Decisiones del equipo (9/12/2026)
+
+- **Consulta:** opción A, el modelo en el proceso del API.
+- **Dependencias:** se aprueban `@huggingface/transformers` y pgvector.
+- **Job (decidido al construir):** como el API ya carga el modelo, el job corre **dentro del API**, fuera de la petición. Hace un *backfill* al arrancar y luego corre cada `EMBEDDINGS_REFRESH_MINUTES` (10 por defecto), sin solaparse. Así no hace falta un cron de Railway nuevo ni RAM adicional. Si se pasa a la opción B o se escala a varias réplicas, el mismo caso de uso puede moverse a un cron sin cambios: es idempotente.
+- **Umbral:** se calibró en 0,82 con la evaluación (ver la sección 5).
+
 ## Punto de partida (verificado el 9/12/2026)
 
 | Tema | Estado actual |
@@ -43,11 +50,12 @@ La tabla es aparte (`opportunity_embeddings`: `opportunity_id` PK/FK, `embedding
 
 | Opción | A favor | En contra |
 |---|---|---|
-| **Cron de Railway `embedding-cron` ⭐** (como `ingestion-cron`), cada 10 min | El proceso termina al acabar, así que la RAM se paga solo mientras corre (unos segundos): costo ≈ 0. Vectoriza solo lo visible cuyo `content_hash` cambió (idempotente), y en el primer despliegue llena todo el catálogo (*backfill*). | Una convocatoria nueva o editada tarda hasta 10 min en ser "semántica". Mientras tanto aparece igual por el lado full-text de la fusión. |
+| **Cron de Railway `embedding-cron`** (como `ingestion-cron`), cada 10 min | El proceso termina al acabar, así que la RAM se paga solo mientras corre (unos segundos): costo ≈ 0. Vectoriza solo lo visible cuyo `content_hash` cambió (idempotente), y en el primer despliegue llena todo el catálogo (*backfill*). | Una convocatoria nueva o editada tarda hasta 10 min en ser "semántica". Mientras tanto aparece igual por el lado full-text de la fusión. |
+| **En el propio API, cada 10 min ⭐** (elegida al construir) | Sin servicio nuevo ni RAM extra, porque el modelo ya está cargado. Hace el *backfill* al arrancar. | Con varias réplicas, cada una correría el job (es idempotente: solo repite trabajo). |
 | Cola BullMQ en un worker | Vector en segundos tras publicar o editar. | El worker cargaría el modelo de forma permanente: +450 MB **además** del API. |
 | En la petición de publicar o editar | Inmediato. | Contradice el ADR-008 (nada pesado en la petición) y no cubre la ingesta externa. |
 
-El cron es un proceso de entrada como el de ingesta: lee las convocatorias visibles por el puerto de opportunity y escribe solo en `opportunity_embeddings`. Va dentro del módulo `opportunity` (`infrastructure/in/embed-opportunities.cron.ts`), con un caso de uso `RefreshOpportunityEmbeddings` y los puertos `EmbeddingPort` y `OpportunityEmbeddingRepositoryPort`. Así respeta la arquitectura hexagonal y `lint:arch`.
+El job es un adaptador de entrada (`infrastructure/in/jobs/embedding-refresh.scheduler.ts`): lee las convocatorias visibles por el puerto de opportunity y escribe solo en `opportunity_embeddings`. Usa un caso de uso `RefreshOpportunityEmbeddings` y los puertos `EmbeddingPort` y `OpportunityEmbeddingRepositoryPort`. Así respeta la arquitectura hexagonal y `lint:arch`.
 
 ### 4. Fusión con la búsqueda actual (RRF)
 
@@ -60,7 +68,7 @@ score = 1/(60 + r_fts) + 1/(60 + r_sem)      (k = 60, Cormack et al. 2009)
 resultado = fts ∪ sem, ordenado por score DESC, id; paginado; total = |fts ∪ sem|
 ```
 
-- **Corte semántico:** solo entran las 30 más cercanas **y** con similitud ≥ `SEMANTIC_MIN_SIMILARITY`. Sin corte, toda búsqueda devolvería todo el catálogo. Las puntuaciones de E5 quedan muy juntas (0,83–0,84 en la prueba técnica), así que el umbral se calibra con el conjunto de evaluación y no se adivina.
+- **Corte semántico:** solo entran las 30 más cercanas **y** con similitud ≥ `SEMANTIC_MIN_SIMILARITY` (0,82). Sin corte, toda búsqueda devolvería todo el catálogo. Las puntuaciones de E5 quedan muy juntas (0,83–0,84 en la prueba técnica), así que el umbral se calibra con el conjunto de evaluación y no se adivina.
 - **"Cerca de mí"** sigue ordenando por distancia, y el **calendario**, por fecha de cierre. En ambos casos la fusión solo decide **qué** convocatorias entran.
 - **Sin vector de consulta** (el modelo no cargó, o hubo un timeout en la opción B): solo full-text, ahora ordenado por `ts_rank_cd`. Se registra en OpenTelemetry.
 - El puerto no cambia de firma: `SearchCriteria` suma `queryEmbedding: number[] | null`, que llena el caso de uso con el `EmbeddingPort`. El adaptador SQL no conoce el modelo.
@@ -79,6 +87,29 @@ resultado = fts ∪ sem, ordenado por score DESC, id; paginado; total = |fts ∪
   Imprime la tabla comparativa, que es la evidencia de la métrica.
 - `MIN_MRR_AT_10` se fija con el valor medido, redondeado hacia abajo a 0,05, como en `matching-eval`. Corre en CI con el modelo en caché (`actions/cache` de `~/.cache/huggingface`). No entra en `verify.sh`, que no debe depender de la red.
 - Las etiquetas las escribe una persona y **el equipo debe revisarlas** (misma advertencia que en `matching-eval`).
+
+**Resultado (9/12/2026, `multilingual-e5-small-q8`, 58 convocatorias y 40 búsquedas):**
+
+| Variante | MRR@10 | Recall@10 | Sin resultados | MRR significado | MRR palabras | MRR mixtas |
+|---|---|---|---|---|---|---|
+| Actual (palabras, por fecha) | 0,475 | 0,404 | 53 % | 0,000 | 1,000 | 0,625 |
+| Palabras con `ts_rank_cd` | 0,475 | 0,404 | 53 % | 0,000 | 1,000 | 0,625 |
+| Solo significado | 0,960 | 0,944 | 0 % | 0,958 | 1,000 | 0,896 |
+| **Fusión RRF (umbral 0,82)** | **0,960** | **0,932** | **0 %** | **0,958** | **1,000** | **0,896** |
+
+| Umbral | MRR@10 | Recall@10 | Resultados promedio |
+|---|---|---|---|
+| 0,78 | 0,960 | 0,944 | 9,9 |
+| 0,80 | 0,960 | 0,944 | 9,7 |
+| **0,82** | **0,960** | **0,932** | **7,6** |
+| 0,84 | 0,900 | 0,771 | 3,2 |
+| 0,86 | 0,775 | 0,582 | 1,1 |
+
+Cómo leerlo:
+- La búsqueda actual no encuentra nada en las 18 búsquedas "por significado".
+- La fusión no empeora ninguna búsqueda con palabras exactas (MRR 1,000).
+- "Solo significado" empata con la fusión en este catálogo corto. La fusión se mantiene porque protege las coincidencias exactas (nombres propios como "Fulbright" o "Pachacamac") cuando el catálogo crezca y el modelo dude.
+- `MIN_MRR_AT_10` queda en 0,95.
 
 ## Riesgos y preguntas abiertas
 
