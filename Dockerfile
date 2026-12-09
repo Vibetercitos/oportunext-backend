@@ -12,7 +12,10 @@ COPY . .
 RUN npm run build
 # El modelo de embeddings (~130 MB) queda dentro de la imagen: el API no lo
 # descarga al arrancar ni depende de Hugging Face en producción.
-RUN node -e "import('./dist/modules/opportunity/infrastructure/out/embedding/transformers-embedder.js').then((m) => new m.TransformersEmbedder({ cacheDir: '/app/models' }).embed(['passage: ok']))"
+# Se descarga la revisión fijada (E5_MODEL_REVISION) y sus archivos se copian a
+# /app/models/<modelo>/, donde Transformers.js los busca sin conexión.
+RUN node -e "import('./dist/modules/opportunity/infrastructure/out/embedding/transformers-embedder.js').then((m) => new m.TransformersEmbedder({ cacheDir: '/app/models' }).embed(['passage: ok']))" \
+  && cp -R /app/models/Xenova/multilingual-e5-small/[0-9a-f]*/. /app/models/Xenova/multilingual-e5-small/
 
 FROM node:24-slim AS runtime
 WORKDIR /app
@@ -23,11 +26,10 @@ ENV EMBEDDINGS_ALLOW_REMOTE=false
 COPY package*.json ./
 # npm solo hace falta para instalar: se quita de la imagen final, que arranca
 # con node, para no arrastrar las vulnerabilidades de sus dependencias.
-# De ONNX Runtime quedan solo los binarios de Linux (~220 MB menos); el
-# backend web de ONNX y sharp (imágenes) no los usa la extracción de texto.
+# De ONNX Runtime quedan solo los binarios de Linux (~220 MB menos). sharp y
+# onnxruntime-web se quedan: Transformers.js los importa al cargar.
 RUN npm ci --omit=dev \
   && rm -rf node_modules/onnxruntime-node/bin/napi-v6/darwin node_modules/onnxruntime-node/bin/napi-v6/win32 \
-  && rm -rf node_modules/onnxruntime-web node_modules/sharp node_modules/@img \
   && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 # Arreglos de seguridad de Debian que la etiqueta node:24-slim aún no trae
 # (el security gate de Trivy falla con vulnerabilidades corregidas sin aplicar).

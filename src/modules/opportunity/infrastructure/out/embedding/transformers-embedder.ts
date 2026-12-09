@@ -27,7 +27,10 @@ export type Extractor = (
 
 export interface TransformersEmbedderOptions {
   cacheDir?: string;
-  /** False in the Docker image: the model must come from `cacheDir`. */
+  /**
+   * False in the Docker image: the model is read from
+   * `<cacheDir>/Xenova/multilingual-e5-small/`, never downloaded.
+   */
   allowRemoteModels?: boolean;
   /** Replaces loading the real model (tests). */
   load?: () => Promise<Extractor>;
@@ -123,8 +126,12 @@ export class TransformersEmbedder extends EmbeddingPort {
   private async create(): Promise<Extractor> {
     const started = Date.now();
     const { env, pipeline } = await import('@huggingface/transformers');
-    if (this.options.cacheDir) env.cacheDir = this.options.cacheDir;
-    env.allowRemoteModels = this.options.allowRemoteModels ?? true;
+    const { cacheDir, allowRemoteModels = true } = this.options;
+    if (cacheDir) env.cacheDir = cacheDir;
+    env.allowRemoteModels = allowRemoteModels;
+    // Offline, Transformers.js reads `<localModelPath>/<model id>/`, not the
+    // per-revision cache: the Docker image copies the pinned files there.
+    if (!allowRemoteModels && cacheDir) env.localModelPath = cacheDir;
     const extractor = (await pipeline('feature-extraction', E5_MODEL_ID, {
       dtype: 'q8',
       revision: E5_MODEL_REVISION,
