@@ -68,15 +68,20 @@
 ## 9. Evaluación en CI
 
 - [x] 9.1 `test/field-eval/field-eval.eval.ts` y `npm run eval:fields`: F1 macro, micro y por área del modelo y de la línea base sobre `test-set.json`, con `MIN_MACRO_F1` fijado con la medición real (redondeada hacia abajo a 0,05) y comentado como en `matching-eval`. Se verifica con `npm run eval:fields` en verde, y en rojo si se sube el umbral a mano.
-- [ ] 9.2 Paso "Evaluación del clasificador de áreas" en `.github/workflows/ci.yml`. Se verifica con el CI del PR en verde, mostrando el paso.
+- [x] 9.2 Paso "Evaluación del clasificador de áreas" en `.github/workflows/ci.yml`. Se verifica con el CI del PR en verde, mostrando el paso. Hecho: el paso corrió en verde en el PR #55 (F1 macro 0,749) y en el release #56.
 
 ## 10. Verificación integrada
 
-- [ ] 10.1 En Railway `development`, después de fusionar:
+- [x] 10.1 En Railway `development`, después de fusionar:
   - el log muestra la primera clasificación;
   - `GET /opportunities?field=medical_sciences` devuelve resultados;
   - la cola de revisión responde.
   - Se verifica con las tres comprobaciones anotadas en el PR.
+  - Hecho el 10/12/2026 en `development` y después en producción:
+    - `?field=medical_sciences` devolvió 123;
+    - 476 de las 480 clasificaciones coinciden con Python;
+    - la cola de revisión respondió con 2 pendientes y la usó un administrador.
+  - El log de Railway no mostró la línea «Classified…»; la clasificación se comprobó por los datos guardados.
 
 ## Workflow follow-up
 
