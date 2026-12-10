@@ -1,4 +1,6 @@
 import { Clock } from '../../../../shared/application/clock.port.js';
+import { ruleFields } from '../../domain/field-rules.js';
+import { type FieldClassification, FieldClassifierPort } from '../ports/field-classifier.port.js';
 import type { Page } from '../../../../shared/application/pagination.js';
 import {
   type DistrictInfo,
@@ -234,5 +236,30 @@ export class FakeEmbedder extends EmbeddingPort {
   embed(texts: string[]): Promise<number[][]> {
     this.texts.push(texts);
     return this.respond(texts);
+  }
+}
+
+/**
+ * Deterministic classifier for the tests: the keyword rules, with a fixed
+ * confidence. `modelVersion` can change to simulate a new model.
+ */
+export class FakeFieldClassifier extends FieldClassifierPort {
+  calls: string[] = [];
+
+  constructor(
+    public modelVersion = 'fields-test',
+    readonly reviewThreshold = 0.5,
+    private readonly confidence = 0.9,
+  ) {
+    super();
+  }
+
+  classify(title: string, institution: string | null): Promise<FieldClassification> {
+    this.calls.push(title);
+    return Promise.resolve({
+      fields: ruleFields(title, institution),
+      confidence: this.confidence,
+      modelVersion: this.modelVersion,
+    });
   }
 }
