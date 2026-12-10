@@ -1,0 +1,22 @@
+{
+ "members": [
+  "claude",
+  "gemini"
+ ],
+ "alphaMin": 0.667,
+ "pilot": {
+  "Claude": {
+   "alpha": 0.7614,
+   "exact": 0.7245
+  },
+  "Gemini": {
+   "alpha": 0.755,
+   "exact": 0.7245
+  },
+  "Reglas": {
+   "alpha": 0.5144,
+   "exact": 0.5
+  }
+ },
+ "createdAt": "2026-12-10T12:35:32-0500"
+}

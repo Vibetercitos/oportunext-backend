@@ -1,0 +1,483 @@
+{
+ "model": "gemini-3.6-flash",
+ "modelVersion": "gemini-3.6-flash",
+ "temperature": 0,
+ "guideVersion": "1.0",
+ "createdAt": "2026-12-10T02:29:30-0500",
+ "usage": {
+  "promptTokenCount": 6084,
+  "candidatesTokenCount": 4868,
+  "totalTokenCount": 18920,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 6084
+   }
+  ],
+  "thoughtsTokenCount": 7968,
+  "serviceTier": "standard"
+ },
+ "labels": [
+  {
+   "id": "33fbbd53-499a-4fd9-9135-0a4561aa28ec",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Medicina pertenece a ciencias médicas y de la salud."
+  },
+  {
+   "id": "348d5d79-7a86-42ab-aa34-04e8c96a2a42",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Estudios urbanos y desarrollo de ciudades pertenecen a ciencias sociales."
+  },
+  {
+   "id": "34fb3a12-68d2-49fb-9143-888d16e38dec",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Programa general de doctorado sin disciplina especificada."
+  },
+  {
+   "id": "356259bc-6913-4a38-9a1e-e4151048e3d1",
+   "fields": [
+    "medical_sciences",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ejemplo explícito de la guía: combina salud (gerontología) y ciencias sociales (protección social)."
+  },
+  {
+   "id": "36a70149-9aeb-4e55-a60a-7874109e6fa1",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Entomología y soluciones ambientales basadas en biología pertenecen a ciencias naturales."
+  },
+  {
+   "id": "36cb49f6-86e6-453b-ae8e-77806534b81e",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Educación, migración y diversidad pertenecen a ciencias sociales."
+  },
+  {
+   "id": "3781fc9d-9738-4849-8075-5f3320722eef",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Estudios de género pertenecen a ciencias sociales."
+  },
+  {
+   "id": "3787f381-1462-4fdd-bea1-f541a66bbb71",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Estudios estratégicos y de defensa pertenecen a ciencias sociales según la tabla de casos."
+  },
+  {
+   "id": "37b77560-29b2-478c-bc0f-04a8a3f1ddb0",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina matemáticas aplicadas (ciencias naturales) y ciencia de datos (ingeniería y tecnología)."
+  },
+  {
+   "id": "37bb0e12-a290-4142-85a2-4318222c68be",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Programa de estancias posdoctorales sin especialidad disciplinar definida."
+  },
+  {
+   "id": "37cd573b-f74b-4283-9483-aba5369fe688",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Inteligencia artificial se clasifica en ingeniería y tecnología según la regla de adaptación 1."
+  },
+  {
+   "id": "386be7f7-9bd6-4d43-a398-3d693234b58b",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Criminología pertenece a las ciencias sociales."
+  },
+  {
+   "id": "389de6f8-b338-463d-8813-55c7d5f0aac3",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Políticas públicas pertenecen a ciencias sociales."
+  },
+  {
+   "id": "389ed877-01be-4973-b9c3-8e7e6c224b07",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "No menciona ninguna disciplina específica en el texto; el nombre propio no determina el área."
+  },
+  {
+   "id": "39a00aa0-8141-4350-b092-3caf5984947d",
+   "fields": [
+    "engineering",
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina ciencia de materiales (ingeniería y tecnología) aplicada a productos farmacéuticos y biomédicos (ciencias médicas)."
+  },
+  {
+   "id": "39cfbc0b-5acf-423e-9616-27ae9302e62b",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Astrofísica y ciencias del espacio pertenecen a ciencias naturales."
+  },
+  {
+   "id": "3a787d84-3d85-4fb6-8973-bc33d7bdf4b7",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Física pertenece a ciencias naturales."
+  },
+  {
+   "id": "3b9712e9-0ce8-4367-a8d9-4e7b4e45710b",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Resolución de conflictos, educación y derechos humanos pertenecen a ciencias sociales."
+  },
+  {
+   "id": "3ba2fd62-c97b-4f88-9895-261af0553c92",
+   "fields": [
+    "humanities",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina arqueología (humanidades y artes) con ciencia de materiales (ingeniería y tecnología)."
+  },
+  {
+   "id": "3ba34f0e-3357-47ae-a47c-c37a6a9df8d5",
+   "fields": [
+    "engineering",
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina ingeniería (tecnología) con ciencias de la salud (biomedicina)."
+  },
+  {
+   "id": "3d76f89c-5878-43c2-8a9e-3e7cea3b9f20",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Gobierno y administración pública pertenecen a ciencias sociales."
+  },
+  {
+   "id": "3e62ce1b-b2e0-4516-a03e-490e439ad959",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ejemplo explícito de la guía: biología marina pertenece a ciencias naturales."
+  },
+  {
+   "id": "3f1837fd-2abc-4313-a133-4a0694a82c7c",
+   "fields": [
+    "medical_sciences",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Aplica la regla de combinación para enfermedades tropicales y parasitología (salud y ciencias naturales)."
+  },
+  {
+   "id": "3f881e39-3d55-44ba-a9aa-f4de1467cdb4",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Medio ambiente marino y oceanografía pertenecen a ciencias naturales."
+  },
+  {
+   "id": "40aad48f-4ced-45fc-9bf2-12eb18aaddf2",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Investigación histórica (nombrada en la institución) pertenece a humanidades y artes."
+  },
+  {
+   "id": "40d3a4ce-d2aa-43e3-891e-e568f45f7728",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Geociencias y ciencias de la Tierra pertenecen a ciencias naturales."
+  },
+  {
+   "id": "4203978c-9fee-44fc-8c6b-5725b5e05057",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": true,
+   "note": "Ambigüedad entre si se refiere a la disciplina de Cooperación Internacional (ciencias sociales) o a la modalidad institucional de becas mediante acuerdos de cooperación (cualquier área).",
+   "reason": "Duda entre modalidad de becas generales y la disciplina de cooperación internacional."
+  },
+  {
+   "id": "422a8448-e549-4337-af77-e1f584c2af65",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Programa de investigación general sin especificación de área académica."
+  },
+  {
+   "id": "42e85930-f600-49cd-8417-1a196d5852a7",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Derechos humanos y derecho internacional pertenecen a ciencias sociales."
+  },
+  {
+   "id": "4408016c-d1ca-4b55-a0b7-13de66379a9f",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ciencia de datos se asigna a ingeniería y tecnología según la regla de adaptación 1."
+  },
+  {
+   "id": "448b1eca-a717-4338-8d92-3b814ba00279",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Educación superior pertenece a ciencias sociales."
+  },
+  {
+   "id": "44984d9b-782f-4962-8642-16d42dae2677",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ejemplo explícito de la guía: salud pública pertenece a ciencias médicas y de la salud."
+  },
+  {
+   "id": "44ceffd8-b884-475b-8a40-c7c61212b578",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Análisis estructural y ciencia de materiales pertenecen a ingeniería y tecnología."
+  },
+  {
+   "id": "44f02bbe-6117-4a16-9395-9f9028e15a12",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Protección jurídica y social pertenece a ciencias sociales."
+  },
+  {
+   "id": "4625e802-44fd-4036-b91f-edd4affba2c6",
+   "fields": [
+    "engineering",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina ciencia de datos (ingeniería y tecnología) aplicada a la comunicación humana (ciencias sociales)."
+  },
+  {
+   "id": "46a89f59-1d48-4539-8d2b-f07978389172",
+   "fields": [
+    "humanities",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina literatura (humanidades y artes) con gestión de empresas culturales y medios (ciencias sociales)."
+  },
+  {
+   "id": "46c4c70c-fdad-4799-8190-dcad42b5cc14",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Física de partículas pertenece a ciencias naturales."
+  },
+  {
+   "id": "46fe9d01-35ff-42f1-a8aa-df42eda1d8cc",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Química pertenece a ciencias naturales."
+  },
+  {
+   "id": "470b59bf-03e0-43a2-9071-e3342bde60ac",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Derechos humanos y mecanismos de protección pertenecen a ciencias sociales."
+  },
+  {
+   "id": "472969df-064f-47b5-8cd7-8987586c3c99",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Derecho y estudios de género pertenecen a ciencias sociales."
+  },
+  {
+   "id": "482ebf31-377f-4506-b74c-41ea38598da5",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Programa de becas de doctorado general sin especificación de disciplina."
+  },
+  {
+   "id": "4868c6d3-759a-4a08-9b62-348e3aa745cb",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Educación pertenece a ciencias sociales."
+  },
+  {
+   "id": "490f2702-920d-4c72-9967-c3bc48f48846",
+   "fields": [
+    "natural_sciences",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina cambio climático (ciencias naturales) y desarrollo territorial sostenible (ciencias sociales)."
+  },
+  {
+   "id": "49d9baf0-5999-4a38-adf9-5b501b0b94dd",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Programa general de investigación postdoctoral sin área temática especificada."
+  },
+  {
+   "id": "49eaadf6-5e60-4a09-b188-0e17e8dc2a34",
+   "fields": [
+    "natural_sciences",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina medio ambiente (ciencias naturales) con desarrollo global (ciencias sociales)."
+  },
+  {
+   "id": "4a9e255a-6b1b-4828-80a8-47679482f63d",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Riesgos costeros e impactos del cambio climático pertenecen a ciencias naturales."
+  },
+  {
+   "id": "4ab615d7-3af0-4125-b0c5-f9eca1e037db",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Programa general de becas de doctorado sin especificación de área."
+  },
+  {
+   "id": "4aeac79b-dad8-4797-89de-0a9268975f39",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Economía y regulación de servicios públicos pertenecen a ciencias sociales."
+  },
+  {
+   "id": "4be57df4-aee5-4123-8c37-f7e84de0a446",
+   "fields": [
+    "agricultural_sciences",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ejemplo explícito de la guía: combina ciencias agrícolas y alimentarias con tecnología e industria (ingeniería)."
+  },
+  {
+   "id": "4c41316f-9116-4aa8-b179-f28c453b1d43",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Urbanismo y planeamiento urbano pertenecen a ciencias sociales según la guía."
+  }
+ ]
+}

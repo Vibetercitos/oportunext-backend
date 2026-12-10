@@ -1,0 +1,915 @@
+{
+ "sha256Ids": "275cbeb57cea781e21fae5acc49eef256d070c723685a5859e02861fa08d967b",
+ "items": [
+  {
+   "id": "00a7563f-4a3d-4b5d-90e0-00f85b674868",
+   "title": "Cusanuswerk: Undergraduate and Postgraduate Fellowships",
+   "institution": "Cusanuswerk",
+   "source": "daad",
+   "fields": [
+    "any_field"
+   ]
+  },
+  {
+   "id": "07cf4306-7dcc-4133-95a3-9244b85a0954",
+   "title": "Erasmus Mundus Masters in Journalism, Media and Globalisation (Mundus Journalism)",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "social_sciences",
+    "humanities"
+   ]
+  },
+  {
+   "id": "0aa53d59-f0c0-4b9f-b24c-20c0b8f1beae",
+   "title": "Erasmus Mundus Joint Master in Food Innovation and Product Design",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "agricultural_sciences"
+   ]
+  },
+  {
+   "id": "0ee5d6fa-066d-499f-a02c-7bf2108bd2ea",
+   "title": "Erasmus Mundus Master of Science in HVDC and Converter-based Power Systems Engineering",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "0fef5ee8-6e62-491f-82e0-19703e539784",
+   "title": "Máster de Formación Permanente en Dirección y gestión de Servicios de Salud",
+   "institution": "Fundación Carolina · Universidad de Alcalá de Henares",
+   "source": "fundacion_carolina",
+   "fields": [
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "11beafa3-315c-4c80-aa0f-65ee548a677a",
+   "title": "Education Policies for Global Development",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "12370bb7-53f1-4299-812d-797c3bf601e0",
+   "title": "EMerald Master in Georesources Engineering",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "12e7233c-f97c-4022-ae32-9384f1945780",
+   "title": "Master Erasmus Mundus in Lexicography",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "humanities"
+   ]
+  },
+  {
+   "id": "165ca4b0-a023-4e56-9179-d89a89745cd6",
+   "title": "Master of Applied Cybersecurity",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "166ab19c-05e4-40df-b7e8-57d323ff5d21",
+   "title": "Erasmus Mundus Joint Master in Sustainable Transportation and Electric Power Systems",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "19447a19-d2eb-41e3-bf92-650708b09cd6",
+   "title": "Máster Universitario en Ingeniería Biomédica Computacional",
+   "institution": "Fundación Carolina · Universitat Pompeu Fabra",
+   "source": "fundacion_carolina",
+   "fields": [
+    "medical_sciences",
+    "engineering"
+   ]
+  },
+  {
+   "id": "1cf24aaa-e9b4-4f7e-9276-741d4666907d",
+   "title": "Máster Universitario en Investigación Biomédica (INDITEX)",
+   "institution": "Fundación Carolina · Universitat Pompeu Fabra",
+   "source": "fundacion_carolina",
+   "fields": [
+    "medical_sciences",
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "214f4779-0fa8-4f45-b961-3535fd7dbf64",
+   "title": "Máster Universitario en Edificación Sostenible",
+   "institution": "Fundación Carolina · Universidad de A Coruña",
+   "source": "fundacion_carolina",
+   "fields": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "258f2330-09eb-4590-b0f9-25673fba92fc",
+   "title": "Prussian Cultural Heritage Foundation: Grant Programme",
+   "institution": "Prussian Cultural Heritage Foundation",
+   "source": "daad",
+   "fields": [
+    "any_field"
+   ]
+  },
+  {
+   "id": "2bfc4073-b5b6-498f-919c-88b6220d5f90",
+   "title": "RE_PLAY: EUROPEAN JOINT MASTERS IN GAMES",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "humanities"
+   ]
+  },
+  {
+   "id": "2c567814-a2d1-4781-ad86-33e7a0ab5ed0",
+   "title": "Máster Universitario en Energía Solar (FUNDACIÓN REPSOL)",
+   "institution": "Fundación Carolina · Universidad de Almería",
+   "source": "fundacion_carolina",
+   "fields": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "3222d12d-971e-4949-94fe-c7f9b2084cae",
+   "title": "Bayer Foundation: Fellowship for Medical Sciences",
+   "institution": "Bayer Foundation",
+   "source": "daad",
+   "fields": [
+    "medical_sciences"
+   ]
+  },
+  {
+   "id": "3284d518-7bad-44aa-9998-cd83717e0b6d",
+   "title": "Master Universitario en Investigación y Diagnóstico de Enfermedades Tropicales",
+   "institution": "Fundación Carolina · Universidad de La Laguna",
+   "source": "fundacion_carolina",
+   "fields": [
+    "medical_sciences",
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "34fb3a12-68d2-49fb-9143-888d16e38dec",
+   "title": "Doctorado 2026",
+   "institution": "Fundación Carolina",
+   "source": "fundacion_carolina",
+   "fields": [
+    "any_field"
+   ]
+  },
+  {
+   "id": "36a70149-9aeb-4e55-a60a-7874109e6fa1",
+   "title": "Erasmus Mundus Joint Master in Insects as Solutions for a Sustainable Future",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "agricultural_sciences",
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "389de6f8-b338-463d-8813-55c7d5f0aac3",
+   "title": "Máster Universitario en Políticas Públicas",
+   "institution": "Fundación Carolina · Institut Barcelona d`Estudis Internacionals - IBEI",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "3b9712e9-0ce8-4367-a8d9-4e7b4e45710b",
+   "title": "Máster en Cultura de Paz, Resolución de Conflictos, Educación y Derechos Humanos",
+   "institution": "Fundación Carolina · Universidad de Córdoba",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "3f881e39-3d55-44ba-a9aa-f4de1467cdb4",
+   "title": "sustainable ocean services and Marine EnviRonment",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "natural_sciences",
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "40aad48f-4ced-45fc-9bf2-12eb18aaddf2",
+   "title": "Herder Institute for Historical Research on East-Central Europe: Herder Fellowship",
+   "institution": "Herder Institute for Historical Research on East-Central Europe",
+   "source": "daad",
+   "fields": [
+    "humanities"
+   ]
+  },
+  {
+   "id": "46a89f59-1d48-4539-8d2b-f07978389172",
+   "title": "Children’s Literature, Media and Cultural Entrepreneurship",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "humanities",
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "470b59bf-03e0-43a2-9071-e3342bde60ac",
+   "title": "Máster en Derechos Humanos y Mecanismos de Protección Nacional e Internacional",
+   "institution": "Fundación Carolina · Universidad de Cantabria",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "482ebf31-377f-4506-b74c-41ea38598da5",
+   "title": "Rosa Luxemburg Foundation: Scholarship Programme for International Doctoral Students",
+   "institution": "Rosa Luxemburg Foundation",
+   "source": "daad",
+   "fields": [
+    "any_field"
+   ]
+  },
+  {
+   "id": "49d9baf0-5999-4a38-adf9-5b501b0b94dd",
+   "title": "German Research Foundation (DFG): Heisenberg Programme",
+   "institution": "German Research Foundation (DFG)",
+   "source": "daad",
+   "fields": [
+    "any_field"
+   ]
+  },
+  {
+   "id": "4c41316f-9116-4aa8-b179-f28c453b1d43",
+   "title": "Máster Universitario en Urbanismo, Planeamiento y Diseño Urbano (ABERTIS)",
+   "institution": "Fundación Carolina · Universidad de Sevilla",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences",
+    "engineering"
+   ]
+  },
+  {
+   "id": "4e6195b8-7585-43f4-9f51-71ae612f7ff4",
+   "title": "Máster Universitario en Dirección de Proyectos",
+   "institution": "Fundación Carolina",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "56e84b8e-3f47-45f4-958e-477301ab75f8",
+   "title": "Erasmus Mundus Joint Master in Multilingualism and Cultural Diversity",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "humanities",
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "57e45014-7a10-4303-8c90-2d234f9dfe86",
+   "title": "Human Diseases Models Morphological Phenotyping",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "medical_sciences"
+   ]
+  },
+  {
+   "id": "587e2c93-5f55-493d-9385-a432010f5d69",
+   "title": "Baden-Württemberg Stiftung: The Baden-Württemberg-STIPENDIUM for Students",
+   "institution": "Baden-Württemberg Stiftung",
+   "source": "daad",
+   "fields": [
+    "any_field"
+   ]
+  },
+  {
+   "id": "5a3a9f9e-8dd1-40fb-8062-60b627cf27f8",
+   "title": "Beca 18 convocatoria 2026",
+   "institution": "PRONABEC (Programa Nacional de Becas y Crédito Educativo)",
+   "source": "pronabec",
+   "fields": [
+    "any_field"
+   ]
+  },
+  {
+   "id": "5b6454ab-08ff-4b0f-a2b1-09f59f12fc19",
+   "title": "Master of Science in Coastal and Marine Engineering and Management",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "6355524f-4b91-46d6-9415-3bfae5202271",
+   "title": "Erasmus Mundus Master in European Environmental Economics and Policy",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "social_sciences",
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "64d29ad6-00b1-4ff7-9a34-fdff55b3b816",
+   "title": "Erasmus Mundus Masters Program in Public Policy",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "6537a2bc-5237-4367-a54f-f6fb71c246ec",
+   "title": "Public Sector Innovation and eGovernance",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "65b176b3-743e-4a99-b144-6259205e26d9",
+   "title": "Master Universitario en Biotecnología (MB-UCO)",
+   "institution": "Fundación Carolina · Universidad de Córdoba",
+   "source": "fundacion_carolina",
+   "fields": [
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "66018c50-e744-49ae-92a8-d0ebc974db6a",
+   "title": "Erasmus Mundus Joint Master Degree on Public Health in Disaster",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "medical_sciences",
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "68babfcf-bb74-42ab-9527-e28d0fd6542f",
+   "title": "Máster Universitario en Estudios Avanzados en Educación Social (INDITEX)",
+   "institution": "Fundación Carolina · Universidad Complutense de Madrid",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "6abaa667-337f-42da-8e13-6b4a231dd23f",
+   "title": "DAAD Konrad Zuse School of Excellence in Reliable Artificial Intelligence (relAI): Scholarship for Master's Students an…",
+   "institution": "DAAD Konrad Zuse School of Excellence in Reliable Artificial Intelligence (relAI)",
+   "source": "daad",
+   "fields": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "6c65a177-64cd-4702-ab1c-a76d1fc2bcec",
+   "title": "Quantum Technologies and Engineering Erasmus Mundus Master Plus",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "6c6eff24-29be-4c1b-90dd-3fbc9f29753d",
+   "title": "Teaching, designing, managing, foreign Language learning for a Multicultural and inclusive Environment",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "social_sciences",
+    "humanities"
+   ]
+  },
+  {
+   "id": "6f8bdae3-fc33-49dd-8096-93fc0b4a61ff",
+   "title": "Erasmus Mundus Joint Master Programme on the Engineering of Data-intensive Intelligent Software Systems",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "6feb48d0-af75-4dd4-aa28-fb1398183815",
+   "title": "Erasmus Mundus Master Nanoscience and Nanotechnology",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ]
+  },
+  {
+   "id": "710e82dc-9ad6-44da-acad-0179c343e52d",
+   "title": "Máster Universitario en Investigación en Prácticas Artísticas y Visuales",
+   "institution": "Fundación Carolina · Universidad de Castilla La Mancha",
+   "source": "fundacion_carolina",
+   "fields": [
+    "humanities"
+   ]
+  },
+  {
+   "id": "728cbd11-eb6d-49ac-a684-d4306f305c32",
+   "title": "Máster Universitario en Estudios de Género",
+   "institution": "Fundación Carolina · Universidad Complutense de Madrid",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "74e4cf08-aeba-48bd-ab73-72e69443891c",
+   "title": "Máster Universitario en Desarrollo Internacional",
+   "institution": "Fundación Carolina · Institut Barcelona d`Estudis Internacionals - IBEI",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "751da22a-5be3-47a8-b363-32846a1774bd",
+   "title": "Friedrich Ebert Foundation: Scholarship for International Doctoral Students",
+   "institution": "Friedrich Ebert Foundation",
+   "source": "daad",
+   "fields": [
+    "any_field"
+   ]
+  },
+  {
+   "id": "75458e54-6a81-41aa-a8b1-b32869c0773d",
+   "title": "Máster Universitario en Estudios Avanzados de Derecho Público",
+   "institution": "Fundación Carolina · Universidad Carlos III de Madrid",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "76f4e0a9-2cf1-4377-88ac-3e801e48b2b0",
+   "title": "Study Scholarships - Postgraduate Studies in the Field of Music",
+   "institution": "DAAD (Servicio Alemán de Intercambio Académico)",
+   "source": "daad",
+   "fields": [
+    "humanities"
+   ]
+  },
+  {
+   "id": "7704f33a-128c-4c88-84ad-b3a330ccf775",
+   "title": "Master in Materials Science powEred by Large-Scale Facilities",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "77792152-4707-4212-8270-d050b35e6339",
+   "title": "Máster Universitario en Biofísica y Biotecnología Cuantitativa",
+   "institution": "Fundación Carolina · Universidad de Zaragoza",
+   "source": "fundacion_carolina",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ]
+  },
+  {
+   "id": "78acef0f-7886-4ced-acdb-082320b7cdfd",
+   "title": "Master in Infectious Diseases and One Health-IDOHNext",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "medical_sciences",
+    "agricultural_sciences"
+   ]
+  },
+  {
+   "id": "7cb29a27-0d93-4fcb-ad34-ebe60edfab56",
+   "title": "Máster Universitario en Calidad y Seguridad Alimentaria (BANCO SANTANDER)",
+   "institution": "Fundación Carolina · Universidad de Valencia",
+   "source": "fundacion_carolina",
+   "fields": [
+    "agricultural_sciences"
+   ]
+  },
+  {
+   "id": "7e286578-0569-4063-b784-ada57e1dd9e4",
+   "title": "Sustainable Information Technologies for Societies Joint Masters",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "engineering",
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "85567d64-700e-47e6-b529-7a4f66dddc32",
+   "title": "Máster universitario en Riesgos Naturales",
+   "institution": "Fundación Carolina · Universidad de León",
+   "source": "fundacion_carolina",
+   "fields": [
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "85a0e992-4bd9-417f-b69a-2e67ed113bcb",
+   "title": "Máster Universitario en Mercados Internacionales",
+   "institution": "Fundación Carolina · Universitat Rovira i Virgili",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "88524910-fa85-4aa4-9078-3b48e0ae643a",
+   "title": "Máster Oficial en Biotecnología y Bioingeniería (FUNDACIÓN RAMÓN ARECES)",
+   "institution": "Fundación Carolina · Universidad Miguel Hernández",
+   "source": "fundacion_carolina",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "88d3eef5-da6e-4c73-b3ff-f38b74053de4",
+   "title": "Copernicus Master in Digital Earth",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "8b474aac-c07c-48ef-8b50-fdc260a6b46e",
+   "title": "European Master in Migration and Intercultural Relations",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "8cfa5598-f84a-4552-9251-74615e437eb8",
+   "title": "Sustainable Biomass and Bioproducts Engineering",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "engineering",
+    "agricultural_sciences"
+   ]
+  },
+  {
+   "id": "8d6c7782-c071-435c-a429-f9bb916c3212",
+   "title": "Máster Universitario en Proyecto Avanzado de Arquitectura y Ciudad (FUNDACIÓN ACS)",
+   "institution": "Fundación Carolina · Universidad de Alcalá de Henares",
+   "source": "fundacion_carolina",
+   "fields": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "9330ccf8-4a0d-494e-9dda-e97ef2e68284",
+   "title": "Ministry for Science, Culture, Federal and European Affairs of Mecklenburg-West Pomerania: PhD Scholarships and Caspar-…",
+   "institution": "Ministry for Science, Culture, Federal and European Affairs of Mecklenburg-West Pomerania",
+   "source": "daad",
+   "fields": [
+    "any_field"
+   ]
+  },
+  {
+   "id": "946d7335-a9ad-4dd5-b65b-9c8bb8c661c9",
+   "title": "International Master in Security, Intelligence and Strategic Studies",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "social_sciences",
+    "engineering"
+   ]
+  },
+  {
+   "id": "99f6f378-babe-4408-91db-1a44894ab164",
+   "title": "Study Scholarships - Postgraduate Studies in the Field of Architecture",
+   "institution": "DAAD (Servicio Alemán de Intercambio Académico)",
+   "source": "daad",
+   "fields": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "9b1a6107-ef97-4eae-a363-a8a1550aba9b",
+   "title": "Máster Universitario en Derecho Constitucional",
+   "institution": "Fundación Carolina · Centro de Estudios Politicos y Constitucionales",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "9f1eb8dc-6289-42f5-bfcf-ca2d18ff75e6",
+   "title": "Máster Universitario en Análisis Económico Moderno",
+   "institution": "Fundación Carolina · Universidad Rey Juan Carlos",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "a0a29784-a26d-447b-9e35-1d767d1531d0",
+   "title": "Erasmus Mundus Joint Master Degree in Tropical Biodiversity and Ecosystems",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "a42b08b7-04ee-4019-bf51-9952a5e5b325",
+   "title": "Manufacturing 4.0 by intElligent and susTAinable technologies - META 4.0",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "a893557a-6c66-4756-aa40-fa41784c8f34",
+   "title": "Dificultades infantojuveniles en el aprendizaje",
+   "institution": "Fundación Carolina · Universidad Complutense de Madrid",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "a9328990-f9e7-4869-8f53-ad3b601f9f8f",
+   "title": "Máster Universitario en Ingeniería de la Automoción",
+   "institution": "Fundación Carolina · Universidad de Vigo",
+   "source": "fundacion_carolina",
+   "fields": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "acf76b01-413e-43b1-a005-488d80025016",
+   "title": "Máster Universitario en Mecatrónica",
+   "institution": "Fundación Carolina · Universidad de Vigo",
+   "source": "fundacion_carolina",
+   "fields": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "adc09f90-ebd5-42dd-a05c-8fada856eca4",
+   "title": "European Union: Erasmus+ Mobility Project for Higher Education Teachers and Staff",
+   "institution": "European Union",
+   "source": "daad",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "ae457c91-f408-4bb7-a6bb-8c36be7deb9b",
+   "title": "European Master on Embedded Intelligence Nanosystems Engineering – from Nanoscale Technologies to Ubiquitous Smart Sens…",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "b3480eeb-ee15-4a9e-93bc-dc685dad50f0",
+   "title": "Research Grants in Germany",
+   "institution": "DAAD (Servicio Alemán de Intercambio Académico)",
+   "source": "daad",
+   "fields": [
+    "any_field"
+   ]
+  },
+  {
+   "id": "bc179125-9057-4eab-8bd3-76dc4577d90d",
+   "title": "Klassik Stiftung Weimar Fellowships",
+   "institution": "Institución alemana (vía DAAD)",
+   "source": "daad",
+   "fields": [
+    "any_field"
+   ]
+  },
+  {
+   "id": "bc6bc997-2199-4ab9-b301-310d69e868fe",
+   "title": "Study Scholarships - Postgraduate Studies in the Field of the Performing Arts",
+   "institution": "DAAD (Servicio Alemán de Intercambio Académico)",
+   "source": "daad",
+   "fields": [
+    "humanities"
+   ]
+  },
+  {
+   "id": "bcdccdb7-b877-4ad1-be0b-b9616820093f",
+   "title": "Alexander von Humboldt Foundation: International Climate Protection Fellowship",
+   "institution": "Alexander von Humboldt Foundation",
+   "source": "daad",
+   "fields": [
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "bd831533-239e-47ca-be32-e8c8afcabf4c",
+   "title": "Máster Universitario en Estrategias y Tecnologías para el Desarrollo: la Cooperación en un Mundo en Cambio",
+   "institution": "Fundación Carolina · Universidad Politécnica de Madrid",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences",
+    "engineering"
+   ]
+  },
+  {
+   "id": "be4c2715-e35b-4317-a371-c6421ecef4b1",
+   "title": "Joint MSc Water Vulnerability Engineering in Spatial Sciences",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "c095787b-a2c3-4c51-8d7f-bed6ded1d07b",
+   "title": "Máster Universitario en Neurociencia: de la Investigación a la Clínica",
+   "institution": "Fundación Carolina · Universidad Miguel Hernández",
+   "source": "fundacion_carolina",
+   "fields": [
+    "medical_sciences",
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "c0d83131-6c35-45e7-bd39-a3450b451182",
+   "title": "Agenda territorial del siglo XXI: una mirada geográfica a Europa y América Latina frente a los grandes desafíos globales",
+   "institution": "Fundación Carolina · Universidad Complutense de Madrid",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "c3d58180-89a4-459e-96c5-603e5e8665c2",
+   "title": "Máster Interuniversitario en Química Sintética e Industrial",
+   "institution": "Fundación Carolina · Universidad del País Vasco",
+   "source": "fundacion_carolina",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ]
+  },
+  {
+   "id": "c6637a0f-7617-4706-958a-48c92fcd12df",
+   "title": "Erasmus Mundus Master Impact Entrepreneurship",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "d0893055-49a3-4a2b-b012-7571096c7161",
+   "title": "Máster Universitario en Geología aplicada a los recursos minerales y energéticos",
+   "institution": "Fundación Carolina · Universidad de Granada",
+   "source": "fundacion_carolina",
+   "fields": [
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "d5d2c9de-8e20-4a67-887b-e1982da4346e",
+   "title": "Máster Universitario en Desarrollo Local e Innovación Territorial",
+   "institution": "Fundación Carolina · Universidad de Alicante",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "d67a246a-a42f-4829-9ddc-dcd7ab7a0b49",
+   "title": "Data Engineering and Artificial Intelligence",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "engineering"
+   ]
+  },
+  {
+   "id": "db73bf78-d325-4be1-947a-d5f70468c97f",
+   "title": "Konrad-Adenauer-Stiftung (KAS): Scholarship Programme for International Students",
+   "institution": "Konrad-Adenauer-Stiftung (KAS)",
+   "source": "daad",
+   "fields": [
+    "any_field"
+   ]
+  },
+  {
+   "id": "df667aa6-b2dc-4c31-ba19-a12e38322395",
+   "title": "Foundation of German Business (sdw): Academic study sponsorship",
+   "institution": "Foundation of German Business (sdw)",
+   "source": "daad",
+   "fields": [
+    "any_field"
+   ]
+  },
+  {
+   "id": "ecd25006-1f21-4428-8821-72c2bf6e0c6e",
+   "title": "Mechanics of Sustainable Materials and Structures",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ]
+  },
+  {
+   "id": "ef581ed3-1f0f-49f6-a061-2a254f3df05d",
+   "title": "Máster Universitario de Estudios Contemporáneos de América Latina",
+   "institution": "Fundación Carolina · Universidad Complutense de Madrid",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "f11e5380-678e-4b73-aea8-98da3a6690fa",
+   "title": "Metodologías participativas para políticas públicas e iniciativas comunitarias",
+   "institution": "Fundación Carolina · Universidad Complutense de Madrid",
+   "source": "fundacion_carolina",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "f450bc99-0592-426c-8f59-dcb964767d82",
+   "title": "PlantHealth - European Master Degree in PLANT HEALTH IN SUSTAINABLE CROPPING SYSTEMS",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "agricultural_sciences"
+   ]
+  },
+  {
+   "id": "fb9cb361-8955-47dc-bf63-1fb7ae0640e6",
+   "title": "Navigating AI Business Transformation in the EU",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "fbd1faee-d617-443b-9a47-6df2dbac1c44",
+   "title": "Cyberspace, Behaviour, and e-Therapy",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "medical_sciences",
+    "social_sciences"
+   ]
+  },
+  {
+   "id": "fbd27e0a-a44f-4791-8cb3-4d79eeea6baf",
+   "title": "Applied Biodiversity Management and Resilient Ecosystem Transitions",
+   "institution": "Erasmus Mundus (Unión Europea)",
+   "source": "erasmus_mundus",
+   "fields": [
+    "natural_sciences",
+    "social_sciences"
+   ]
+  }
+ ]
+}

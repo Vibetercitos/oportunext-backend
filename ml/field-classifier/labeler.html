@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etiquetado por área · oXtunity</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --muted: #5d6779; --line: #dfe3ea;
+    --accent: #2f5bea; --accent-soft: #e8eefe; --warn: #b45309; --warn-soft: #fef3c7;
+    --ok: #15803d; --ok-soft: #dcfce7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 24px; background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+  header h1 { font-size: 16px; margin: 0 12px 0 0; }
+  .tabs { display: flex; gap: 6px; }
+  .tab { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 12px; cursor: pointer; font: inherit; color: var(--ink); }
+  .tab small { color: var(--muted); margin-left: 6px; }
+  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .tab.active small { color: #dbe4ff; }
+  .tab:disabled { opacity: .45; cursor: not-allowed; }
+  .spacer { flex: 1; }
+  button.plain { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 12px; cursor: pointer; font: inherit; color: var(--ink); }
+  main { max-width: 880px; margin: 24px auto; padding: 0 16px 60px; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+  .bar > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+  .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
+  .meta select { font: inherit; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+  .badges { display: flex; gap: 6px; margin-bottom: 10px; }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+  .badge.test { background: var(--warn-soft); border-color: #fcd34d; color: var(--warn); }
+  .badge.saved { background: var(--ok-soft); border-color: #86efac; color: var(--ok); }
+  h2 { font-size: 22px; line-height: 1.3; margin: 0 0 6px; }
+  .inst { color: var(--muted); margin-bottom: 18px; }
+  .proposals { display: grid; gap: 8px; margin-bottom: 18px; }
+  .proposal { display: flex; align-items: center; gap: 10px; border: 1px dashed var(--line); border-radius: 10px; padding: 8px 12px; }
+  .proposal b { width: 64px; flex: none; }
+  .proposal .chips { flex: none; }
+  .proposal .why { color: var(--muted); font-size: 13px; flex: 1; }
+  .chip { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-right: 4px; }
+  .chip.none { background: var(--bg); color: var(--muted); }
+  .areas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .area { text-align: left; border: 1.5px solid var(--line); background: var(--card); border-radius: 10px; padding: 10px 12px; cursor: pointer; font: inherit; color: var(--ink); display: flex; gap: 10px; align-items: flex-start; }
+  .area:hover { border-color: #aab8e8; }
+  .area .key { flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--bg); color: var(--muted); font-size: 12px; display: grid; place-items: center; margin-top: 1px; }
+  .area .name { font-weight: 600; }
+  .area .desc { color: var(--muted); font-size: 12.5px; }
+  .area.on { border-color: var(--accent); background: var(--accent-soft); }
+  .area.on .key { background: var(--accent); color: #fff; }
+  .area.any { grid-column: 1 / -1; }
+  .area .rank { margin-left: auto; font-size: 11px; color: var(--accent); font-weight: 600; }
+  .row { display: flex; gap: 12px; align-items: center; margin-top: 16px; }
+  .doubt { display: flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; user-select: none; }
+  .doubt.on { border-color: #f59e0b; background: var(--warn-soft); color: var(--warn); }
+  textarea { width: 100%; font: inherit; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px; resize: vertical; min-height: 44px; }
+  .actions { display: flex; gap: 8px; margin-top: 16px; align-items: center; }
+  .primary { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 10px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+  .error { color: #b91c1c; font-size: 13px; }
+  .hint { color: var(--muted); font-size: 12.5px; margin-top: 14px; }
+  kbd { font: 11px ui-monospace, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--card); }
+  .empty { text-align: center; color: var(--muted); padding: 48px 0; }
+  aside { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 92vw); background: var(--card); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .2s; z-index: 3; display: flex; flex-direction: column; }
+  aside.open { transform: none; }
+  aside header { position: static; }
+  aside pre { margin: 0; padding: 16px 20px; overflow: auto; white-space: pre-wrap; font: 13px/1.5 ui-monospace, Menlo, monospace; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; opacity: 0; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Etiquetado por área</h1>
+  <div class="tabs" id="tabs"></div>
+  <div class="spacer"></div>
+  <button class="plain" id="guideBtn">Guía <kbd>G</kbd></button>
+  <button class="plain" id="exportBtn">Exportar labels.csv</button>
+</header>
+
+<main id="main"><div class="empty">Cargando…</div></main>
+
+<aside id="guide">
+  <header><b>Guía de etiquetado</b><div class="spacer"></div><button class="plain" id="guideClose">Cerrar</button></header>
+  <pre id="guideText"></pre>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const AREAS = [
+  { code: "engineering", name: "Ingeniería y Tecnología", desc: "Ingenierías, energía, construcción, materiales, informática, datos e IA" },
+  { code: "natural_sciences", name: "Ciencias Naturales", desc: "Matemáticas, estadística, física, química, biología, ambiente, clima" },
+  { code: "medical_sciences", name: "Ciencias de la Salud", desc: "Medicina, salud pública, enfermería, farmacia, nutrición clínica" },
+  { code: "agricultural_sciences", name: "Agrarias y Alimentos", desc: "Agronomía, forestal, pesca, veterinaria, ciencia de los alimentos" },
+  { code: "social_sciences", name: "Ciencias Sociales", desc: "Economía, empresa, derecho, política, educación, psicología, comunicación" },
+  { code: "humanities", name: "Artes y Humanidades", desc: "Historia, filosofía, lenguas, literatura, artes, diseño, patrimonio" },
+  { code: "any_field", name: "Abierta a todas las carreras", desc: "El texto no nombra ninguna disciplina ni grupo de disciplinas" },
+];
+const NAME = Object.fromEntries(AREAS.map(a => [a.code, a.name]));
+const MODES = {
+  etiquetar: { label: "Etiquetar", help: "A ciegas: no ves lo que propusieron los etiquetadores automáticos." },
+  resolver: { label: "Resolver", help: "Claude y Gemini no coinciden. Mira sus propuestas y decide tú." },
+  revisar: { label: "Revisar", help: "Muestra al azar de lo que el jurado aceptó. Si está bien, pulsa Enter; si no, corrígelo." },
+  sospechosas: { label: "Sospechosas", help: "El modelo, entrenado sin verlas, las contradice. Decide según la guía: Enter mantiene la actual." },
+};
+
+let state = null, mode = "etiquetar", queue = [], view = [], pos = 0, filter = "pendientes";
+let sel = [], doubt = false, error = "";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const chips = fields => fields && fields.length
+  ? fields.map(f => `<span class="chip">${esc(NAME[f] || f)}</span>`).join("")
+  : `<span class="chip none">sin área</span>`;
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+function toast(text) { const t = $("toast"); t.textContent = text; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
+
+function renderTabs() {
+  $("tabs").innerHTML = Object.entries(MODES).map(([key, m]) => {
+    const s = state.modes[key];
+    return `<button class="tab ${key === mode ? "active" : ""}" data-mode="${key}" ${s.open ? "" : "disabled"}
+      title="${s.open ? "" : key === "etiquetar" ? "Falta separar el piloto y la prueba" : "Se abre después del piloto"}">
+      ${m.label}<small>${s.open ? `${s.done}/${s.total}` : "—"}</small></button>`;
+  }).join("");
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => openMode(b.dataset.mode));
+}
+
+function applyFilter(keepId) {
+  view = queue.filter(c => filter === "todas" || (filter === "pendientes" ? !c.saved : c.saved && c.saved.doubt));
+  pos = Math.max(0, keepId ? view.findIndex(c => c.id === keepId) : 0);
+  if (pos === -1) pos = 0;
+}
+
+async function openMode(next) {
+  mode = next;
+  queue = await api(`/api/queue?mode=${mode}`);
+  applyFilter();
+  loadCard();
+  renderTabs();
+}
+
+function loadCard() {
+  const c = view[pos];
+  error = "";
+  if (!c) { sel = []; doubt = false; return render(); }
+  if (c.saved) { sel = [...c.saved.fields]; doubt = c.saved.doubt; }
+  else if (mode === "revisar" || mode === "sospechosas") { sel = [...(c.juryFields || [])]; doubt = false; }
+  else { sel = []; doubt = false; }
+  render();
+  const note = $("note"); if (note) note.value = c.saved ? c.saved.note : "";
+}
+
+function render() {
+  const s = state.modes[mode];
+  const c = view[pos];
+  const pct = s.total ? Math.round(100 * s.done / s.total) : 0;
+  let extra = "";
+  if ((mode === "revisar" || mode === "sospechosas") && s.done) extra = ` · corregidas ${s.corrected}/${s.done}`;
+  const head = `
+    <div class="bar"><div style="width:${pct}%"></div></div>
+    <div class="meta">
+      <span>${MODES[mode].help}</span>
+      <span>${s.done} de ${s.total} hechas${s.doubts ? ` · ${s.doubts} con duda` : ""}${extra} ·
+        <select id="filter">
+          <option value="pendientes" ${filter === "pendientes" ? "selected" : ""}>Pendientes</option>
+          <option value="dudas" ${filter === "dudas" ? "selected" : ""}>Con duda</option>
+          <option value="todas" ${filter === "todas" ? "selected" : ""}>Todas</option>
+        </select>
+        ${view.length ? `${pos + 1}/${view.length}` : ""}</span>
+    </div>`;
+  if (!c) {
+    $("main").innerHTML = head + `<div class="card empty">${filter === "pendientes" ? "No quedan pendientes en este modo. 🎉" : "Nada que mostrar con este filtro."}</div>`;
+    $("filter").onchange = e => { filter = e.target.value; applyFilter(); loadCard(); };
+    return;
+  }
+  const proposals = (mode === "resolver" || mode === "sospechosas") ? `<div class="proposals">${c.proposals.map((p, i) => `
+      <div class="proposal"><b>${esc(p.by)}</b><span class="chips">${chips(p.fields)}</span>
+        <span class="why">${esc(p.reason)}${p.doubt ? " · <i>marcó duda</i>" : ""}</span>
+        ${p.fields.length ? `<button class="plain" data-use="${i}">Usar <kbd>${"QWE"[i]}</kbd></button>` : ""}</div>`).join("")}</div>`
+    : mode === "revisar" ? `<div class="proposals"><div class="proposal"><b>Jurado</b><span class="chips">${chips(c.juryFields)}</span><span class="why">Claude y Gemini coincidieron</span></div></div>` : "";
+  $("main").innerHTML = head + `
+    <div class="card">
+      <div class="badges">
+        <span class="badge">${esc(c.source)}</span>
+        ${c.set === "prueba" ? `<span class="badge test">conjunto de prueba</span>` : c.set === "piloto" ? `<span class="badge">piloto</span>` : ""}
+        ${c.saved ? `<span class="badge saved">guardada</span>` : ""}
+      </div>
+      <h2>${esc(c.title)}</h2>
+      <div class="inst">${esc(c.institution)}</div>
+      ${proposals}
+      <div class="areas">${AREAS.map((a, i) => {
+        const on = sel.indexOf(a.code);
+        return `<button class="area ${on >= 0 ? "on" : ""} ${a.code === "any_field" ? "any" : ""}" data-area="${a.code}">
+          <span class="key">${i + 1}</span><span><div class="name">${a.name}</div><div class="desc">${a.desc}</div></span>
+          ${on >= 0 && sel.length === 2 ? `<span class="rank">${on === 0 ? "principal" : "segunda"}</span>` : ""}</button>`;
+      }).join("")}</div>
+      <div class="row">
+        <div class="doubt ${doubt ? "on" : ""}" id="doubt">⚠︎ Tengo duda <kbd>D</kbd></div>
+        <textarea id="note" rows="1" placeholder="Comentario (opcional): por qué dudas, o qué regla aplicaste"></textarea>
+      </div>
+      <div class="actions">
+        <button class="plain" id="prev">← Anterior</button>
+        <button class="primary" id="save">Guardar y siguiente <kbd style="color:var(--ink)">Enter</kbd></button>
+        <button class="plain" id="next">Saltar →</button>
+        <span class="error">${esc(error)}</span>
+      </div>
+      <div class="hint">Atajos: <kbd>1</kbd>–<kbd>7</kbd> marcar área (máximo 2; la primera es la principal) · <kbd>D</kbd> duda · <kbd>Enter</kbd> guardar · <kbd>←</kbd>/<kbd>→</kbd> moverse · <kbd>N</kbd> escribir comentario</div>
+    </div>`;
+  $("filter").onchange = e => { filter = e.target.value; applyFilter(); loadCard(); };
+  document.querySelectorAll(".area").forEach(b => b.onclick = () => toggle(b.dataset.area));
+  document.querySelectorAll("[data-use]").forEach(b => b.onclick = () => useProposal(+b.dataset.use));
+  $("doubt").onclick = () => { doubt = !doubt; keepNote(render); };
+  $("prev").onclick = () => move(-1);
+  $("next").onclick = () => move(1);
+  $("save").onclick = save;
+}
+
+function keepNote(fn) { const n = $("note") ? $("note").value : ""; fn(); if ($("note")) $("note").value = n; }
+
+function toggle(code) {
+  keepNote(() => {
+    error = "";
+    if (sel.includes(code)) sel = sel.filter(f => f !== code);
+    else if (code === "any_field") sel = ["any_field"];
+    else {
+      sel = sel.filter(f => f !== "any_field");
+      if (sel.length === 2) error = "Máximo 2 áreas: quita una primero.";
+      else sel.push(code);
+    }
+    render();
+  });
+}
+
+function useProposal(i) {
+  const p = view[pos].proposals[i];
+  if (!p || !p.fields.length) return;
+  keepNote(() => { sel = [...p.fields]; error = ""; render(); });
+}
+
+function move(step) {
+  const next = pos + step;
+  if (next < 0 || next >= view.length) return;
+  pos = next;
+  loadCard();
+}
+
+async function save() {
+  const c = view[pos];
+  if (!c) return;
+  if (!sel.length) { keepNote(() => { error = "Marca al menos un área (aunque tengas duda)."; render(); }); return; }
+  const note = $("note").value;
+  try {
+    const res = await api("/api/label", { mode, id: c.id, fields: sel, doubt, note });
+    c.saved = res.saved;
+    state = res.state;
+    renderTabs();
+    toast(doubt ? "Guardada con duda" : "Guardada");
+    if (mode === "revisar" && state.modes.revisar.total !== queue.length) {
+      await openMode("revisar");
+      toast("Se corrigió más del 10 %: ahora toca revisar todo lo aceptado");
+      return;
+    }
+    if (filter === "todas" || (filter === "dudas" && doubt)) pos = Math.min(pos + 1, view.length - 1);
+    else { view.splice(pos, 1); if (pos >= view.length) pos = Math.max(0, view.length - 1); }
+    loadCard();
+  } catch (e) {
+    keepNote(() => { error = e.message; render(); });
+  }
+}
+
+document.addEventListener("keydown", e => {
+  if ($("guide").classList.contains("open")) { if (e.key === "Escape" || e.key.toLowerCase() === "g") $("guide").classList.remove("open"); return; }
+  const typing = document.activeElement && ["TEXTAREA", "SELECT", "INPUT"].includes(document.activeElement.tagName);
+  if (typing) {
+    if (e.key === "Escape") document.activeElement.blur();
+    if (e.key === "Enter" && !e.shiftKey && document.activeElement.id === "note") { e.preventDefault(); save(); }
+    return;
+  }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k >= "1" && k <= "7") toggle(AREAS[+k - 1].code);
+  else if (k === "d") { doubt = !doubt; keepNote(render); }
+  else if (k === "enter") { e.preventDefault(); save(); }
+  else if (k === "arrowleft") move(-1);
+  else if (k === "arrowright") move(1);
+  else if (k === "n") { e.preventDefault(); $("note") && $("note").focus(); }
+  else if (k === "g") openGuide();
+  else if ((mode === "resolver" || mode === "sospechosas") && "qwe".includes(k)) useProposal("qwe".indexOf(k));
+});
+
+async function openGuide() {
+  if (!$("guideText").textContent) $("guideText").textContent = await (await fetch("/guide")).text();
+  $("guide").classList.add("open");
+}
+$("guideBtn").onclick = openGuide;
+$("guideClose").onclick = () => $("guide").classList.remove("open");
+$("exportBtn").onclick = async () => {
+  try {
+    const r = await api("/api/export", {});
+    toast(`labels.csv: ${r.rows} filas · ${r.pending} pendientes · ${r.doubts} con duda`);
+  } catch (e) { toast(e.message); }
+};
+
+(async () => {
+  state = await api("/api/state");
+  if (!state.modes.etiquetar.open) {
+    renderTabs();
+    $("main").innerHTML = `<div class="card empty">Todavía no se separaron el piloto y el conjunto de prueba (<code>split.py</code>).</div>`;
+    return;
+  }
+  await openMode("etiquetar");
+})();
+</script>
+</body>
+</html>

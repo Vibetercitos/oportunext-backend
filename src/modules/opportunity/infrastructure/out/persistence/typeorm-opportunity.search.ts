@@ -1,4 +1,5 @@
 import type { Funding, OpportunityOrigin, OpportunityType, StudyLevel } from '../../../domain/opportunity-kind.js';
+import type { OpportunityField } from '../../../domain/opportunity-field.js';
 import { Injectable, Logger } from '@nestjs/common';
 import { Brackets, DataSource, type SelectQueryBuilder } from 'typeorm';
 import type { Page } from '../../../../../shared/application/pagination.js';
@@ -26,6 +27,7 @@ import {
   OpportunityImageOrmEntity,
   OpportunityOrmEntity,
 } from './opportunity.orm.entity.js';
+import { whereVisible } from './opportunity-visibility.js';
 
 /** Same expression as the GiST index of AddOpportunitySearch. */
 const POINT = 'll_to_earth(o.latitude::float8, o.longitude::float8)';
@@ -59,6 +61,7 @@ interface Row {
   study_levels: StudyLevel[];
   eligibility: string | null;
   deadline_estimated: boolean;
+  fields: OpportunityField[];
   district_name: string | null;
   province_name: string | null;
   department_name: string | null;
@@ -100,6 +103,7 @@ function toSummary(row: Row): OpportunitySummaryRecord {
     studyLevels: row.study_levels,
     eligibility: row.eligibility,
     deadlineEstimated: row.deadline_estimated,
+    fields: row.fields,
     place: row.district_name
       ? {
           district: row.district_name,
@@ -170,6 +174,7 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
         'o.study_levels AS study_levels',
         'o.eligibility AS eligibility',
         'o.deadline_estimated AS deadline_estimated',
+        'o.fields AS fields',
         'd.name AS district_name',
         'p.name AS province_name',
         'dep.name AS department_name',
@@ -183,14 +188,8 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
             .andWhere(`i.kind = 'cover'`)
             .limit(1),
         'cover_public_id',
-      )
-      .where(`o.status = 'published'`)
-      // External ones without a deadline stay until their source drops them.
-      .andWhere(
-        `(o.end_date >= :today OR (o.origin = 'external' AND o.end_date IS NULL))`,
-        { today },
-      )
-      .andWhere(`(o.origin = 'external' OR org.is_active = true)`);
+      );
+    whereVisible(builder, today);
     if (from) {
       builder
         .addSelect(
@@ -317,6 +316,13 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
     }
     if (criteria.origin) {
       builder.andWhere('o.origin = :origin', { origin: criteria.origin });
+    }
+    if (criteria.fields?.length) {
+      // Shares an area, or is open to any field; unclassified ones ([]) never match.
+      builder.andWhere(
+        `(o.fields && CAST(:fields AS text[]) OR 'any_field' = ANY(o.fields))`,
+        { fields: criteria.fields },
+      );
     }
     if (criteria.categories.length) {
       builder.andWhere('o.category IN (:...categories)', {

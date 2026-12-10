@@ -7,6 +7,9 @@ import {
   OpportunityEmbeddingRepositoryPort,
 } from '../../../application/ports/opportunity-embedding.repository.port.js';
 import type { OpportunityCategory } from '../../../domain/opportunity.js';
+import { OpportunityOrmEntity } from '../persistence/opportunity.orm.entity.js';
+import { whereVisible } from '../persistence/opportunity-visibility.js';
+import { OpportunityEmbeddingOrmEntity } from './opportunity-embedding.orm.entity.js';
 import { toVectorLiteral } from './pgvector.js';
 
 interface CandidateRow {
@@ -20,9 +23,8 @@ interface CandidateRow {
 }
 
 /**
- * Same visibility as TypeOrmOpportunitySearch: published, not past its end
- * date (external ones without a deadline stay) and, if native, of an active
- * organization. Read-only JOIN to `organizations`.
+ * Candidates are the visible opportunities, by the same rule as the search
+ * (`whereVisible`). Read-only JOIN to `organizations`, only to apply it.
  */
 @Injectable()
 export class TypeOrmOpportunityEmbeddings extends OpportunityEmbeddingRepositoryPort {
@@ -35,18 +37,22 @@ export class TypeOrmOpportunityEmbeddings extends OpportunityEmbeddingRepository
   }
 
   async visibleCandidates(today: string): Promise<EmbeddingCandidate[]> {
-    const rows: CandidateRow[] = await this.manager.query(
-      `SELECT o.id, o.title, o.category, o.skills, o.description,
-              e.content_hash, e.model_version
-         FROM opportunities o
-         LEFT JOIN organizations org ON org.id = o.organization_id
-         LEFT JOIN opportunity_embeddings e ON e.opportunity_id = o.id
-        WHERE o.status = 'published'
-          AND (o.end_date >= $1 OR (o.origin = 'external' AND o.end_date IS NULL))
-          AND (o.origin = 'external' OR org.is_active = true)
-        ORDER BY o.id`,
-      [today],
-    );
+    const builder = this.manager
+      .getRepository(OpportunityOrmEntity)
+      .createQueryBuilder('o')
+      .leftJoin('o.organization', 'org')
+      .leftJoin(OpportunityEmbeddingOrmEntity, 'e', 'e.opportunity_id = o.id')
+      .select([
+        'o.id AS id',
+        'o.title AS title',
+        'o.category AS category',
+        'o.skills AS skills',
+        'o.description AS description',
+        'e.content_hash AS content_hash',
+        'e.model_version AS model_version',
+      ])
+      .orderBy('o.id', 'ASC');
+    const rows = await whereVisible(builder, today).getRawMany<CandidateRow>();
     return rows.map((row) => ({
       id: row.id,
       title: row.title,

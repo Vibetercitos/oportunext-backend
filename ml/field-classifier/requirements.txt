@@ -1,0 +1,6 @@
+# Entrenamiento y etiquetado (solo desarrollo; no se instala en la API). Versiones fijas (design D9).
+scikit-learn==1.10.0
+numpy==2.5.5
+scipy==1.18.1
+iterative-stratification==0.1.9
+cleanlab==2.9.0

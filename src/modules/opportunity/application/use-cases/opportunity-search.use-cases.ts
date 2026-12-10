@@ -1,4 +1,5 @@
 import type { OpportunityType } from '../../domain/opportunity-kind.js';
+import type { OpportunityField } from '../../domain/opportunity-field.js';
 import type { Clock } from '../../../../shared/application/clock.port.js';
 import type { Page } from '../../../../shared/application/pagination.js';
 import type { Actor } from '../../../../shared/domain/actor.js';
@@ -46,6 +47,7 @@ export interface SearchQuery extends ReferenceQuery {
   category?: OpportunityCategory[];
   modality?: OpportunityModality[];
   type?: OpportunityType[];
+  field?: OpportunityField[];
   timeSlot?: TimeSlot[];
   from?: string;
   to?: string;
@@ -192,6 +194,7 @@ export class SearchOpportunities {
       text,
       categories: query.category ?? [],
       types: query.type ?? [],
+      fields: query.field ?? [],
       modalities: query.modality ?? [],
       timeSlots: query.timeSlot ?? [],
       from: query.from ?? null,

@@ -1,4 +1,5 @@
 import { OPPORTUNITY_TYPES } from '../../../domain/opportunity-kind.js';
+import { OPPORTUNITY_FIELDS } from '../../../domain/opportunity-field.js';
 import { z } from 'zod';
 import {
   DEFAULT_PAGE_SIZE,
@@ -107,6 +108,8 @@ export const searchQuerySchema = referenceQuerySchema.extend({
   category: listOf(OPPORTUNITY_CATEGORIES),
   modality: listOf(OPPORTUNITY_MODALITIES),
   type: listOf(OPPORTUNITY_TYPES),
+  /** Academic fields (add-clasificacion-areas); an unknown one answers 400. */
+  field: listOf(OPPORTUNITY_FIELDS),
   timeSlot: listOf(TIME_SLOTS),
   from: date.optional(),
   to: date.optional(),
@@ -138,3 +141,16 @@ export const searchQuerySchema = referenceQuerySchema.extend({
     .default(DEFAULT_PAGE_SIZE),
 });
 export type SearchQueryParams = z.infer<typeof searchQuerySchema>;
+
+/** Administrator's review queue of the academic fields. */
+export const fieldReviewQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(MAX_PAGE_SIZE).default(DEFAULT_PAGE_SIZE),
+});
+export type FieldReviewQuery = z.infer<typeof fieldReviewQuerySchema>;
+
+/** The domain checks the guide's rules (at most 2, `any_field` alone). */
+export const fieldCorrectionSchema = z.object({
+  fields: z.array(z.enum(OPPORTUNITY_FIELDS)).max(OPPORTUNITY_FIELDS.length),
+});
+export type FieldCorrectionBody = z.infer<typeof fieldCorrectionSchema>;
