@@ -13,6 +13,14 @@ El sistema SHALL permitir buscar convocatorias por texto libre, sin distinguir m
 - **WHEN** el voluntario busca "educacion" sin tilde
 - **THEN** el sistema devuelve las convocatorias que mencionan "educación" en el título, la descripción o las habilidades
 
+#### Scenario: Varios filtros combinados
+- **WHEN** el voluntario aplica más de un filtro a la vez
+- **THEN** el sistema devuelve solo las convocatorias que cumplen todos los filtros aplicados
+
+#### Scenario: Filtro por franja horaria
+- **WHEN** el voluntario filtra por "fines de semana"
+- **THEN** el sistema devuelve las convocatorias que tienen esa franja entre las suyas
+
 #### Scenario: Búsqueda por significado
 - **WHEN** el voluntario busca "ayudar a niños" y existe la convocatoria visible "Mentoría escolar", que no contiene esas palabras
 - **THEN** "Mentoría escolar" aparece entre los tres primeros resultados
