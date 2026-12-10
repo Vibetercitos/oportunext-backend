@@ -13,6 +13,12 @@ export const E5_MODEL_REVISION = '761b726dd34fb83930e26aab4e9ac3899aa1fa78';
 
 /** Inferences at once: one keeps ONNX from taking every core of the API. */
 const CONCURRENCY = 1;
+/**
+ * ONNX Runtime threads. By default it starts one per core of the host, which
+ * in a container limited to 1 vCPU gets the whole process throttled: during
+ * the backfill every request, even without text, took 3–6 s in Railway.
+ */
+const ONNX_THREADS = 1;
 /** Calls waiting beyond this are rejected at once (the search uses words). */
 const MAX_PENDING = 4;
 /** After the model fails to load, calls are rejected for this long. */
@@ -47,7 +53,11 @@ export interface TransformersEmbedderOptions {
  * a time, a short queue, and an immediate rejection beyond it.
  */
 export class TransformersEmbedder extends EmbeddingPort {
-  readonly modelVersion = `multilingual-e5-small-q8@${E5_MODEL_REVISION.slice(0, 7)}`;
+  /**
+   * Identifies how a vector was made. `single`: one text per call, without
+   * padding; the vectors made in batches before it are recomputed.
+   */
+  readonly modelVersion = `multilingual-e5-small-q8@${E5_MODEL_REVISION.slice(0, 7)}-single`;
   private readonly logger = new Logger(TransformersEmbedder.name);
   private extractor: Promise<Extractor> | null = null;
   private failedAt: number | null = null;
@@ -135,6 +145,10 @@ export class TransformersEmbedder extends EmbeddingPort {
     const extractor = (await pipeline('feature-extraction', E5_MODEL_ID, {
       dtype: 'q8',
       revision: E5_MODEL_REVISION,
+      session_options: {
+        intraOpNumThreads: ONNX_THREADS,
+        interOpNumThreads: ONNX_THREADS,
+      },
     })) as unknown as Extractor;
     this.logger.log(`${E5_MODEL_ID} loaded in ${Date.now() - started} ms`);
     return extractor;

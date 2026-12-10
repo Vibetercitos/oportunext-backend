@@ -22,11 +22,14 @@ import { CATALOG, type EvalQuery, QUERIES } from './dataset.js';
  * raises it in the same commit; one that lowers it fails. Detail:
  * `npm run eval:search`.
  *
- * multilingual-e5-small-q8, threshold 0.82 (9/12/2026): MRR@10 = 0.960 and
- * Recall@10 = 0.932, against 0.475 and 0.404 of the search before this change,
- * which returned nothing for 53% of the searches (all of the `meaning` ones).
+ * multilingual-e5-small-q8, threshold 0.82, one text per call to the model
+ * (10/12/2026): MRR@10 = 0.940 and Recall@10 = 0.920, against 0.475 and 0.404
+ * of the search before this change, which returned nothing for 53% of the
+ * searches (all of the `meaning` ones). The first measure (0.960) embedded the
+ * 40 queries in one batch, whose padding changes the vectors; a real search
+ * embeds one query alone.
  */
-const MIN_MRR_AT_10 = 0.95;
+const MIN_MRR_AT_10 = 0.9;
 
 const K = 10;
 const THRESHOLDS = [0.78, 0.8, 0.82, 0.84, 0.86];
@@ -126,7 +129,11 @@ describe('Evaluación fuera de línea de la búsqueda semántica (MRR@10)', () =
     }
     search = new TypeOrmOpportunitySearch(db);
     await new RefreshOpportunityEmbeddings(new TypeOrmOpportunityEmbeddings(db), embedder, new SystemClock()).execute();
-    const queryVectors = await embedder.embed(QUERIES.map((query) => queryText(query.text)));
+    // One query per call, as in a real search: inside a batch, padding changes the vector.
+    const queryVectors: number[][] = [];
+    for (const query of QUERIES) {
+      queryVectors.push(...(await embedder.embed([queryText(query.text)])));
+    }
     QUERIES.forEach((query, index) => vectors.set(query.text, queryVectors[index]));
   });
 

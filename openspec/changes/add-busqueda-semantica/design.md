@@ -92,28 +92,29 @@ resultado = fts ∪ sem, ordenado por score DESC, id; paginado; total = |fts ∪
 - Las etiquetas las escribe una persona y **el equipo debe revisarlas** (misma advertencia que en `matching-eval`).
 - **Sesgo conocido:** el umbral se calibró con las mismas 40 búsquedas que validan el mínimo, así que el MRR reportado es optimista. Para una medición independiente, hay que sumar un conjunto de validación aparte.
 
-**Resultado (9/12/2026, `multilingual-e5-small-q8`, 58 convocatorias y 40 búsquedas):**
+**Resultado (10/12/2026, `multilingual-e5-small-q8`, 58 convocatorias y 40 búsquedas, un texto por llamada al modelo):**
 
 | Variante | MRR@10 | Recall@10 | Sin resultados | MRR significado | MRR palabras | MRR mixtas |
 |---|---|---|---|---|---|---|
 | Actual (palabras, por fecha) | 0,475 | 0,404 | 53 % | 0,000 | 1,000 | 0,625 |
 | Palabras con `ts_rank_cd` | 0,475 | 0,404 | 53 % | 0,000 | 1,000 | 0,625 |
-| Solo significado | 0,960 | 0,944 | 0 % | 0,958 | 1,000 | 0,896 |
-| **Fusión RRF (umbral 0,82)** | **0,960** | **0,932** | **0 %** | **0,958** | **1,000** | **0,896** |
+| Solo significado | 0,940 | 0,945 | 0 % | 0,914 | 1,000 | 0,896 |
+| **Fusión RRF (umbral 0,82)** | **0,940** | **0,920** | **0 %** | **0,914** | **1,000** | **0,896** |
 
 | Umbral | MRR@10 | Recall@10 | Resultados promedio |
 |---|---|---|---|
-| 0,78 | 0,960 | 0,944 | 9,9 |
-| 0,80 | 0,960 | 0,944 | 9,7 |
-| **0,82** | **0,960** | **0,932** | **7,6** |
-| 0,84 | 0,900 | 0,771 | 3,2 |
-| 0,86 | 0,775 | 0,582 | 1,1 |
+| 0,78 | 0,940 | 0,945 | 10,0 |
+| 0,80 | 0,940 | 0,945 | 9,6 |
+| **0,82** | **0,940** | **0,920** | **7,4** |
+| 0,84 | 0,900 | 0,766 | 3,2 |
+| 0,86 | 0,750 | 0,573 | 1,0 |
 
 Cómo leerlo:
 - La búsqueda actual no encuentra nada en las 18 búsquedas "por significado".
 - La fusión no empeora ninguna búsqueda con palabras exactas (MRR 1,000).
 - "Solo significado" empata con la fusión en este catálogo corto. La fusión se mantiene porque protege las coincidencias exactas (nombres propios como "Fulbright" o "Pachacamac") cuando el catálogo crezca y el modelo dude.
-- `MIN_MRR_AT_10` queda en 0,95.
+- `MIN_MRR_AT_10` queda en 0,90 (lo medido, redondeado hacia abajo a 0,05).
+- **Un texto por llamada al modelo.** Dentro de un lote, el relleno (*padding*) cambia el vector del modelo cuantizado: el vector de una convocatoria dependía de con cuáles caía en el lote. Una primera medición daba 0,960 porque vectorizaba las 40 consultas juntas, algo que una búsqueda real nunca hace. Ahora el job y la evaluación vectorizan un texto por llamada, igual que la consulta en producción.
 
 ## Riesgos y preguntas abiertas
 

@@ -8,8 +8,18 @@ import type {
   OpportunityEmbeddingRepositoryPort,
 } from '../ports/opportunity-embedding.repository.port.js';
 
-/** Passages per call to the model: bounds the memory of one batch. */
-const BATCH_SIZE = 16;
+/**
+ * Passages per call to the model: one. Inside a batch the padding changes the
+ * vector of the quantized model, so a passage would get a different vector
+ * depending on its neighbours, and unlike the query, which goes alone. It also
+ * keeps a search from waiting long behind the job, which shares the model.
+ */
+const BATCH_SIZE = 1;
+
+/** Lets pending requests run between two batches of the job. */
+function yieldToRequests(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
 
 export interface EmbeddingRefreshReport {
   embedded: number;
@@ -45,6 +55,7 @@ export class RefreshOpportunityEmbeddings {
       pending.push({ candidate, passage, hash });
     }
     for (let start = 0; start < pending.length; start += BATCH_SIZE) {
+      if (start > 0) await yieldToRequests();
       const batch = pending.slice(start, start + BATCH_SIZE);
       const vectors = await this.embeddings.embed(batch.map((item) => item.passage));
       if (vectors.length !== batch.length) {

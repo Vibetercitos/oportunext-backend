@@ -92,14 +92,26 @@ describe('Vectores de las convocatorias', () => {
     expect(await refresh.execute()).toEqual({ embedded: 1, unchanged: 0 });
   });
 
-  it('envía al modelo en lotes de 16', async () => {
-    const many = Array.from({ length: 35 }, (_, i) => candidate(`o${i}`, `Convocatoria ${i}`));
+  it('envía al modelo un texto por llamada, como la consulta', async () => {
+    const many = Array.from({ length: 10 }, (_, i) => candidate(`o${i}`, `Convocatoria ${i}`));
     const { repository, embedder, refresh } = setup(many);
 
     await refresh.execute();
 
-    expect(embedder.texts.map((batch) => batch.length)).toEqual([16, 16, 3]);
+    expect(embedder.texts.map((batch) => batch.length)).toEqual(Array.from({ length: 10 }, () => 1));
     expect(repository.saved.map((e) => e.opportunityId)).toEqual(many.map((c) => c.id));
+  });
+
+  it('deja pasar a otras tareas entre un lote y el siguiente', async () => {
+    const many = Array.from({ length: 3 }, (_, i) => candidate(`o${i}`, `Convocatoria ${i}`));
+    const { embedder, refresh } = setup(many);
+    const seenBetweenBatches: number[] = [];
+    // A timer queued now runs only if the job yields after the first batch.
+    setTimeout(() => seenBetweenBatches.push(embedder.texts.length), 0);
+
+    await refresh.execute();
+
+    expect(seenBetweenBatches).toEqual([1]);
   });
 
   it('si el modelo falla, no guarda ese lote y propaga el error', async () => {
@@ -115,14 +127,14 @@ describe('Vectores de las convocatorias', () => {
   });
 
   it('si el modelo devuelve menos vectores que textos, falla con un mensaje claro y no guarda', async () => {
-    const repository = new InMemoryEmbeddings([candidate('o1', 'A'), candidate('o2', 'B')]);
+    const repository = new InMemoryEmbeddings([candidate('o1', 'A')]);
     const refresh = new RefreshOpportunityEmbeddings(
       repository,
-      new FakeEmbedder(() => Promise.resolve([[1, 0, 0]])),
+      new FakeEmbedder(() => Promise.resolve([])),
       new FixedClock(),
     );
 
-    await expect(refresh.execute()).rejects.toThrow('returned 1 vectors for 2 passages');
+    await expect(refresh.execute()).rejects.toThrow('returned 0 vectors for 1 passages');
     expect(repository.saved).toEqual([]);
   });
 });

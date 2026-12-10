@@ -65,6 +65,6 @@ describe('TransformersEmbedder', () => {
   });
 
   it('el modelo fija su revisión en la versión de los vectores', () => {
-    expect(new TransformersEmbedder().modelVersion).toBe('multilingual-e5-small-q8@761b726');
+    expect(new TransformersEmbedder().modelVersion).toBe('multilingual-e5-small-q8@761b726-single');
   });
 });
