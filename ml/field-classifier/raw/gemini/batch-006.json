@@ -1,0 +1,486 @@
+{
+ "model": "gemini-3.6-flash",
+ "modelVersion": "gemini-3.6-flash",
+ "temperature": 0,
+ "guideVersion": "1.0",
+ "createdAt": "2026-12-10T02:57:54-0500",
+ "usage": {
+  "promptTokenCount": 6070,
+  "candidatesTokenCount": 3329,
+  "totalTokenCount": 19589,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 6070
+   }
+  ],
+  "thoughtsTokenCount": 10190,
+  "serviceTier": "standard"
+ },
+ "labels": [
+  {
+   "id": "9ff28a07-121b-4af4-bb24-41076a243066",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina energía renovable (Ingeniería) y medio ambiente marino (Ciencias naturales)."
+  },
+  {
+   "id": "a01aee43-c91e-46ff-a4b6-054f94f5be06",
+   "fields": [
+    "agricultural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Forestal pertenece a Ciencias agrícolas y veterinarias."
+  },
+  {
+   "id": "a0a29784-a26d-447b-9e35-1d767d1531d0",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Biodiversidad y ecosistemas pertenecen a Ciencias naturales."
+  },
+  {
+   "id": "a0dcac9c-b1ea-44df-ba25-b8aaa38504d8",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Mecánica de materiales y estructuras pertenece a Ingeniería y tecnología."
+  },
+  {
+   "id": "a0fa5c7a-5460-4fc8-a23a-088922ef5b04",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "No nombra ninguna disciplina en el título ni institución: Cualquier área."
+  },
+  {
+   "id": "a1ff51c7-b538-4f8c-b529-98efddb145c3",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Convocatoria general de becas sin disciplina especificada."
+  },
+  {
+   "id": "a30e884a-f0cc-40a1-9f8d-505695ccb52a",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Turismo pertenece a Ciencias sociales."
+  },
+  {
+   "id": "a3452591-72c7-47ab-919d-d65c5ce7b8a8",
+   "fields": [
+    "natural_sciences",
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina biología (Ciencias naturales) y envejecimiento (Ciencias médicas y de la salud)."
+  },
+  {
+   "id": "a364cc75-5e61-41bd-ad40-22305c32c5c5",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Física pertenece a Ciencias naturales."
+  },
+  {
+   "id": "a39dadc6-2eee-484c-ac02-45869969d019",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Materiales avanzados y reciclaje tecnológico pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "a3c222d7-5f55-4358-b682-ecde5ff809d8",
+   "fields": [
+    "medical_sciences",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina tecnología médica (Ciencias médicas) y gestión sanitaria (Ciencias sociales)."
+  },
+  {
+   "id": "a42b08b7-04ee-4019-bf51-9952a5e5b325",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Manufactura y tecnologías inteligentes pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "a44ee838-c12c-4617-8680-a4357f968ef7",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Diseño de sonido y artes de los medios pertenecen a Humanidades y artes."
+  },
+  {
+   "id": "a4644ff8-12c8-4415-be94-02886fa076de",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Estudio sobre democracia y sociedad (Ciencias sociales); la IA es el medio o contexto (Regla 4)."
+  },
+  {
+   "id": "a4a372c6-18c5-4040-b7c2-65667be3b84d",
+   "fields": [
+    "medical_sciences",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La neuropsicología se clasifica en Salud y Sociales según la tabla de la guía."
+  },
+  {
+   "id": "a569005c-3fab-45ec-be00-115449fdc6b7",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Iniciativa emprendedora y empresa pertenecen a Ciencias sociales."
+  },
+  {
+   "id": "a5e8ec56-db4c-4952-ac2d-3cabe6213f1f",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": true,
+   "note": "El texto solo menciona el nombre propio 'Leo Baeck', pero la beca está dedicada a historia y cultura judía (Humanidades).",
+   "reason": "Se marca duda por requerir conocimiento externo sobre la figura/institución (Regla 2)."
+  },
+  {
+   "id": "a64f9c04-1ba2-496d-b0c2-3acd0d698088",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Economía y finanzas pertenecen a Ciencias sociales; se ignora el patrocinador entre paréntesis."
+  },
+  {
+   "id": "a6542aeb-47d5-4439-a124-65214ee83495",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Física de partículas y del cosmos pertenece a Ciencias naturales."
+  },
+  {
+   "id": "a6b79c8d-f3d5-475b-a403-aa5008f842e5",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Danza y patrimonio cultural pertenecen a Humanidades y artes."
+  },
+  {
+   "id": "a7eac536-74a2-486b-a887-d1ea97da75dd",
+   "fields": [
+    "social_sciences",
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina política y sociedad (Ciencias sociales) con cultura (Humanidades y artes)."
+  },
+  {
+   "id": "a7fc4b25-d120-4b0a-97a7-ff5e5f750a6e",
+   "fields": [
+    "agricultural_sciences",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina gestión forestal (Ciencias agrícolas) y recursos naturales (Ciencias naturales)."
+  },
+  {
+   "id": "a893557a-6c66-4756-aa40-fa41784c8f34",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Dificultades de aprendizaje y educación pertenecen a Ciencias sociales."
+  },
+  {
+   "id": "a8e7d682-e78b-4422-a6d6-6b0396d02059",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Energías renovables e ingeniería eléctrica pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "a91c73e4-a89f-4fb9-b7ab-45449d767aa9",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina microelectrónica y fotónica (Ingeniería) con efectos de la radiación (Ciencias naturales)."
+  },
+  {
+   "id": "a9328990-f9e7-4869-8f53-ad3b601f9f8f",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ingeniería de la automoción pertenece a Ingeniería y tecnología."
+  },
+  {
+   "id": "aa0d7e9a-985a-43b5-ad06-66c6a8d571df",
+   "fields": [
+    "humanities",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina artistas (Humanidades) y arquitectos (Ingeniería)."
+  },
+  {
+   "id": "aa79b8d3-b4de-4298-8210-bf7e77d18e09",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Cartografía y mapeo combinan ciencias de la Tierra (Ciencias naturales) e ingeniería."
+  },
+  {
+   "id": "aa7f0d18-2529-4539-9aa9-7438c25f711f",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Migraciones y mediación pertenecen a Ciencias sociales."
+  },
+  {
+   "id": "aaab1aba-0a20-4e4f-b8a2-5021eabab0d8",
+   "fields": [
+    "agricultural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ciencias agrícolas pertenecen a Ciencias agrícolas y veterinarias."
+  },
+  {
+   "id": "acf76b01-413e-43b1-a005-488d80025016",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Mecatrónica pertenece a Ingeniería y tecnología."
+  },
+  {
+   "id": "ad5da7ec-e581-4c92-9d09-f46de0258514",
+   "fields": [
+    "engineering",
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina ingeniería con aplicaciones biomédicas (Ciencias médicas)."
+  },
+  {
+   "id": "adc09f90-ebd5-42dd-a05c-8fada856eca4",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Proyecto de movilidad de educación superior sin disciplina específica: Cualquier área."
+  },
+  {
+   "id": "adf59813-2d34-4057-969a-bd6a1fc84461",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Biomedicina pertenece a Ciencias médicas y de la salud; se ignora el patrocinador entre paréntesis."
+  },
+  {
+   "id": "ae457c91-f408-4bb7-a6bb-8c36be7deb9b",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ingeniería de nanosistemas y sensores inteligentes pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "aee11a5c-3ac8-4302-bccd-4aac00e943b7",
+   "fields": [
+    "medical_sciences",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina atención sanitaria (Ciencias médicas) y atención social (Ciencias sociales)."
+  },
+  {
+   "id": "af50be33-b53d-4be8-a9a1-521877f6ae42",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Dirección y gestión de recursos humanos pertenece a Ciencias sociales."
+  },
+  {
+   "id": "af9c657e-e239-46ee-99e0-64464f2833c0",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Fondo de apoyo a investigadores en riesgo sin disciplina especificada: Cualquier área."
+  },
+  {
+   "id": "b0f30a1e-b5f6-483c-a932-ac13422bc9eb",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Hidrología y recursos hídricos pertenecen a Ciencias naturales."
+  },
+  {
+   "id": "b128b1e8-2d6f-4582-9f50-8ce2d5a34bc6",
+   "fields": [
+    "medical_sciences",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La neuropsicología clínica y educativa combina Ciencias médicas y Ciencias sociales."
+  },
+  {
+   "id": "b1ecf81c-e1a3-4ee5-a3b4-5e1431ce0d2f",
+   "fields": [
+    "humanities",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina prehistoria y arqueología (Humanidades) con Cuaternario/geología (Ciencias naturales)."
+  },
+  {
+   "id": "b260ab77-5753-4ea6-b288-20a84eb2aed4",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Educación y contexto educativo pertenecen a Ciencias sociales."
+  },
+  {
+   "id": "b3480eeb-ee15-4a9e-93bc-dc685dad50f0",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Programa general de investigación sin disciplina especificada (Ejemplo directo de la guía: Cualquier área)."
+  },
+  {
+   "id": "b445d5d1-cadd-4c3a-b916-7f72457df8d5",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Tecnología e ingeniería ambiental pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "b449ec7b-b9be-4d7c-8f4e-3d87e450e5fa",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ciencia y tecnología abarca Ciencias naturales e Ingeniería y tecnología (Regla 5)."
+  },
+  {
+   "id": "b557bec7-60eb-4bc3-a73c-966bd2fae698",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Beca de doctorado general sin disciplina especificada (Ejemplo directo de la guía: Cualquier área)."
+  },
+  {
+   "id": "b5d1ce44-d08a-45aa-9b09-dbc96e6de2e2",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Beca de mérito general sin disciplina especificada: Cualquier área."
+  },
+  {
+   "id": "b6af7710-eb59-4b04-ae7b-c1075ef59237",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Programa general de becas sin disciplina especificada: Cualquier área."
+  },
+  {
+   "id": "b7e72fe9-49fd-4efe-b457-5da8cf792ca2",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ingeniería biológica y química pertenece a Ingeniería y tecnología."
+  },
+  {
+   "id": "b8a50c03-3487-4b67-aac2-a2186b19a5b6",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Bellas artes, diseño, comunicación visual y cine pertenecen a Humanidades y artes."
+  }
+ ]
+}

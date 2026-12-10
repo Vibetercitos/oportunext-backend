@@ -1,0 +1,480 @@
+{
+ "model": "gemini-3.6-flash",
+ "modelVersion": "gemini-3.6-flash",
+ "temperature": 0,
+ "guideVersion": "1.0",
+ "createdAt": "2026-12-10T02:10:56-0500",
+ "usage": {
+  "promptTokenCount": 6048,
+  "candidatesTokenCount": 4917,
+  "totalTokenCount": 19618,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 6048
+   }
+  ],
+  "thoughtsTokenCount": 8653,
+  "serviceTier": "standard"
+ },
+ "labels": [
+  {
+   "id": "0070f3b0-70f1-4be3-b291-dd7a9cfb7502",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": true,
+   "note": "La institución es una biblioteca de investigación en humanidades, pero el texto no menciona explícitamente la disciplina.",
+   "reason": "Regla 2: Se marca duda cuando se conoce el área por conocimiento externo no explícito en el texto."
+  },
+  {
+   "id": "008f135a-d84b-4dd4-9df0-f12413d34318",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Medio ambiente se clasifica en Ciencias naturales según la tabla de la guía."
+  },
+  {
+   "id": "00a7563f-4a3d-4b5d-90e0-00f85b674868",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Convocatoria general sin disciplina nombrada."
+  },
+  {
+   "id": "034344ac-8bc8-4787-9f99-83b484f1abb3",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Sistemas de control y energía renovable pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "0476a878-366d-446f-86af-0101d67829b5",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Sección 4: Mediación se clasifica en Ciencias sociales."
+  },
+  {
+   "id": "05d364ec-f46a-4bec-a2ce-5d3134b24a35",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ciencias de la educación pertenece a Ciencias sociales."
+  },
+  {
+   "id": "06d04c5e-2459-49f4-bbd3-9be556c0beaa",
+   "fields": [
+    "agricultural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ejemplo explícito de la guía para Ciencias agrícolas y veterinarias."
+  },
+  {
+   "id": "07cf4306-7dcc-4133-95a3-9244b85a0954",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Periodismo, medios de comunicación y globalización pertenecen a Ciencias sociales."
+  },
+  {
+   "id": "07e33fa1-d111-4ed2-aa90-7e6548c79e34",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Descubrimiento de fármacos (farmacia y biomedicina) pertenece a Ciencias médicas y de la salud."
+  },
+  {
+   "id": "08476a19-4b21-4724-b07d-2a5914e5f232",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Mecánica de sólidos avanzada pertenece a Ingeniería y tecnología."
+  },
+  {
+   "id": "08813507-f780-4191-b2c0-8bcbb2a9cbbc",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Intervención psicosocial (psicología social) pertenece a Ciencias sociales."
+  },
+  {
+   "id": "09edba71-a59d-4c40-93b5-89ccdab6584d",
+   "fields": [
+    "engineering",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina tecnología del agua (Ingeniería) y gestión sostenible (Ciencias sociales)."
+  },
+  {
+   "id": "0a37ecde-3014-4c44-a765-1f913f6da1ab",
+   "fields": [
+    "humanities",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Patrimonio arquitectónico (Humanidades) combinado con patrimonio urbano (Ciencias sociales)."
+  },
+  {
+   "id": "0a3a7ff2-8354-4923-b261-264d36739971",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina ciencia química (Ciencias naturales) y tecnología química (Ingeniería)."
+  },
+  {
+   "id": "0a3f7275-697b-47d9-bb14-0849df085760",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ciencia política pertenece a Ciencias sociales."
+  },
+  {
+   "id": "0aa53d59-f0c0-4b9f-b24c-20c0b8f1beae",
+   "fields": [
+    "agricultural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Innovación de alimentos y diseño de productos agroalimentarios pertenecen a Ciencias agrícolas y veterinarias."
+  },
+  {
+   "id": "0b998a83-ef56-4606-b5ca-918d74fb02cf",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Beca posdoctoral general sin disciplina especificada."
+  },
+  {
+   "id": "0c0ee6c9-3e90-4292-a9d2-ba78079fc2f5",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ejemplo exacto de la guía (Regla 4): la IA es el medio, la disciplina es educación (Ciencias sociales)."
+  },
+  {
+   "id": "0cf807af-315a-4d9b-9fa4-1760838987d1",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Enseñanza de idiomas y lingüística aplicada pertenecen a Humanidades y artes."
+  },
+  {
+   "id": "0d42b4f2-33d8-43cc-8f2e-49bf91b8d54c",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Adaptación 1 de la guía: Inteligencia Artificial pertenece a Ingeniería y tecnología."
+  },
+  {
+   "id": "0ee5d6fa-066d-499f-a02c-7bf2108bd2ea",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ejemplo explícito de la guía para Ingeniería y tecnología."
+  },
+  {
+   "id": "0f854212-e09d-4f7f-b7f7-1b4a7fdc815d",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ejemplo explícito de la guía para Humanidades y artes."
+  },
+  {
+   "id": "0fef5ee8-6e62-491f-82e0-19703e539784",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ejemplo explícito de la guía para Ciencias médicas y de la salud."
+  },
+  {
+   "id": "11b5c01f-26b4-48f0-b34b-83c2d7088dce",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Tecnologías geoespaciales combina geoinformática (Ingeniería) y ciencias de la Tierra (Ciencias naturales)."
+  },
+  {
+   "id": "11beafa3-315c-4c80-aa0f-65ee548a677a",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Políticas educativas y desarrollo global pertenecen a Ciencias sociales."
+  },
+  {
+   "id": "122a6530-fa3f-4650-ba8a-67c703ad80b1",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Energías renovables pertenece a Ingeniería y tecnología."
+  },
+  {
+   "id": "12370bb7-53f1-4299-812d-797c3bf601e0",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Ingeniería de georrecursos combina Ingeniería con geología (Ciencias naturales)."
+  },
+  {
+   "id": "12e7233c-f97c-4022-ae32-9384f1945780",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Lexicografía (lingüística) pertenece a Humanidades y artes."
+  },
+  {
+   "id": "1313df5d-2f11-4a2d-ae08-b2545c7e5b16",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Animación (cine y artes) pertenece a Humanidades y artes."
+  },
+  {
+   "id": "134596a6-19db-4d90-9979-2460e7bccc30",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Programa de estancias de investigación abierto sin disciplina."
+  },
+  {
+   "id": "13feb059-cbc1-429e-9e70-f71f1f41932c",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Aeroespacial pertenece a Ingeniería y tecnología."
+  },
+  {
+   "id": "142bc0e3-864e-4ae0-9306-e1a8d55fb40b",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Políticas públicas y desarrollo sostenible pertenecen a Ciencias sociales."
+  },
+  {
+   "id": "147992d3-2661-40a4-aee2-253e8c683bcd",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Convocatoria de doctorado general sin especificar disciplina."
+  },
+  {
+   "id": "148ed52e-4cea-4e41-830d-7f3edb7360a5",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Estancias de investigación abiertas sin especificar disciplina."
+  },
+  {
+   "id": "15685e7a-999f-4a0e-b17f-14097483ad3d",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Adaptación 1 de la guía: Herramientas de IA se clasifican en Ingeniería y tecnología."
+  },
+  {
+   "id": "15df4ac9-f2e8-457d-8cf0-e552db7d7b91",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Materiales nanoestructurados y nanotecnología pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "165ca4b0-a023-4e56-9179-d89a89745cd6",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Adaptación 1 de la guía: Ciberseguridad/informática pertenece a Ingeniería y tecnología."
+  },
+  {
+   "id": "166ab19c-05e4-40df-b7e8-57d323ff5d21",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Sistemas de transporte e ingeniería eléctrica pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "17be2460-b879-4413-9762-6efe62548fc5",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Sección 4: Seguridad internacional pertenece a Ciencias sociales."
+  },
+  {
+   "id": "1803ac55-a2d2-4df1-b93a-36c02898143c",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ejemplo exacto de la guía (Regla 4): periodismo pertenece a Ciencias sociales."
+  },
+  {
+   "id": "19447a19-d2eb-41e3-bf92-650708b09cd6",
+   "fields": [
+    "engineering",
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina ingeniería biomédica y computacional (Ingeniería) con aplicación médica (Ciencias médicas)."
+  },
+  {
+   "id": "198cb959-4153-4741-86d9-70dae5e5aec5",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Protección de menores y conflicto social pertenecen a Ciencias sociales."
+  },
+  {
+   "id": "1a5110ad-0c4e-4dd5-8c22-7095e31da719",
+   "fields": [
+    "engineering",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina tecnología (Ingeniería) y gestión (Ciencias sociales)."
+  },
+  {
+   "id": "1a7c2246-c53e-4c4b-bfae-638e3c72c41d",
+   "fields": [
+    "social_sciences",
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina mercados globales/economía (Ciencias sociales) e industrias creativas/cultura (Humanidades)."
+  },
+  {
+   "id": "1c9b2952-afce-418e-8e9e-c3982ef032fc",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Materiales para almacenamiento y conversión de energía pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "1cc9d2ad-9591-47ff-861a-70040755092b",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Programa de doctorado general sin especificar disciplina."
+  },
+  {
+   "id": "1cdab29f-1656-4851-bf6b-f46af4e3bae0",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Becas de investigación abiertas sin especificar disciplina."
+  },
+  {
+   "id": "1cf24aaa-e9b4-4f7e-9276-741d4666907d",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Biomedicina se clasifica en Ciencias médicas y de la salud."
+  },
+  {
+   "id": "1dc24e62-0724-47eb-a36f-a5200bcddfb0",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Salud pública se clasifica en Ciencias médicas y de la salud."
+  },
+  {
+   "id": "1e3d4f7d-4e83-44a6-b8f2-94f64ad09702",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ejemplo explícito de la guía para Ciencias sociales."
+  }
+ ]
+}

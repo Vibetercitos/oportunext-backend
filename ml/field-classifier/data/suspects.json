@@ -1,0 +1,1083 @@
+{
+ "createdAt": "2026-12-10T13:25:20-0500",
+ "method": "cleanlab find_label_issues, multilabel, ranked by self_confidence, out-of-fold probabilities of the hybrid",
+ "suspects": [
+  {
+   "id": "334b3db2-a385-4e1e-b73a-ab734690e36d",
+   "title": "Bayer Foundation: Fellowship in Drug Discovery Sciences",
+   "current": [
+    "medical_sciences",
+    "natural_sciences"
+   ],
+   "currentMode": "resolver",
+   "suggestion": [
+    "any_field"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.013,
+    "engineering": 0.004,
+    "medical_sciences": 0.262,
+    "agricultural_sciences": 0.002,
+    "social_sciences": 0.0,
+    "humanities": 0.006,
+    "any_field": 0.924
+   }
+  },
+  {
+   "id": "a3c222d7-5f55-4358-b682-ecde5ff809d8",
+   "title": "Euro-Asian Joint Master Programme in Medical Technology and Healthcare Business",
+   "current": [
+    "engineering",
+    "social_sciences"
+   ],
+   "currentMode": "etiquetar",
+   "suggestion": [
+    "medical_sciences",
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.008,
+    "engineering": 0.86,
+    "medical_sciences": 0.994,
+    "agricultural_sciences": 0.0,
+    "social_sciences": 0.021,
+    "humanities": 0.003,
+    "any_field": 0.0
+   }
+  },
+  {
+   "id": "889277c3-e82f-4bf3-b6dd-3f7c6648dcdf",
+   "title": "International Master in Brain and Data Science",
+   "current": [
+    "medical_sciences"
+   ],
+   "currentMode": "etiquetar",
+   "suggestion": [
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.026,
+    "engineering": 0.984,
+    "medical_sciences": 0.014,
+    "agricultural_sciences": 0.012,
+    "social_sciences": 0.052,
+    "humanities": 0.022,
+    "any_field": 0.001
+   }
+  },
+  {
+   "id": "348d5d79-7a86-42ab-aa34-04e8c96a2a42",
+   "title": "Erasmus Mundus Joint Master Redesigning the Post-Industrial City",
+   "current": [
+    "social_sciences"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.01,
+    "engineering": 0.99,
+    "medical_sciences": 0.003,
+    "agricultural_sciences": 0.003,
+    "social_sciences": 0.092,
+    "humanities": 0.04,
+    "any_field": 0.001
+   }
+  },
+  {
+   "id": "c2c34b01-a2e3-48c0-a4c0-c1f5a7126986",
+   "title": "Practical Traineeships for Foreign Students of Natural and Technical Sciences, Agriculture and Forestry (IAESTE)",
+   "current": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "agricultural_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.441,
+    "engineering": 0.223,
+    "medical_sciences": 0.007,
+    "agricultural_sciences": 0.992,
+    "social_sciences": 0.0,
+    "humanities": 0.044,
+    "any_field": 0.036
+   }
+  },
+  {
+   "id": "0070f3b0-70f1-4be3-b291-dd7a9cfb7502",
+   "title": "Herzog August Bibliothek: Short-term Fellowships",
+   "current": [
+    "humanities"
+   ],
+   "currentMode": "resolver",
+   "suggestion": [
+    "any_field"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.005,
+    "engineering": 0.03,
+    "medical_sciences": 0.007,
+    "agricultural_sciences": 0.001,
+    "social_sciences": 0.026,
+    "humanities": 0.016,
+    "any_field": 0.922
+   }
+  },
+  {
+   "id": "0a37ecde-3014-4c44-a765-1f913f6da1ab",
+   "title": "Architectural and Urban Contemporary Heritage",
+   "current": [
+    "humanities",
+    "engineering"
+   ],
+   "currentMode": "resolver",
+   "suggestion": [
+    "humanities",
+    "social_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.007,
+    "engineering": 0.015,
+    "medical_sciences": 0.001,
+    "agricultural_sciences": 0.002,
+    "social_sciences": 0.866,
+    "humanities": 0.946,
+    "any_field": 0.002
+   }
+  },
+  {
+   "id": "37cd573b-f74b-4283-9483-aba5369fe688",
+   "title": "Heilbronn AI Fellowships",
+   "current": [
+    "engineering"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "any_field"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.021,
+    "engineering": 0.027,
+    "medical_sciences": 0.011,
+    "agricultural_sciences": 0.0,
+    "social_sciences": 0.003,
+    "humanities": 0.16,
+    "any_field": 0.882
+   }
+  },
+  {
+   "id": "aa0d7e9a-985a-43b5-ad06-66c6a8d571df",
+   "title": "Study Visits for Academics - Artists and Architects",
+   "current": [
+    "humanities"
+   ],
+   "currentMode": "resolver",
+   "suggestion": [
+    "any_field"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.09,
+    "engineering": 0.16,
+    "medical_sciences": 0.003,
+    "agricultural_sciences": 0.0,
+    "social_sciences": 0.019,
+    "humanities": 0.037,
+    "any_field": 0.904
+   }
+  },
+  {
+   "id": "e2d97498-fc24-46be-b33b-abd8f5c8b51a",
+   "title": "Máster Universitario en Dianas Terapéuticas en Señalización Celular: Investigación y Desarrollo",
+   "current": [
+    "medical_sciences",
+    "natural_sciences"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "social_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.399,
+    "engineering": 0.036,
+    "medical_sciences": 0.022,
+    "agricultural_sciences": 0.004,
+    "social_sciences": 0.69,
+    "humanities": 0.011,
+    "any_field": 0.008
+   }
+  },
+  {
+   "id": "b0f30a1e-b5f6-483c-a932-ac13422bc9eb",
+   "title": "Máster Universitario en Hidrología y Gestión de Recursos Hídricos",
+   "current": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "currentMode": "resolver",
+   "suggestion": [
+    "social_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.331,
+    "engineering": 0.037,
+    "medical_sciences": 0.005,
+    "agricultural_sciences": 0.019,
+    "social_sciences": 0.72,
+    "humanities": 0.007,
+    "any_field": 0.005
+   }
+  },
+  {
+   "id": "ffb66d20-8a9b-49da-a947-f3b978991737",
+   "title": "Federal Ministry of Education and Research: Digital GreenTalents Award",
+   "current": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "currentMode": "resolver",
+   "suggestion": [
+    "any_field"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.271,
+    "engineering": 0.043,
+    "medical_sciences": 0.001,
+    "agricultural_sciences": 0.006,
+    "social_sciences": 0.383,
+    "humanities": 0.003,
+    "any_field": 0.53
+   }
+  },
+  {
+   "id": "266c2187-9dc6-4e43-9f65-ab584e2db899",
+   "title": "Leading International Vaccinology Education for Innovation",
+   "current": [
+    "medical_sciences"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "social_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.089,
+    "engineering": 0.024,
+    "medical_sciences": 0.045,
+    "agricultural_sciences": 0.008,
+    "social_sciences": 0.82,
+    "humanities": 0.021,
+    "any_field": 0.018
+   }
+  },
+  {
+   "id": "dc12791d-3498-44cf-a8d4-ffb510d26535",
+   "title": "QUAntum Research Master-level Education Network",
+   "current": [
+    "natural_sciences"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "social_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.007,
+    "engineering": 0.477,
+    "medical_sciences": 0.005,
+    "agricultural_sciences": 0.002,
+    "social_sciences": 0.553,
+    "humanities": 0.007,
+    "any_field": 0.002
+   }
+  },
+  {
+   "id": "008f135a-d84b-4dd4-9df0-f12413d34318",
+   "title": "German Federal Environmental Foundation (DBU): PhD Scholarship Programme",
+   "current": [
+    "natural_sciences"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "any_field"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.254,
+    "engineering": 0.165,
+    "medical_sciences": 0.003,
+    "agricultural_sciences": 0.003,
+    "social_sciences": 0.0,
+    "humanities": 0.001,
+    "any_field": 0.948
+   }
+  },
+  {
+   "id": "fe2c7bb9-c43c-47df-a398-182f4074f7af",
+   "title": "Máster Universitario en Estudios Americanos",
+   "current": [
+    "humanities",
+    "social_sciences"
+   ],
+   "currentMode": "revisar",
+   "suggestion": [
+    "social_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.072,
+    "engineering": 0.043,
+    "medical_sciences": 0.065,
+    "agricultural_sciences": 0.028,
+    "social_sciences": 0.234,
+    "humanities": 0.055,
+    "any_field": 0.011
+   }
+  },
+  {
+   "id": "c8370701-113d-4869-a1d5-288dab860211",
+   "title": "Curso de Desarrollo de Proyectos Audiovisuales Iberoamericanos",
+   "current": [
+    "humanities"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "social_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.021,
+    "engineering": 0.13,
+    "medical_sciences": 0.008,
+    "agricultural_sciences": 0.016,
+    "social_sciences": 0.503,
+    "humanities": 0.011,
+    "any_field": 0.023
+   }
+  },
+  {
+   "id": "30a6f7bc-7417-4d59-bf39-ccb97855b58e",
+   "title": "Foundation of German Business (sdw): Support for doctoral candidates",
+   "current": [
+    "any_field"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "social_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.019,
+    "engineering": 0.005,
+    "medical_sciences": 0.005,
+    "agricultural_sciences": 0.001,
+    "social_sciences": 0.956,
+    "humanities": 0.002,
+    "any_field": 0.338
+   }
+  },
+  {
+   "id": "c72650db-0c77-4dbf-afb6-5f6a7264c58e",
+   "title": "Helmut-Schmidt-Programme (Master’s Scholarships for Public Policy and Good Governance - PPGG)",
+   "current": [
+    "social_sciences"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "any_field"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.018,
+    "engineering": 0.015,
+    "medical_sciences": 0.003,
+    "agricultural_sciences": 0.0,
+    "social_sciences": 0.079,
+    "humanities": 0.01,
+    "any_field": 0.829
+   }
+  },
+  {
+   "id": "fb2ed1f3-9fa7-4b8c-9f51-72a462f25f40",
+   "title": "Göttingen Academy of Sciences and Humanities: Hannah Arendt Fellowships",
+   "current": [
+    "humanities",
+    "social_sciences"
+   ],
+   "currentMode": "resolver",
+   "suggestion": [
+    "humanities"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.067,
+    "engineering": 0.155,
+    "medical_sciences": 0.003,
+    "agricultural_sciences": 0.0,
+    "social_sciences": 0.005,
+    "humanities": 0.63,
+    "any_field": 0.162
+   }
+  },
+  {
+   "id": "2972058b-ed0c-45f0-aff1-d126968b35f4",
+   "title": "Greening Energy Market and Finance",
+   "current": [
+    "social_sciences"
+   ],
+   "currentMode": "etiquetar",
+   "suggestion": [
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.019,
+    "engineering": 0.957,
+    "medical_sciences": 0.0,
+    "agricultural_sciences": 0.007,
+    "social_sciences": 0.448,
+    "humanities": 0.001,
+    "any_field": 0.002
+   }
+  },
+  {
+   "id": "f7832979-cce4-4d13-9154-bd8da2379a84",
+   "title": "EUROPHOTONICS",
+   "current": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "humanities"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.118,
+    "engineering": 0.22,
+    "medical_sciences": 0.02,
+    "agricultural_sciences": 0.007,
+    "social_sciences": 0.038,
+    "humanities": 0.496,
+    "any_field": 0.013
+   }
+  },
+  {
+   "id": "8521ce36-9677-4b04-9eaf-09853e2eba22",
+   "title": "Ministry of Science, Research and the Arts Baden-Württemberg: Mathilde Planck Contract Lectureships (MPL)",
+   "current": [
+    "any_field"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "humanities"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.072,
+    "engineering": 0.175,
+    "medical_sciences": 0.001,
+    "agricultural_sciences": 0.0,
+    "social_sciences": 0.016,
+    "humanities": 0.864,
+    "any_field": 0.174
+   }
+  },
+  {
+   "id": "b7e72fe9-49fd-4efe-b457-5da8cf792ca2",
+   "title": "European Master in Biological and Chemical Engineering for a Sustainable Bioeconomy",
+   "current": [
+    "engineering"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.949,
+    "engineering": 0.612,
+    "medical_sciences": 0.087,
+    "agricultural_sciences": 0.001,
+    "social_sciences": 0.005,
+    "humanities": 0.001,
+    "any_field": 0.0
+   }
+  },
+  {
+   "id": "536ead5b-139c-4d59-883c-e49c3643e7dc",
+   "title": "International Master of Science in Rural Development",
+   "current": [
+    "agricultural_sciences"
+   ],
+   "currentMode": "etiquetar",
+   "suggestion": [
+    "social_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.23,
+    "engineering": 0.07,
+    "medical_sciences": 0.061,
+    "agricultural_sciences": 0.217,
+    "social_sciences": 0.853,
+    "humanities": 0.005,
+    "any_field": 0.004
+   }
+  },
+  {
+   "id": "3098e573-9407-4207-af5d-5d48dc88bd47",
+   "title": "International Master in Advanced Design of Sustainable Ships and Offshore Structures",
+   "current": [
+    "engineering"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "humanities",
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.025,
+    "engineering": 0.51,
+    "medical_sciences": 0.003,
+    "agricultural_sciences": 0.006,
+    "social_sciences": 0.133,
+    "humanities": 0.888,
+    "any_field": 0.001
+   }
+  },
+  {
+   "id": "4d49a1d6-df6e-4882-842e-6dae239d5972",
+   "title": "International Masters in Risk Assessment and Management of Civil Infrastructures",
+   "current": [
+    "engineering"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "social_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.159,
+    "engineering": 0.271,
+    "medical_sciences": 0.005,
+    "agricultural_sciences": 0.01,
+    "social_sciences": 0.83,
+    "humanities": 0.014,
+    "any_field": 0.002
+   }
+  },
+  {
+   "id": "892b3ebc-f7fc-4b8a-96e5-2d812e71ccc3",
+   "title": "Sustainable Catalysis",
+   "current": [
+    "natural_sciences"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.148,
+    "engineering": 0.63,
+    "medical_sciences": 0.037,
+    "agricultural_sciences": 0.028,
+    "social_sciences": 0.05,
+    "humanities": 0.047,
+    "any_field": 0.008
+   }
+  },
+  {
+   "id": "d176580b-98ec-4ef1-a8b4-a890ad9938ce",
+   "title": "Indo-German Science and Technology Centre (IGSTC): Women Involvement in Science and Engineering Research (WISER)",
+   "current": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.071,
+    "engineering": 0.876,
+    "medical_sciences": 0.054,
+    "agricultural_sciences": 0.0,
+    "social_sciences": 0.002,
+    "humanities": 0.002,
+    "any_field": 0.199
+   }
+  },
+  {
+   "id": "263f080d-5eee-408c-9a4f-806a9fe37c32",
+   "title": "Master Universitario en Uso y Gestión del Patrimonio Cultural (FUNDACIÓN ACS)",
+   "current": [
+    "humanities"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "social_sciences",
+    "humanities"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.006,
+    "engineering": 0.015,
+    "medical_sciences": 0.001,
+    "agricultural_sciences": 0.003,
+    "social_sciences": 0.957,
+    "humanities": 0.929,
+    "any_field": 0.001
+   }
+  },
+  {
+   "id": "e784295f-5b44-45ba-b110-85bc1bb3a2c6",
+   "title": "Study scholarships for STEM disciplines",
+   "current": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.042,
+    "engineering": 0.95,
+    "medical_sciences": 0.004,
+    "agricultural_sciences": 0.0,
+    "social_sciences": 0.008,
+    "humanities": 0.031,
+    "any_field": 0.02
+   }
+  },
+  {
+   "id": "e587e153-dcd9-4ba7-824e-84456f266ae2",
+   "title": "Máster Universitario en Análisis del Riesgo Sísmico mediante Tecnologías Geoespaciales",
+   "current": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.041,
+    "engineering": 0.998,
+    "medical_sciences": 0.003,
+    "agricultural_sciences": 0.004,
+    "social_sciences": 0.006,
+    "humanities": 0.002,
+    "any_field": 0.001
+   }
+  },
+  {
+   "id": "7105908b-7f84-4470-9d4e-2daf436a02c5",
+   "title": "Chemical Nano-Engineering",
+   "current": [
+    "engineering"
+   ],
+   "currentMode": "etiquetar",
+   "suggestion": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.928,
+    "engineering": 0.875,
+    "medical_sciences": 0.017,
+    "agricultural_sciences": 0.001,
+    "social_sciences": 0.002,
+    "humanities": 0.002,
+    "any_field": 0.0
+   }
+  },
+  {
+   "id": "3003e8b4-fa2d-4d5b-af31-8019a04eb508",
+   "title": "Erasmus Mundus Joint Master Degree in Advanced Microscopy with Artificial Intelligence",
+   "current": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "currentMode": "etiquetar",
+   "suggestion": [
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.06,
+    "engineering": 0.994,
+    "medical_sciences": 0.039,
+    "agricultural_sciences": 0.001,
+    "social_sciences": 0.026,
+    "humanities": 0.012,
+    "any_field": 0.001
+   }
+  },
+  {
+   "id": "b449ec7b-b9be-4d7c-8f4e-3d87e450e5fa",
+   "title": "Indo-German Science and Technology Centre (IGSTC): Paired Early Career Fellowship in Applied Research (PECFAR)",
+   "current": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.086,
+    "engineering": 0.846,
+    "medical_sciences": 0.091,
+    "agricultural_sciences": 0.0,
+    "social_sciences": 0.004,
+    "humanities": 0.002,
+    "any_field": 0.063
+   }
+  },
+  {
+   "id": "d65277a6-62f4-464d-b2bf-7265970474a8",
+   "title": "Joint European Master Programme in Advanced Materials Science and Engineering",
+   "current": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "currentMode": "resolver",
+   "suggestion": [
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.058,
+    "engineering": 0.987,
+    "medical_sciences": 0.004,
+    "agricultural_sciences": 0.003,
+    "social_sciences": 0.013,
+    "humanities": 0.007,
+    "any_field": 0.002
+   }
+  },
+  {
+   "id": "9ca0f1b9-9df8-43bc-bed4-8c4bfd229378",
+   "title": "Master Tecnologías de la Información y Comunicación en Educación y Formación",
+   "current": [
+    "social_sciences"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "engineering",
+    "social_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.005,
+    "engineering": 0.907,
+    "medical_sciences": 0.004,
+    "agricultural_sciences": 0.002,
+    "social_sciences": 0.9,
+    "humanities": 0.002,
+    "any_field": 0.001
+   }
+  },
+  {
+   "id": "9ff28a07-121b-4af4-bb24-41076a243066",
+   "title": "Renewable Energy in the Marine environment",
+   "current": [
+    "engineering"
+   ],
+   "currentMode": "resolver",
+   "suggestion": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.899,
+    "engineering": 0.864,
+    "medical_sciences": 0.001,
+    "agricultural_sciences": 0.001,
+    "social_sciences": 0.001,
+    "humanities": 0.0,
+    "any_field": 0.001
+   }
+  },
+  {
+   "id": "2b84db28-9906-40b6-995a-28c89e5b20a0",
+   "title": "Digital Creativity Art&Science European Master",
+   "current": [
+    "humanities",
+    "engineering"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "humanities"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.033,
+    "engineering": 0.09,
+    "medical_sciences": 0.005,
+    "agricultural_sciences": 0.004,
+    "social_sciences": 0.066,
+    "humanities": 0.996,
+    "any_field": 0.001
+   }
+  },
+  {
+   "id": "0cf807af-315a-4d9b-9fa4-1760838987d1",
+   "title": "Máster Universitario en Enseñanza del Español como Lengua Extranjera",
+   "current": [
+    "social_sciences",
+    "humanities"
+   ],
+   "currentMode": "resolver",
+   "suggestion": [
+    "humanities"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.007,
+    "engineering": 0.064,
+    "medical_sciences": 0.017,
+    "agricultural_sciences": 0.011,
+    "social_sciences": 0.119,
+    "humanities": 0.944,
+    "any_field": 0.014
+   }
+  },
+  {
+   "id": "6fce1749-2f2b-471d-b0ec-bc13fcc1a406",
+   "title": "Sustainable Forest and Nature Management",
+   "current": [
+    "agricultural_sciences",
+    "natural_sciences"
+   ],
+   "currentMode": "revisar",
+   "suggestion": [
+    "agricultural_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.123,
+    "engineering": 0.085,
+    "medical_sciences": 0.001,
+    "agricultural_sciences": 0.989,
+    "social_sciences": 0.044,
+    "humanities": 0.002,
+    "any_field": 0.004
+   }
+  },
+  {
+   "id": "d93f084b-0144-401e-aef6-31e916a215c8",
+   "title": "Erasmus Mundus Joint Master's programme in Surface, Electro, Radiation, and Photo-chemistry",
+   "current": [
+    "natural_sciences"
+   ],
+   "currentMode": "etiquetar",
+   "suggestion": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.987,
+    "engineering": 0.892,
+    "medical_sciences": 0.01,
+    "agricultural_sciences": 0.0,
+    "social_sciences": 0.003,
+    "humanities": 0.002,
+    "any_field": 0.0
+   }
+  },
+  {
+   "id": "c294e0a0-8f2d-4689-9554-e2808d42bdc2",
+   "title": "Engineering for Environmental Sustainability and International Cooperation",
+   "current": [
+    "engineering",
+    "social_sciences"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "engineering"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.118,
+    "engineering": 0.981,
+    "medical_sciences": 0.001,
+    "agricultural_sciences": 0.004,
+    "social_sciences": 0.132,
+    "humanities": 0.0,
+    "any_field": 0.001
+   }
+  },
+  {
+   "id": "bd4d9fc7-1e19-4639-b182-05b323d7426f",
+   "title": "Erasmus Mundus Joint Master Programme in Imaging",
+   "current": [
+    "engineering"
+   ],
+   "currentMode": "etiquetar",
+   "suggestion": [
+    "humanities"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.258,
+    "engineering": 0.246,
+    "medical_sciences": 0.044,
+    "agricultural_sciences": 0.011,
+    "social_sciences": 0.08,
+    "humanities": 0.598,
+    "any_field": 0.003
+   }
+  },
+  {
+   "id": "994d455f-2cc7-4d0d-bad6-2f1d9593561b",
+   "title": "Master Universitario en Ingeniería Geológica",
+   "current": [
+    "engineering"
+   ],
+   "currentMode": "etiquetar",
+   "suggestion": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.853,
+    "engineering": 0.871,
+    "medical_sciences": 0.009,
+    "agricultural_sciences": 0.001,
+    "social_sciences": 0.003,
+    "humanities": 0.0,
+    "any_field": 0.0
+   }
+  },
+  {
+   "id": "72571085-eb05-46b9-9145-6a1043d3e0ab",
+   "title": "Masters degree in Environmental Sciences, Policy and Management",
+   "current": [
+    "natural_sciences",
+    "social_sciences"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "social_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.15,
+    "engineering": 0.121,
+    "medical_sciences": 0.011,
+    "agricultural_sciences": 0.039,
+    "social_sciences": 0.929,
+    "humanities": 0.005,
+    "any_field": 0.002
+   }
+  },
+  {
+   "id": "6f2a0cb6-9eca-472b-afcb-a2eec750739d",
+   "title": "Gestión de proyectos culturales",
+   "current": [
+    "humanities"
+   ],
+   "currentMode": "etiquetar",
+   "suggestion": [
+    "humanities",
+    "social_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.004,
+    "engineering": 0.048,
+    "medical_sciences": 0.002,
+    "agricultural_sciences": 0.001,
+    "social_sciences": 0.862,
+    "humanities": 0.959,
+    "any_field": 0.002
+   }
+  },
+  {
+   "id": "8fa7ee00-fa05-47e5-9555-68a4c4fffb4d",
+   "title": "Máster Universitario en Derecho de la Ciberseguridad y Entorno Digital",
+   "current": [
+    "social_sciences"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "engineering",
+    "social_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.028,
+    "engineering": 0.759,
+    "medical_sciences": 0.006,
+    "agricultural_sciences": 0.001,
+    "social_sciences": 0.554,
+    "humanities": 0.001,
+    "any_field": 0.001
+   }
+  },
+  {
+   "id": "938d2347-db3d-4db6-9589-423783b69eb9",
+   "title": "Máster en Legal Tech y Regulación Energética (MLTRE)",
+   "current": [
+    "social_sciences"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "engineering",
+    "social_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.015,
+    "engineering": 0.802,
+    "medical_sciences": 0.001,
+    "agricultural_sciences": 0.003,
+    "social_sciences": 0.787,
+    "humanities": 0.001,
+    "any_field": 0.002
+   }
+  },
+  {
+   "id": "646750c0-af28-4942-a7cb-a587688dd119",
+   "title": "Máster Universitario en Investigación en Educación, Diversidad Cultural y Desarrollo Comunitario (INDITEX)",
+   "current": [
+    "social_sciences"
+   ],
+   "currentMode": "etiquetar",
+   "suggestion": [
+    "social_sciences",
+    "humanities"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.007,
+    "engineering": 0.009,
+    "medical_sciences": 0.004,
+    "agricultural_sciences": 0.001,
+    "social_sciences": 0.963,
+    "humanities": 0.729,
+    "any_field": 0.002
+   }
+  },
+  {
+   "id": "aaab1aba-0a20-4e4f-b8a2-5021eabab0d8",
+   "title": "Bayer Foundation: Fellowship for Agricultural Science",
+   "current": [
+    "agricultural_sciences"
+   ],
+   "currentMode": "revisar",
+   "suggestion": [
+    "agricultural_sciences",
+    "natural_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.678,
+    "engineering": 0.197,
+    "medical_sciences": 0.041,
+    "agricultural_sciences": 0.996,
+    "social_sciences": 0.0,
+    "humanities": 0.002,
+    "any_field": 0.044
+   }
+  },
+  {
+   "id": "a01aee43-c91e-46ff-a4b6-054f94f5be06",
+   "title": "Master of Science in European Forestry",
+   "current": [
+    "agricultural_sciences"
+   ],
+   "currentMode": "jurado",
+   "suggestion": [
+    "agricultural_sciences",
+    "natural_sciences"
+   ],
+   "probabilities": {
+    "natural_sciences": 0.605,
+    "engineering": 0.202,
+    "medical_sciences": 0.028,
+    "agricultural_sciences": 0.989,
+    "social_sciences": 0.001,
+    "humanities": 0.035,
+    "any_field": 0.001
+   }
+  }
+ ]
+}

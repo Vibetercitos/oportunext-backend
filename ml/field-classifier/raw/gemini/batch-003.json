@@ -1,0 +1,487 @@
+{
+ "model": "gemini-3.6-flash",
+ "modelVersion": "gemini-3.6-flash",
+ "temperature": 0,
+ "guideVersion": "1.0",
+ "createdAt": "2026-12-10T02:30:59-0500",
+ "usage": {
+  "promptTokenCount": 6134,
+  "candidatesTokenCount": 5284,
+  "totalTokenCount": 18958,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 6134
+   }
+  ],
+  "thoughtsTokenCount": 7540,
+  "serviceTier": "standard"
+ },
+ "labels": [
+  {
+   "id": "4d0d04cb-3e5c-4661-9ba0-2d193b388f84",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina desmantelamiento nuclear (Ingeniería) y remediación ambiental (Ciencias naturales)."
+  },
+  {
+   "id": "4d49a1d6-df6e-4882-842e-6dae239d5972",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla: Infraestructuras civiles e ingeniería de riesgos pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "4d851b4b-4760-4837-9c06-9ec0757d2235",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": true,
+   "note": "La institución nombra 'Internet Studies', clasificado en informática/tecnología (engineering), aunque los estudios de internet suelen ser interdisciplinarios con ciencias sociales.",
+   "reason": "Regla 2 y Adaptación 1: La institución menciona 'Internet Studies', perteneciente a Ingeniería y tecnología."
+  },
+  {
+   "id": "4e6195b8-7585-43f4-9f51-71ae612f7ff4",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla: Dirección y gestión de proyectos corresponde a Ciencias sociales."
+  },
+  {
+   "id": "4f9b1ffb-9deb-4051-ba77-409e36a1906c",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y Adaptación 1: Computación y sistemas inteligentes pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "536ead5b-139c-4d59-883c-e49c3643e7dc",
+   "fields": [
+    "social_sciences",
+    "agricultural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Desarrollo rural combina desarrollo y políticas públicas (Ciencias sociales) con el ámbito agrario (Ciencias agrícolas)."
+  },
+  {
+   "id": "543130ca-40be-4dc2-9c47-fe2cac457b4a",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla de la sección 4: Tecnología e ingeniería ambiental van en Ingeniería y tecnología."
+  },
+  {
+   "id": "557312ef-a31d-4773-aaba-77c554767182",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Tabla de la sección 4: Seguridad y defensa se clasifican en Ciencias sociales."
+  },
+  {
+   "id": "558c9577-db94-48b4-be0f-5b7cf51d318d",
+   "fields": [
+    "natural_sciences",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3 y tabla de la sección 4: Estudios insulares y sostenibilidad abarcan Ciencias naturales (medio ambiente) y Ciencias sociales (gestión)."
+  },
+  {
+   "id": "561c7877-9511-46a3-a224-dad494319cb3",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Convocatoria general de beca sin mención de disciplinas en el texto."
+  },
+  {
+   "id": "5676356e-c916-4731-98d9-f8b3e3bc54d5",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Tabla de la sección 4: Puertos y costas pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "56be6046-d631-463d-9e48-ab66fb88ae2a",
+   "fields": [
+    "social_sciences",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3 y tabla de la sección 4: Desarrollo local y territorial (Ciencias sociales) combinado con sostenibilidad ambiental (Ciencias naturales)."
+  },
+  {
+   "id": "56e84b8e-3f47-45f4-958e-477301ab75f8",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla: Multilingüismo (lenguas/lingüística) y diversidad cultural pertenecen a Humanidades y artes."
+  },
+  {
+   "id": "577b9417-cd10-43b3-ad30-df59a62e9689",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Beca general de la institución sin especificación de área académica."
+  },
+  {
+   "id": "5787f1dc-c957-45b7-bd76-70bfc3a845a3",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Tabla de la sección 4: Arquitectura y construcción pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "57e45014-7a10-4303-8c90-2d234f9dfe86",
+   "fields": [
+    "medical_sciences",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Modelos de enfermedades humanas (Ciencias médicas) y fenotipado morfológico (Ciencias naturales / biología)."
+  },
+  {
+   "id": "587e2c93-5f55-493d-9385-a432010f5d69",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Programa general de becas para estudiantes sin disciplina especificada."
+  },
+  {
+   "id": "58c16fb3-65f5-40df-a69f-7d7541bcb36f",
+   "fields": [
+    "social_sciences",
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3 y tabla de la sección 4: Turismo (Ciencias sociales) enfocado en el ámbito cultural (Humanidades)."
+  },
+  {
+   "id": "58dac456-ced6-4f12-a92c-e90004fa872a",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Programa de doctorado general sin especificar tema (ejemplo explícito en la guía)."
+  },
+  {
+   "id": "5a3a9f9e-8dd1-40fb-8062-60b627cf27f8",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Convocatoria de becas generales sin especificación de disciplinas."
+  },
+  {
+   "id": "5b6454ab-08ff-4b0f-a2b1-09f59f12fc19",
+   "fields": [
+    "engineering",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Ingeniería costera y marítima (Ingeniería) combinada con gestión (Ciencias sociales)."
+  },
+  {
+   "id": "5d5e3107-5361-4a4f-8760-433faf4e941f",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla: Sistemas eléctricos y energías renovables forman parte de Ingeniería y tecnología."
+  },
+  {
+   "id": "5d9670ec-4d74-427d-b613-93914d2990cf",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y Adaptación 1: Ingeniería de materiales e inteligencia artificial pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "5e7d3510-d41c-451d-bb56-150e11b7d349",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla: Ingeniería de máquinas y transporte corresponde a Ingeniería y tecnología."
+  },
+  {
+   "id": "600ffc82-3e81-4375-98f0-7e05cb550cb9",
+   "fields": [
+    "engineering",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Tabla de la sección 4: Ciudades inteligentes combina tecnología urbana (Ingeniería) y sostenibilidad/urbanismo (Ciencias sociales)."
+  },
+  {
+   "id": "614a2db4-3c80-4d6f-82b3-d3d9a0c5a58d",
+   "fields": [
+    "social_sciences",
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Respuesta humanitaria y desplazamiento (Ciencias sociales) combinado con salud (Ciencias médicas)."
+  },
+  {
+   "id": "61777ff1-25eb-4f4a-ac5e-19d712f39f0c",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla: El derecho (propiedad intelectual y datos) pertenece a Ciencias sociales."
+  },
+  {
+   "id": "61bc3ae1-ae1b-4248-9607-0ece30187494",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla: Sistemas inteligentes de energía e ingeniería energética pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "6210929e-5364-4a2b-aae1-83d1fec458fd",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla: Ingeniería de energía eólica pertenece a Ingeniería y tecnología."
+  },
+  {
+   "id": "6355524f-4b91-46d6-9415-3bfae5202271",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla de la sección 4: Economía y políticas ambientales se clasifican en Ciencias sociales."
+  },
+  {
+   "id": "6360ffc0-5068-4a1b-842d-2c3494af799c",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla: Ciencia e ingeniería de materiales corresponden a Ingeniería y tecnología."
+  },
+  {
+   "id": "646750c0-af28-4942-a7cb-a587688dd119",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla: Educación, diversidad cultural y desarrollo comunitario corresponden a Ciencias sociales."
+  },
+  {
+   "id": "64d29ad6-00b1-4ff7-9a34-fdff55b3b816",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla: Políticas públicas corresponden a Ciencias sociales."
+  },
+  {
+   "id": "64d377a3-b26a-431c-9644-9505f46c466c",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y Adaptación 1: Seguridad informática e inteligencia artificial pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "64f777a3-f739-48c2-a7ca-c2cc9f1b5591",
+   "fields": [
+    "medical_sciences",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Medicina (Ciencias médicas) y fisiología humana en ambientes extremos (Ciencias naturales / médicas)."
+  },
+  {
+   "id": "6537a2bc-5237-4367-a54f-f6fb71c246ec",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 4: Innovación pública y gobierno electrónico pertenecen a Ciencias sociales; la tecnología es el medio."
+  },
+  {
+   "id": "6554ee6b-1991-49e7-ab6b-585ba92b79d9",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla: Economía cuantitativa pertenece a Ciencias sociales."
+  },
+  {
+   "id": "65b176b3-743e-4a99-b144-6259205e26d9",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "doubt": true,
+   "note": "El título menciona biotecnología general sin especificar su aplicación (médica, industrial o agrícola).",
+   "reason": "Regla 3 y tabla de la sección 4: Biotecnología sin aplicación especificada se asigna a Ciencias naturales e Ingeniería."
+  },
+  {
+   "id": "65e9f87f-6c37-4fe0-8e6a-08e281c7eac3",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla de la sección 4: Energías renovables e ingeniería energética van en Ingeniería y tecnología."
+  },
+  {
+   "id": "66018c50-e744-49ae-92a8-d0ebc974db6a",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla: Salud pública pertenece a Ciencias médicas y de la salud."
+  },
+  {
+   "id": "6723fd67-acf3-47d8-91fb-0a7ce69931e4",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Fotónica inteligente combina tecnología/ingeniería (Ingeniería y tecnología) con física de la luz (Ciencias naturales)."
+  },
+  {
+   "id": "67e4de43-fde5-41a6-a5c3-688692e9d564",
+   "fields": [
+    "humanities",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Historia y patrimonio industrial (Humanidades) combinados con didáctica y territorio (Ciencias sociales)."
+  },
+  {
+   "id": "684d28c9-5187-48fc-8f79-255acee63451",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla de la sección 4: Psicología social, movilidad e inclusión pertenecen a Ciencias sociales."
+  },
+  {
+   "id": "68babfcf-bb74-42ab-9527-e28d0fd6542f",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla: Educación social forma parte de las Ciencias sociales."
+  },
+  {
+   "id": "692e320a-cbac-409b-a742-0f40d091e2dc",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla: Sistemas y tecnologías de energía de hidrógeno pertenecen a Ingeniería y tecnología."
+  },
+  {
+   "id": "69662db0-d922-44cc-a32b-9333537a375a",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla de la sección 4: Energías renovables y sostenibilidad energética corresponden a Ingeniería y tecnología."
+  },
+  {
+   "id": "69dc7507-04b3-4e7a-ab3d-39641af983f0",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla: Asesoría política, administración pública y ciencia política pertenecen a Ciencias sociales."
+  },
+  {
+   "id": "6abaa667-337f-42da-8e13-6b4a231dd23f",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y Adaptación 1: La inteligencia artificial pertenece a Ingeniería y tecnología."
+  },
+  {
+   "id": "6c3a3098-6f07-432d-87b9-91bfb4d751b3",
+   "fields": [
+    "natural_sciences",
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Bioquímica y biología molecular (Ciencias naturales) combinadas con biomedicina (Ciencias médicas)."
+  },
+  {
+   "id": "6c65a177-64cd-4702-ab1c-a76d1fc2bcec",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Tecnologías e ingeniería cuántica combinan Ingeniería y tecnología con Ciencias naturales (física)."
+  }
+ ]
+}
