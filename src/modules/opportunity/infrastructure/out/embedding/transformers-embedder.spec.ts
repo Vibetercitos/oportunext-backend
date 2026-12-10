@@ -67,4 +67,39 @@ describe('TransformersEmbedder', () => {
   it('el modelo fija su revisión en la versión de los vectores', () => {
     expect(new TransformersEmbedder().modelVersion).toBe('multilingual-e5-small-q8@761b726-single');
   });
+
+  it('cuenta las consultas que vuelven a solo palabras: tardías, rechazadas o fallidas', async () => {
+    let clock = 0;
+    const reports: unknown[] = [];
+    const model = blockingExtractor();
+    const embedder = new TransformersEmbedder({
+      load: () => Promise.resolve(model.extractor),
+      now: () => clock,
+      report: (stats) => reports.push(stats),
+    });
+
+    // Five queries take the model and the queue; the sixth is rejected.
+    const running = [1, 2, 3, 4, 5].map((i) => embedder.embed([`query: q${i}`]));
+    await flush();
+    await expect(embedder.embed(['query: q6'])).rejects.toThrow('Embedding queue is full');
+    model.release();
+    await flush();
+    clock = 2000; // the other four finish after the search stopped waiting
+    for (let i = 0; i < 4; i++) {
+      model.release();
+      await flush();
+    }
+    await Promise.all(running);
+    await embedder.embed(['query: q1']); // cached
+    const passage = embedder.embed(['passage: not a search']);
+    await flush();
+    model.release();
+    await passage;
+
+    embedder.reportQueries();
+
+    expect(reports).toEqual([
+      { cached: 1, computed: 1, late: 4, rejected: 1, failed: 0, maxMs: 2000 },
+    ]);
+  });
 });

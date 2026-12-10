@@ -1,5 +1,6 @@
 import { Logger } from '@nestjs/common';
 import { EmbeddingPort } from '../../../application/ports/embedding.port.js';
+import { QUERY_EMBEDDING_TIMEOUT_MS } from '../../../domain/semantic-search.js';
 
 /** Hugging Face id of the ONNX export of multilingual-e5-small. */
 export const E5_MODEL_ID = 'Xenova/multilingual-e5-small';
@@ -26,6 +27,34 @@ const LOAD_RETRY_MS = 5 * 60_000;
 /** Vectors of single texts (queries) kept: paging repeats the same query. */
 const CACHE_SIZE = 256;
 
+/** How often the summary of the query embeddings is logged, if any. */
+const REPORT_EVERY_MS = 60_000;
+
+/** Outcomes of the query embeddings (single texts) since the last report. */
+export interface QueryEmbeddingStats {
+  /** Answered from the cache, without the model. */
+  cached: number;
+  /** Computed in time for the search. */
+  computed: number;
+  /** Took longer than the search waits: it used words alone. */
+  late: number;
+  /** Rejected because the queue was full: words alone. */
+  rejected: number;
+  /** The model failed or was not loaded: words alone. */
+  failed: number;
+  /** Slowest computed or late query, waiting in the queue included. */
+  maxMs: number;
+}
+
+const noQueries = (): QueryEmbeddingStats => ({
+  cached: 0,
+  computed: 0,
+  late: 0,
+  rejected: 0,
+  failed: 0,
+  maxMs: 0,
+});
+
 export type Extractor = (
   texts: string[],
   options: { pooling: 'mean'; normalize: true },
@@ -41,6 +70,8 @@ export interface TransformersEmbedderOptions {
   /** Replaces loading the real model (tests). */
   load?: () => Promise<Extractor>;
   now?: () => number;
+  /** Receives each summary of the query embeddings; logs it by default. */
+  report?: (stats: QueryEmbeddingStats) => void;
 }
 
 /**
@@ -65,10 +96,30 @@ export class TransformersEmbedder extends EmbeddingPort {
   private readonly waiting: (() => void)[] = [];
   private readonly cache = new Map<string, number[]>();
   private readonly now: () => number;
+  private stats = noQueries();
+  private reporter: ReturnType<typeof setInterval> | null = null;
 
   constructor(private readonly options: TransformersEmbedderOptions = {}) {
     super();
     this.now = options.now ?? Date.now;
+  }
+
+  /**
+   * Logs and resets the counts of the query embeddings. Every search that
+   * fell back to words alone is in `late`, `rejected` or `failed`.
+   */
+  reportQueries(): void {
+    const stats = this.stats;
+    this.stats = noQueries();
+    if (stats.cached + stats.computed + stats.late + stats.rejected + stats.failed === 0) return;
+    if (this.options.report) return this.options.report(stats);
+    const fallbacks = stats.late + stats.rejected + stats.failed;
+    const line =
+      `Query embeddings: ${stats.computed} computed, ${stats.cached} cached, ` +
+      `${fallbacks} fell back to words (late ${stats.late}, rejected ${stats.rejected}, ` +
+      `failed ${stats.failed}), slowest ${stats.maxMs} ms`;
+    if (fallbacks > 0) this.logger.warn(line);
+    else this.logger.log(line);
   }
 
   /** Starts loading the model without waiting. */
@@ -78,15 +129,48 @@ export class TransformersEmbedder extends EmbeddingPort {
 
   async embed(texts: string[]): Promise<number[][]> {
     if (texts.length === 0) return [];
-    const cached = texts.length === 1 ? this.cache.get(texts[0]) : undefined;
-    if (cached) return [cached];
-    const vectors = await this.limited(async () => {
+    if (texts.length > 1) return this.compute(texts);
+    // A single text is a search query (the job sends one passage per call too,
+    // but it is not a search: only queries are counted, by their prefix).
+    const isQuery = texts[0].startsWith('query: ');
+    const cached = this.cache.get(texts[0]);
+    if (cached) {
+      if (isQuery) this.count('cached');
+      return [cached];
+    }
+    const started = this.now();
+    try {
+      const vectors = await this.compute(texts);
+      this.remember(texts[0], vectors[0]);
+      if (isQuery) {
+        const ms = this.now() - started;
+        this.count(ms > QUERY_EMBEDDING_TIMEOUT_MS ? 'late' : 'computed', ms);
+      }
+      return vectors;
+    } catch (error) {
+      if (isQuery) {
+        const full = error instanceof Error && error.message === 'Embedding queue is full';
+        this.count(full ? 'rejected' : 'failed');
+      }
+      throw error;
+    }
+  }
+
+  private compute(texts: string[]): Promise<number[][]> {
+    return this.limited(async () => {
       const extractor = await this.load();
       const output = await extractor(texts, { pooling: 'mean', normalize: true });
       return output.tolist();
     });
-    if (texts.length === 1) this.remember(texts[0], vectors[0]);
-    return vectors;
+  }
+
+  private count(outcome: Exclude<keyof QueryEmbeddingStats, 'maxMs'>, ms = 0): void {
+    this.stats[outcome]++;
+    this.stats.maxMs = Math.max(this.stats.maxMs, ms);
+    if (!this.reporter) {
+      this.reporter = setInterval(() => this.reportQueries(), REPORT_EVERY_MS);
+      this.reporter.unref();
+    }
   }
 
   private async limited<T>(task: () => Promise<T>): Promise<T> {
