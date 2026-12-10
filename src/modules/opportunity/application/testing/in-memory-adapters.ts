@@ -9,6 +9,7 @@ import {
   type OpportunityProps,
   type OpportunityStatus,
 } from '../../domain/opportunity.js';
+import { EmbeddingPort } from '../ports/embedding.port.js';
 import { type GeocodingQuery, GeocodingPort } from '../ports/geocoding.port.js';
 import {
   OpportunityImageStoragePort,
@@ -214,5 +215,24 @@ export class FakeImageStorage extends OpportunityImageStoragePort {
   async delete(publicId: string) {
     this.uploads.delete(publicId);
     this.deleted.push(publicId);
+  }
+}
+
+/** Records the texts it gets; answers with `respond`, by default [1, 0, 0] each. */
+export class FakeEmbedder extends EmbeddingPort {
+  readonly modelVersion = 'fake-v1';
+  texts: string[][] = [];
+
+  constructor(
+    private readonly respond: (texts: string[]) => Promise<number[][]> = (
+      texts,
+    ) => Promise.resolve(texts.map(() => [1, 0, 0])),
+  ) {
+    super();
+  }
+
+  embed(texts: string[]): Promise<number[][]> {
+    this.texts.push(texts);
+    return this.respond(texts);
   }
 }

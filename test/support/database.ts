@@ -10,6 +10,7 @@ import {
   DistrictOrmEntity,
   ProvinceOrmEntity,
 } from '../../src/modules/location/infrastructure/out/persistence/location.orm.entity.js';
+import { OpportunityEmbeddingOrmEntity } from '../../src/modules/opportunity/infrastructure/out/embedding/opportunity-embedding.orm.entity.js';
 import { GeocodingCacheOrmEntity } from '../../src/modules/opportunity/infrastructure/out/geocoding/geocoding-cache.orm.entity.js';
 import {
   OpportunityImageOrmEntity,
@@ -42,6 +43,7 @@ export function createTestDataSource(): DataSource {
       OpportunityOrmEntity,
       OpportunityImageOrmEntity,
       GeocodingCacheOrmEntity,
+      OpportunityEmbeddingOrmEntity,
       ApplicationOrmEntity,
       AuditLogOrmEntity,
       ReportOrmEntity,

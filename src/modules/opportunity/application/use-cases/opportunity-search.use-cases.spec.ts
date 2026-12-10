@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import type { Page } from '../../../../shared/application/pagination.js';
 import type { Actor } from '../../../../shared/domain/actor.js';
 import {
@@ -5,6 +6,10 @@ import {
   ValidationError,
 } from '../../../../shared/domain/application-error.js';
 import { ProfileLocationMissingError } from '../../domain/errors.js';
+import {
+  QUERY_EMBEDDING_TIMEOUT_MS,
+  SEMANTIC_MIN_SIMILARITY,
+} from '../../domain/semantic-search.js';
 import {
   type GeoPoint,
   type OpportunityDetailRecord,
@@ -17,6 +22,7 @@ import {
   type VolunteerDistrictNames,
 } from '../ports/volunteer-location.port.js';
 import {
+  FakeEmbedder,
   FakeImageStorage,
   FakeLocations,
   FixedClock,
@@ -103,7 +109,7 @@ class Profiles extends VolunteerLocationPort {
   }
 }
 
-function setup() {
+function setup(embeddings = new FakeEmbedder()) {
   const search = new RecordingSearch();
   const profiles = new Profiles();
   const references = new ReferenceResolver(profiles, new FakeLocations());
@@ -112,11 +118,13 @@ function setup() {
   return {
     search,
     profiles,
+    embeddings,
     searchOpportunities: new SearchOpportunities(
       search,
       references,
       storage,
       clock,
+      embeddings,
     ),
     getDetail: new GetOpportunityDetail(search, references, storage, clock),
   };
@@ -282,6 +290,68 @@ describe('Búsqueda de convocatorias', () => {
         pageSize: 20,
       }),
     ).rejects.toThrow(ValidationError);
+  });
+});
+
+describe('Búsqueda por significado', () => {
+  it('con texto, envía el vector de la consulta con el prefijo de E5', async () => {
+    const { search, embeddings, searchOpportunities } = setup();
+    await searchOpportunities.execute(VOLUNTEER, {
+      q: ' ayudar a niños ',
+      page: 1,
+      pageSize: 20,
+    });
+
+    expect(embeddings.texts).toEqual([['query: ayudar a niños']]);
+    expect(search.criteria?.semantic).toEqual({
+      vector: [1, 0, 0],
+      modelVersion: 'fake-v1',
+      candidates: 30,
+      minSimilarity: SEMANTIC_MIN_SIMILARITY,
+    });
+  });
+
+  it('sin texto no usa el modelo', async () => {
+    const { search, embeddings, searchOpportunities } = setup();
+    await searchOpportunities.execute(VOLUNTEER, { page: 1, pageSize: 20 });
+
+    expect(embeddings.texts).toEqual([]);
+    expect(search.criteria?.semantic).toBeUndefined();
+  });
+
+  it('Modelo no disponible: busca solo por palabras, sin error', async () => {
+    const { search, searchOpportunities } = setup(
+      new FakeEmbedder(() => Promise.reject(new Error('model failed'))),
+    );
+    const result = await searchOpportunities.execute(VOLUNTEER, {
+      q: 'lectura',
+      page: 1,
+      pageSize: 20,
+    });
+
+    expect(result.total).toBe(1);
+    expect(search.criteria?.text).toBe('lectura');
+    expect(search.criteria?.semantic).toBeUndefined();
+  });
+
+  it('Modelo lento: no espera más del límite y busca solo por palabras', async () => {
+    vi.useFakeTimers();
+    try {
+      const { search, searchOpportunities } = setup(
+        new FakeEmbedder(() => new Promise(() => undefined)),
+      );
+      const pending = searchOpportunities.execute(VOLUNTEER, {
+        q: 'lectura',
+        page: 1,
+        pageSize: 20,
+      });
+      await vi.advanceTimersByTimeAsync(QUERY_EMBEDDING_TIMEOUT_MS);
+      await pending;
+
+      expect(search.criteria?.semantic).toBeUndefined();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

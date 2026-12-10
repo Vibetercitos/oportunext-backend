@@ -34,6 +34,16 @@ import {
   ReferenceResolver,
   SearchOpportunities,
 } from './application/use-cases/opportunity-search.use-cases.js';
+import { EmbeddingPort } from './application/ports/embedding.port.js';
+import { OpportunityEmbeddingRepositoryPort } from './application/ports/opportunity-embedding.repository.port.js';
+import { RefreshOpportunityEmbeddings } from './application/use-cases/refresh-opportunity-embeddings.use-case.js';
+import { EmbeddingRefreshScheduler } from './infrastructure/in/jobs/embedding-refresh.scheduler.js';
+import { OpportunityEmbeddingOrmEntity } from './infrastructure/out/embedding/opportunity-embedding.orm.entity.js';
+import {
+  DisabledEmbedder,
+  TransformersEmbedder,
+} from './infrastructure/out/embedding/transformers-embedder.js';
+import { TypeOrmOpportunityEmbeddings } from './infrastructure/out/embedding/typeorm-opportunity-embeddings.js';
 import { VisibleOpportunitiesOfOrganization } from './application/use-cases/organization-opportunities.js';
 import {
   CreateOpportunity,
@@ -104,6 +114,7 @@ const clock = Clock;
       OpportunityOrmEntity,
       OpportunityImageOrmEntity,
       GeocodingCacheOrmEntity,
+      OpportunityEmbeddingOrmEntity,
     ]),
     LocationModule,
     ApplicationCountModule,
@@ -161,12 +172,52 @@ const clock = Clock;
         new OpportunityDirectory(repository, systemClock),
       inject: [opportunities, clock],
     },
+    {
+      provide: EmbeddingPort,
+      useFactory: (config: ConfigService<Env, true>) => {
+        if (config.get('EMBEDDINGS_PROVIDER', { infer: true }) !== 'transformers') {
+          return new DisabledEmbedder();
+        }
+        const embedder = new TransformersEmbedder({
+          cacheDir: config.get('EMBEDDINGS_CACHE_DIR', { infer: true }),
+          allowRemoteModels: config.get('EMBEDDINGS_ALLOW_REMOTE', { infer: true }),
+        });
+        // Loads in the background so the first search does not pay it.
+        embedder.warmUp();
+        return embedder;
+      },
+      inject: [ConfigService],
+    },
+    {
+      provide: OpportunityEmbeddingRepositoryPort,
+      useClass: TypeOrmOpportunityEmbeddings,
+    },
+    useCase(RefreshOpportunityEmbeddings, [
+      OpportunityEmbeddingRepositoryPort,
+      EmbeddingPort,
+      clock,
+    ]),
+    {
+      provide: EmbeddingRefreshScheduler,
+      useFactory: (
+        config: ConfigService<Env, true>,
+        refresh: RefreshOpportunityEmbeddings,
+      ) =>
+        config.get('EMBEDDINGS_PROVIDER', { infer: true }) === 'transformers'
+          ? new EmbeddingRefreshScheduler(
+              refresh,
+              config.get('EMBEDDINGS_REFRESH_MINUTES', { infer: true }),
+            )
+          : null,
+      inject: [ConfigService, RefreshOpportunityEmbeddings],
+    },
     useCase(ReferenceResolver, [VolunteerLocationPort, LocationPort]),
     useCase(SearchOpportunities, [
       OpportunitySearchPort,
       ReferenceResolver,
       storage,
       clock,
+      EmbeddingPort,
     ]),
     useCase(GetOpportunityDetail, [
       OpportunitySearchPort,

@@ -43,6 +43,21 @@ export interface SearchCriteria extends PageQuery {
   deadline?: { from: string; to: string } | null;
   /** Only one origin; absent = both. Recommendations use native only. */
   origin?: OpportunityOrigin;
+  /**
+   * With text: the vector of the query, to add the opportunities nearest in
+   * meaning and order by relevance (RRF). Absent = words only.
+   */
+  semantic?: SemanticQuery;
+}
+
+export interface SemanticQuery {
+  vector: number[];
+  /** Only vectors of this model are compared. */
+  modelVersion: string;
+  /** Nearest opportunities taken before the fusion. */
+  candidates: number;
+  /** Minimum cosine similarity of a candidate. */
+  minSimilarity: number;
 }
 
 /** An opportunity as volunteers see it; never internal data. */

@@ -31,7 +31,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:16-alpine
+        image: pgvector/pgvector:pg16
         env:
           POSTGRES_USER: oportunext
           POSTGRES_PASSWORD: oportunext
@@ -72,6 +72,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+        env:
+          # Solo los binarios de CPU de ONNX Runtime, sin descargar CUDA.
+          ONNXRUNTIME_NODE_INSTALL: skip
 
       - name: Lint
         run: npm run lint
@@ -84,6 +87,16 @@ jobs:
 
       - name: E2E tests
         run: npm run test:e2e
+
+      # Modelo de la búsqueda semántica en caché entre ejecuciones (~130 MB).
+      - name: Cache embedding model
+        uses: actions/cache@v4
+        with:
+          path: .cache/models
+          key: embedding-model-multilingual-e5-small-q8-761b726
+
+      - name: Evaluación de la búsqueda semántica (MRR@10)
+        run: npm run eval:search
 
       - name: Build
         run: npm run build

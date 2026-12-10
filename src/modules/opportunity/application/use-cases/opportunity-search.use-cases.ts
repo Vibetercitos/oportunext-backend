@@ -14,6 +14,13 @@ import {
   type OpportunityModality,
   type TimeSlot,
 } from '../../domain/opportunity.js';
+import {
+  QUERY_EMBEDDING_TIMEOUT_MS,
+  queryText,
+  SEMANTIC_CANDIDATES,
+  SEMANTIC_MIN_SIMILARITY,
+} from '../../domain/semantic-search.js';
+import type { EmbeddingPort } from '../ports/embedding.port.js';
 import type { OpportunityImageStoragePort } from '../ports/opportunity-image-storage.port.js';
 import {
   type GeoPoint,
@@ -23,6 +30,7 @@ import {
   SEARCH_RADII_KM,
   type SearchCriteria,
   type SearchRadiusKm,
+  type SemanticQuery,
 } from '../ports/opportunity-search.port.js';
 import type { VolunteerLocationPort } from '../ports/volunteer-location.port.js';
 
@@ -128,14 +136,39 @@ export function presentSummary(
   };
 }
 
-/** Text, filters, location and "cerca de mí" over visible opportunities. */
+/**
+ * Text, filters, location and "cerca de mí" over visible opportunities. With
+ * text, it also searches by meaning; if the model fails or takes too long,
+ * by words alone.
+ */
 export class SearchOpportunities {
   constructor(
     private readonly search: OpportunitySearchPort,
     private readonly references: ReferenceResolver,
     private readonly storage: OpportunityImageStoragePort,
     private readonly clock: Clock,
+    private readonly embeddings: EmbeddingPort,
   ) {}
+
+  private async semanticQuery(text: string): Promise<SemanticQuery | null> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<null>((resolve) => {
+      timer = setTimeout(() => resolve(null), QUERY_EMBEDDING_TIMEOUT_MS);
+    });
+    const embedding = this.embeddings
+      .embed([queryText(text)])
+      .then(([vector]) => vector ?? null)
+      .catch(() => null);
+    const vector = await Promise.race([embedding, timeout]);
+    clearTimeout(timer);
+    if (!vector) return null;
+    return {
+      vector,
+      modelVersion: this.embeddings.modelVersion,
+      candidates: SEMANTIC_CANDIDATES,
+      minSimilarity: SEMANTIC_MIN_SIMILARITY,
+    };
+  }
 
   async execute(actor: Actor | null, query: SearchQuery): Promise<SearchResult> {
     const radiusKm = query.radiusKm ?? 10;
@@ -153,8 +186,10 @@ export class SearchOpportunities {
       throw new ValidationError([{ field: 'deadlineTo', message: 'Must be on or after deadlineFrom' }]);
     }
     const reference = await this.references.resolve(actor, query);
+    const text = query.q?.trim() || null;
+    const semantic = text ? await this.semanticQuery(text) : null;
     const criteria: SearchCriteria = {
-      text: query.q?.trim() || null,
+      text,
       categories: query.category ?? [],
       types: query.type ?? [],
       modalities: query.modality ?? [],
@@ -179,6 +214,7 @@ export class SearchOpportunities {
       today: limaDate(this.clock.now()),
       page: query.page,
       pageSize: query.pageSize,
+      ...(semantic ? { semantic } : {}),
     };
     const page = await this.search.search(criteria);
     return {
