@@ -14,6 +14,8 @@ export default defineConfig({
     // values the app needs besides the database.
     env: {
       NODE_ENV: 'test',
+      // The e2e tests run the classifier job by hand, never on bootstrap.
+      FIELD_CLASSIFICATION_ENABLED: 'false',
       JWT_SECRET: 'e2e-secret-with-at-least-32-characters',
       // Cost 4 keeps the e2e fast; production uses 12.
       BCRYPT_COST: '4',

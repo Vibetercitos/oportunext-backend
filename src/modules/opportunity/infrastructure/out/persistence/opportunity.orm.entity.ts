@@ -1,4 +1,5 @@
 import type { Funding, OpportunityOrigin, OpportunityType, StudyLevel } from '../../../domain/opportunity-kind.js';
+import { FIELD_SOURCES, type FieldSource, type OpportunityField } from '../../../domain/opportunity-field.js';
 import {
   Column,
   Entity,
@@ -58,6 +59,7 @@ const coordinate = (name: string) =>
 @Index('IDX_opportunities_search_vector', { synchronize: false })
 @Index('IDX_opportunities_time_slots', { synchronize: false })
 @Index('IDX_opportunities_earth', { synchronize: false })
+@Index('IDX_opportunities_fields', { synchronize: false })
 export class OpportunityOrmEntity {
   @PrimaryColumn({ type: 'uuid', primaryKeyConstraintName: 'PK_opportunities' })
   id: string;
@@ -111,6 +113,37 @@ export class OpportunityOrmEntity {
 
   @Column({ name: 'last_checked_at', type: 'timestamptz', nullable: true })
   lastCheckedAt: Date | null;
+
+  /**
+   * Academic fields (add-clasificacion-areas). Read-only here: only the
+   * classifier job and the administrator's correction write them, with SQL,
+   * so saving an opportunity never overwrites a classification.
+   */
+  @Column({ type: 'text', array: true, default: () => "'{}'", insert: false, update: false })
+  fields: OpportunityField[];
+
+  @Column({ name: 'field_confidence', type: 'real', nullable: true, insert: false, update: false })
+  fieldConfidence: number | null;
+
+  @Column({ name: 'field_model_version', type: 'varchar', length: 40, nullable: true, insert: false, update: false })
+  fieldModelVersion: string | null;
+
+  @Column({ name: 'field_input_hash', type: 'char', length: 64, nullable: true, insert: false, update: false })
+  fieldInputHash: string | null;
+
+  @Column({
+    name: 'field_source',
+    type: 'enum',
+    enum: FIELD_SOURCES,
+    enumName: 'opportunity_field_source',
+    nullable: true,
+    insert: false,
+    update: false,
+  })
+  fieldSource: FieldSource | null;
+
+  @Column({ name: 'field_classified_at', type: 'timestamptz', nullable: true, insert: false, update: false })
+  fieldClassifiedAt: Date | null;
 
   @Column({
     type: 'enum',

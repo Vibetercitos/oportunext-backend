@@ -1,0 +1,484 @@
+{
+ "model": "gemini-3.6-flash",
+ "modelVersion": "gemini-3.6-flash",
+ "temperature": 0,
+ "guideVersion": "1.0",
+ "createdAt": "2026-12-10T02:31:57-0500",
+ "usage": {
+  "promptTokenCount": 6061,
+  "candidatesTokenCount": 4916,
+  "totalTokenCount": 21215,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 6061
+   }
+  ],
+  "thoughtsTokenCount": 10238,
+  "serviceTier": "standard"
+ },
+ "labels": [
+  {
+   "id": "6c6eff24-29be-4c1b-90dd-3fbc9f29753d",
+   "fields": [
+    "social_sciences",
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina docencia/educación (ciencias sociales) y aprendizaje de lenguas extranjeras (humanidades)."
+  },
+  {
+   "id": "6eed6275-8500-409f-997e-6a878671203f",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y Adaptación 1: Sistemas de información geográfica y teledetección corresponden a tecnologías y tratamiento de datos (ingeniería)."
+  },
+  {
+   "id": "6f2a0cb6-9eca-472b-afcb-a2eec750739d",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Caso de la sección 4: Gestión de proyectos culturales pertenece a humanidades y artes."
+  },
+  {
+   "id": "6f500e5b-cce0-448f-9d3f-1902967e518d",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: Dirección, gestión y finanzas (planes y fondos de pensiones) pertenecen a ciencias sociales."
+  },
+  {
+   "id": "6f8bdae3-fc33-49dd-8096-93fc0b4a61ff",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y Adaptación 1: Ingeniería de software, datos e inteligencia artificial pertenecen a ingeniería y tecnología."
+  },
+  {
+   "id": "6fce1749-2f2b-471d-b0ec-bc13fcc1a406",
+   "fields": [
+    "agricultural_sciences",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina gestión forestal (ciencias agrícolas) y gestión de la naturaleza/ecología (ciencias naturales)."
+  },
+  {
+   "id": "6feb48d0-af75-4dd4-aa28-fb1398183815",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina nanociencia (ciencias naturales) y nanotecnología (ingeniería y tecnología)."
+  },
+  {
+   "id": "7078fce5-2d65-4e20-9347-2c63c69ae5ca",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: La ingeniería de membranas corresponde a ingeniería y tecnología."
+  },
+  {
+   "id": "70975e64-66fa-4b79-bcdc-aa14c4149ed6",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: La educación y la intervención socioeducativa pertenecen a ciencias sociales."
+  },
+  {
+   "id": "70d64ec5-7696-4665-b80a-0ba5113be575",
+   "fields": [
+    "natural_sciences",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina el estudio de riesgos naturales (ciencias naturales) con su planificación y gestión (ciencias sociales)."
+  },
+  {
+   "id": "7105908b-7f84-4470-9d4e-2daf436a02c5",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: Nanoingeniería química pertenece a ingeniería y tecnología."
+  },
+  {
+   "id": "710e82dc-9ad6-44da-acad-0179c343e52d",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: Las prácticas artísticas y visuales se clasifican en humanidades y artes."
+  },
+  {
+   "id": "7131c890-6dc1-4fad-9a7f-d6bede6bc99c",
+   "fields": [
+    "agricultural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: La gestión forestal (Forestry) se clasifica en ciencias agrícolas y veterinarias."
+  },
+  {
+   "id": "717ea754-31e2-4efc-9ea0-a6232db9f339",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ejemplo de la regla 5: Beca general de grado/posgrado sin disciplina especificada en el texto."
+  },
+  {
+   "id": "71cd5ca8-5346-45fa-8cc3-8347ee234455",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y Adaptación 1: Telecomunicaciones avanzadas y visión por computador se clasifican en ingeniería y tecnología."
+  },
+  {
+   "id": "722bd8c7-5242-481c-9319-2190475e0494",
+   "fields": [
+    "natural_sciences",
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ejemplo explícito de la regla 3: Microbiología (ciencias naturales) aplicada a la salud pública y enfermedades infecciosas (ciencias médicas)."
+  },
+  {
+   "id": "72571085-eb05-46b9-9145-6a1043d3e0ab",
+   "fields": [
+    "natural_sciences",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina ciencias ambientales (ciencias naturales) con políticas y gestión ambiental (ciencias sociales)."
+  },
+  {
+   "id": "72634684-6ff5-4b37-be8e-37b53bce4332",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Caso de la sección 4: La mediación y resolución de conflictos se clasifica en ciencias sociales."
+  },
+  {
+   "id": "728cbd11-eb6d-49ac-a684-d4306f305c32",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: Los estudios de género forman parte de la sociología/ciencias sociales."
+  },
+  {
+   "id": "72985d25-8ded-46eb-8800-de6516d88248",
+   "fields": [
+    "humanities",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina patrimonio cultural y religioso (humanidades) con liderazgo responsable y gestión (ciencias sociales)."
+  },
+  {
+   "id": "7336db0b-7b3f-493e-92d1-b5b5fd69e601",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: Derechos humanos pertenece al campo del derecho y las ciencias políticas en ciencias sociales."
+  },
+  {
+   "id": "747e047b-fcb2-427d-ab25-3fbec84e250e",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: La química analítica se clasifica en ciencias naturales."
+  },
+  {
+   "id": "74e4cf08-aeba-48bd-ab73-72e69443891c",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: El desarrollo internacional y la cooperación forman parte de las ciencias sociales."
+  },
+  {
+   "id": "751da22a-5be3-47a8-b363-32846a1774bd",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Convocatoria de becas doctorales sin especificación de disciplina en el texto."
+  },
+  {
+   "id": "75458e54-6a81-41aa-a8b1-b32869c0773d",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y Registro de cambios: El derecho público se clasifica en ciencias sociales."
+  },
+  {
+   "id": "75751cbb-997d-4dea-807a-e370ba4b52cf",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: La acción humanitaria y la cooperación internacional pertenecen a ciencias sociales."
+  },
+  {
+   "id": "75d1106a-cc5c-423c-a53e-6b300353df92",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: Derecho parlamentario, estudios legislativos y elecciones pertenecen a derecho y ciencias políticas (ciencias sociales)."
+  },
+  {
+   "id": "76c10d3f-f392-4e66-9922-88da140d5304",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Caso de la sección 4: Construcción, edificación y eficiencia energética se clasifican en ingeniería y tecnología."
+  },
+  {
+   "id": "76f4e0a9-2cf1-4377-88ac-3e801e48b2b0",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: Música se clasifica en humanidades y artes."
+  },
+  {
+   "id": "7704f33a-128c-4c88-84ad-b3a330ccf775",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: Ciencia de materiales está explícitamente clasificada en ingeniería y tecnología."
+  },
+  {
+   "id": "77792152-4707-4212-8270-d050b35e6339",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina biofísica (ciencias naturales) y biotecnología cuantitativa (ingeniería y tecnología)."
+  },
+  {
+   "id": "777f1153-0ace-4315-8296-9c7c511fbbfd",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Convocatoria de beca general para estudiantes sin mención de materia académica."
+  },
+  {
+   "id": "78871aac-8eb8-4ff2-b817-daf94ccf0a1f",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: Enfermería y atención a la salud pertenecen a ciencias médicas y de la salud; se ignora el patrocinador."
+  },
+  {
+   "id": "78acef0f-7886-4ced-acdb-082320b7cdfd",
+   "fields": [
+    "medical_sciences",
+    "agricultural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina enfermedades infecciosas humanas (ciencias médicas) con la aproximación One Health/sanidad animal (ciencias agrícolas y veterinarias)."
+  },
+  {
+   "id": "791179bc-8c84-464e-b1a3-fdfa512dd7a8",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: Neurociencia se incluye en ciencias médicas y de la salud según la tabla de la sección 2."
+  },
+  {
+   "id": "79365e94-f17a-4b25-86d7-aa4e5111eac1",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: El derecho ambiental es una disciplina del derecho (ciencias sociales)."
+  },
+  {
+   "id": "7a0f00be-6bd7-40a6-ba03-354d6ea8a6d5",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: La ingeniería de sistemas multifásicos pertenece a ingeniería y tecnología."
+  },
+  {
+   "id": "7a37ab65-d49a-45b3-aad3-81ada7f6a35f",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ejemplo explícito de la tabla de la sección 2: Historia del arte pertenece a humanidades y artes."
+  },
+  {
+   "id": "7aeba9e5-a977-41e8-accd-4eb56709822b",
+   "fields": [
+    "humanities",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina diseño de servicios (humanidades) con estrategia e innovación (ciencias sociales)."
+  },
+  {
+   "id": "7cb29a27-0d93-4fcb-ad34-ebe60edfab56",
+   "fields": [
+    "agricultural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ejemplo explícito de la tabla de la sección 2 y Adaptación 2: Calidad y seguridad alimentaria va en ciencias agrícolas."
+  },
+  {
+   "id": "7e286578-0569-4063-b784-ada57e1dd9e4",
+   "fields": [
+    "engineering",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina tecnologías de la información (ingeniería y tecnología) con su impacto en la sociedad (ciencias sociales)."
+  },
+  {
+   "id": "7e8686c9-5fc1-4568-afa2-14e4f0c4d7c7",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "doubt": true,
+   "note": "El título habla de biotecnología de forma genérica sin indicar si se aplica a salud, industria o agricultura.",
+   "reason": "Caso de la sección 4 y Regla 3: Biotecnología general sin aplicación especificada se asigna provisionalmente a ciencias naturales e ingeniería."
+  },
+  {
+   "id": "7ec595b8-64f2-494b-be64-f1e7fc7c0dfd",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: Ecología del cambio global y biodiversidad forman parte de las ciencias naturales."
+  },
+  {
+   "id": "7f6782f0-3ffb-4732-b473-4d61d15c9da5",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: La física nuclear forma parte de las ciencias naturales."
+  },
+  {
+   "id": "7fb129e6-1e26-4a03-8da7-b76e3f199751",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Programa general de becas internacionales sin disciplina académica en el texto."
+  },
+  {
+   "id": "7fff724f-a8fd-48ef-a808-5c25775a0d0e",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: Relaciones internacionales y diplomacia/gestión empresarial pertenecen a ciencias sociales."
+  },
+  {
+   "id": "8060f9b4-a441-4397-9c8e-cbc9b1df1132",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: La investigación en educación pertenece a ciencias sociales; se ignora el patrocinador."
+  },
+  {
+   "id": "82135f45-e9d7-4e36-8299-77959e37f159",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Estancias de investigación abiertas (fellowships) sin tema o disciplina especificada."
+  },
+  {
+   "id": "83734a7b-007b-4492-99e2-a61b5c8eb7f3",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y Adaptación 1: Procesamiento de imágenes, visión por computador e inteligencia artificial pertenecen a ingeniería y tecnología."
+  },
+  {
+   "id": "842cfac3-00b1-42c4-9d90-23a3eb398c42",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: El análisis y restauración de hábitats y ecosistemas pertenecen a ciencias naturales."
+  }
+ ]
+}

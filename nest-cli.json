@@ -3,6 +3,12 @@
   "collection": "@nestjs/schematics",
   "sourceRoot": "src",
   "compilerOptions": {
-    "deleteOutDir": true
+    "deleteOutDir": true,
+    "assets": [
+      {
+        "include": "modules/opportunity/infrastructure/out/field-classifier/model.json",
+        "outDir": "dist"
+      }
+    ]
   }
 }

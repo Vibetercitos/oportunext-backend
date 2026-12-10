@@ -1,4 +1,5 @@
 import type { Funding, OpportunityOrigin, OpportunityType, StudyLevel } from '../../domain/opportunity-kind.js';
+import type { OpportunityField } from '../../domain/opportunity-field.js';
 import type {
   Page,
   PageQuery,
@@ -41,6 +42,11 @@ export interface SearchCriteria extends PageQuery {
    * in this range, soonest first. Null = no deadline filter.
    */
   deadline?: { from: string; to: string } | null;
+  /**
+   * Academic fields (add-clasificacion-areas): opportunities that share one of
+   * them or are open to any field. Empty or absent = no filter.
+   */
+  fields?: OpportunityField[];
   /** Only one origin; absent = both. Recommendations use native only. */
   origin?: OpportunityOrigin;
   /**
@@ -84,6 +90,8 @@ export interface OpportunitySummaryRecord {
   eligibility: string | null;
   /** The deadline (`endDate`) was estimated from the previous cycle of the source. */
   deadlineEstimated: boolean;
+  /** Academic fields; [] when not classified (native ones are never classified). */
+  fields: OpportunityField[];
   place: { district: string; province: string; department: string } | null;
   point: GeoPoint | null;
   coverPublicId: string | null;

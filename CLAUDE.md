@@ -71,6 +71,7 @@ Los ADR viven en el repo privado `oportunext-arquitectura`, que la revisión aut
 | ADR-023 | Las fuentes oficiales son adaptadores de `OpportunitySource`; la ingesta escribe solo por `ExternalOpportunityCatalogPort`, y una fuente que falla o vuelve vacía no retira su catálogo. |
 | ADR-024 | Las métricas (RF-11) se registran como eventos y se consultan por rango de fechas. |
 | ADR-025 | Búsqueda semántica: `multilingual-e5-small` (Transformers.js, ONNX) en el proceso del API detrás de `EmbeddingPort`, cargado solo con `EMBEDDINGS_PROVIDER=transformers`. Es la única excepción a "ningún modelo en la petición" (ADR-018): vectorizar la consulta, con tiempo límite y vuelta a full-text si falla. Los vectores de las convocatorias los calcula un job fuera de la petición y se guardan en `opportunity_embeddings` con pgvector. La fusión con full-text es RRF; el umbral se calibra con `npm run eval:search`. |
+| ADR-026 | Clasificación por área académica: un modelo entrenado fuera de línea (embeddings e5 de ADR-025 + reglas de palabras clave, regresión logística) se versiona como `model.json` y predice en un job del API (`ClassifyOpportunityFields`), nunca en la petición ni en la ingesta. Sin embeddings clasifica solo con las reglas (`rules-v1`). La corrección del administrador (`field_source = manual`) nunca se sobrescribe. La calidad se controla con `npm run eval:fields` sobre un conjunto de prueba etiquetado a ciegas por una persona. |
 
 ## Idioma del código
 
@@ -94,6 +95,7 @@ Los ADR viven en el repo privado `oportunext-arquitectura`, que la revisión aut
 | Estados de postulación: enviada, en revisión, aceptada, rechazada, retirada | `submitted`, `in_review`, `accepted`, `rejected`, `withdrawn` |
 | Estados de denuncia: pendiente, desestimada, confirmada | `pending`, `dismissed`, `upheld` |
 | Categoría de convocatoria: educación, medio ambiente, salud, cultura, animales, alimentación | `education`, `environment`, `health`, `culture`, `animals`, `food` |
+| Área académica: ciencias naturales, ingeniería y tecnología, ciencias médicas y de la salud, ciencias agrícolas y veterinarias, ciencias sociales, humanidades y artes, cualquier área | `field` (`natural_sciences`, `engineering`, `medical_sciences`, `agricultural_sciences`, `social_sciences`, `humanities`, `any_field`). No es `area`, que es el área geográfica del INEI en la búsqueda |
 | Modalidad: presencial, híbrida, virtual | `in_person`, `hybrid`, `remote` |
 | Ubicación, ubigeo (departamento, provincia, distrito) | `location` (`department`, `province`, `district`) |
 | Habilidades deseadas, requisitos, cupos, horario | `skills`, `requirements`, `slots`, `schedule` |

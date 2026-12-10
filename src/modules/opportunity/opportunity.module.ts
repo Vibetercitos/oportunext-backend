@@ -44,6 +44,19 @@ import {
   TransformersEmbedder,
 } from './infrastructure/out/embedding/transformers-embedder.js';
 import { TypeOrmOpportunityEmbeddings } from './infrastructure/out/embedding/typeorm-opportunity-embeddings.js';
+import { FieldClassifierPort } from './application/ports/field-classifier.port.js';
+import { OpportunityFieldRepositoryPort } from './application/ports/opportunity-field.repository.port.js';
+import { ClassifyOpportunityFields } from './application/use-cases/classify-opportunity-fields.use-case.js';
+import {
+  CorrectOpportunityFields,
+  ListFieldReviewQueue,
+} from './application/use-cases/opportunity-field-review.use-cases.js';
+import { FieldClassificationScheduler } from './infrastructure/in/jobs/field-classification.scheduler.js';
+import {
+  JsonFieldClassifier,
+  loadFieldModel,
+} from './infrastructure/out/field-classifier/json-field-classifier.js';
+import { TypeOrmOpportunityFields } from './infrastructure/out/persistence/typeorm-opportunity-fields.js';
 import { VisibleOpportunitiesOfOrganization } from './application/use-cases/organization-opportunities.js';
 import {
   CreateOpportunity,
@@ -210,6 +223,26 @@ const clock = Clock;
             )
           : null,
       inject: [ConfigService, RefreshOpportunityEmbeddings],
+    },
+    {
+      provide: FieldClassifierPort,
+      useFactory: (embeddings: EmbeddingPort) => new JsonFieldClassifier(loadFieldModel(), embeddings),
+      inject: [EmbeddingPort],
+    },
+    { provide: OpportunityFieldRepositoryPort, useClass: TypeOrmOpportunityFields },
+    useCase(ClassifyOpportunityFields, [OpportunityFieldRepositoryPort, FieldClassifierPort, clock]),
+    useCase(ListFieldReviewQueue, [OpportunityFieldRepositoryPort, FieldClassifierPort, clock]),
+    useCase(CorrectOpportunityFields, [OpportunityFieldRepositoryPort, clock]),
+    {
+      provide: FieldClassificationScheduler,
+      useFactory: (config: ConfigService<Env, true>, classify: ClassifyOpportunityFields) =>
+        config.get('FIELD_CLASSIFICATION_ENABLED', { infer: true })
+          ? new FieldClassificationScheduler(
+              classify,
+              config.get('FIELD_CLASSIFICATION_INTERVAL_MINUTES', { infer: true }),
+            )
+          : null,
+      inject: [ConfigService, ClassifyOpportunityFields],
     },
     useCase(ReferenceResolver, [VolunteerLocationPort, LocationPort]),
     useCase(SearchOpportunities, [

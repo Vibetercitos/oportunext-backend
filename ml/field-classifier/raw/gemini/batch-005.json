@@ -1,0 +1,481 @@
+{
+ "model": "gemini-3.6-flash",
+ "modelVersion": "gemini-3.6-flash",
+ "temperature": 0,
+ "guideVersion": "1.0",
+ "createdAt": "2026-12-10T02:32:59-0500",
+ "usage": {
+  "promptTokenCount": 6102,
+  "candidatesTokenCount": 5043,
+  "totalTokenCount": 17472,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 6102
+   }
+  ],
+  "thoughtsTokenCount": 6327,
+  "serviceTier": "standard"
+ },
+ "labels": [
+  {
+   "id": "84bb7c5b-0cd0-423e-bd7d-a85a61beb3c9",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La literatura y estudios culturales pertenecen al área de humanidades y artes."
+  },
+  {
+   "id": "8521ce36-9677-4b04-9eaf-09853e2eba22",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "No se especifica ninguna disciplina académica en el título ni en la institución (Regla 5)."
+  },
+  {
+   "id": "853173eb-74ed-4c23-980d-4f966ecc1fe3",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La propulsión y control de vehículos eléctricos pertenece a ingeniería y tecnología."
+  },
+  {
+   "id": "85567d64-700e-47e6-b529-7a4f66dddc32",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "El estudio de riesgos naturales se clasifica en ciencias de la Tierra y ambientales dentro de ciencias naturales."
+  },
+  {
+   "id": "85a0e992-4bd9-417f-b69a-2e67ed113bcb",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Los mercados internacionales y la economía pertenecen a ciencias sociales."
+  },
+  {
+   "id": "869e92b6-b37c-4c90-a90e-93058b2d49fe",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": true,
+   "note": "La fundación financia investigación en historia y humanidades, pero el texto no nombra la disciplina explícitamente (Regla 2).",
+   "reason": "Aplicación de conocimiento externo sobre la fundación según Regla 2 (marcando duda)."
+  },
+  {
+   "id": "88524910-fa85-4aa4-9078-3b48e0ae643a",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina bioingeniería (ingeniería) y biotecnología (ciencias naturales/ingeniería); se ignora el patrocinador."
+  },
+  {
+   "id": "889277c3-e82f-4bf3-b6dd-3f7c6648dcdf",
+   "fields": [
+    "medical_sciences",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina neurociencia/ciencias del cerebro (ciencias médicas) y ciencia de datos (ingeniería según Adaptación 1)."
+  },
+  {
+   "id": "88d3eef5-da6e-4c73-b3ff-f38b74053de4",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina observación de la Tierra (ciencias naturales) y geomática/tecnología digital (ingeniería)."
+  },
+  {
+   "id": "88e10bfa-74ea-4ca3-b531-8d485f5b09c6",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La salud y cuidado de la piel (dermatología/cuidados) pertenece a ciencias médicas y de la salud."
+  },
+  {
+   "id": "892b3ebc-f7fc-4b8a-96e5-2d812e71ccc3",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La catálisis es una rama de la química, parte de las ciencias naturales."
+  },
+  {
+   "id": "899f72f3-a428-4dc8-8323-fc15a1613d99",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "El software y los sistemas informáticos pertenecen a ingeniería y tecnología (Adaptación 1)."
+  },
+  {
+   "id": "8aa63010-d8a2-4472-b2c3-0f0ca27327b1",
+   "fields": [
+    "natural_sciences",
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina contaminación ambiental y toxicología (ciencias naturales) con el enfoque One Health (ciencias médicas)."
+  },
+  {
+   "id": "8ae4b4e0-0b2e-41d0-b548-fba294ed29f5",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Los nanomateriales y la tecnología para transiciones verdes/digitales pertenecen a ingeniería y tecnología."
+  },
+  {
+   "id": "8b3f1d0a-0c0c-4b67-8c45-09f15c4915ca",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Los estudios sobre desarrollo y cooperación corresponden a ciencias sociales."
+  },
+  {
+   "id": "8b474aac-c07c-48ef-8b50-fdc260a6b46e",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Las migraciones y relaciones interculturales son del ámbito de las ciencias sociales (sociología/relaciones internacionales)."
+  },
+  {
+   "id": "8cfa5598-f84a-4552-9251-74615e437eb8",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La ingeniería de biomasa sostenible y bioproductos pertenece a ingeniería y tecnología."
+  },
+  {
+   "id": "8d6c7782-c071-435c-a429-f9bb916c3212",
+   "fields": [
+    "engineering",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina arquitectura (ingeniería) y ciudad/urbanismo (ciencias sociales) según el apartado 4 de la guía."
+  },
+  {
+   "id": "8e3809d9-f6d3-4d33-9325-2855c8d4bf9c",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Las políticas económicas y cooperación internacional pertenecen a ciencias sociales (ejemplo explícito en la guía)."
+  },
+  {
+   "id": "8f20981d-0b42-4f21-bd7f-d4664c6d58fe",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La integración de energías renovables en sistemas eléctricos corresponde a ingeniería (se ignora el patrocinador)."
+  },
+  {
+   "id": "8f58e44c-2d77-4ff1-a942-184390d8cb17",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La ciberseguridad forma parte de la informática, asignada a ingeniería y tecnología (Adaptación 1)."
+  },
+  {
+   "id": "8fa7ee00-fa05-47e5-9555-68a4c4fffb4d",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La disciplina principal es el Derecho (ciencias sociales); la ciberseguridad es el ámbito de aplicación (Regla 4)."
+  },
+  {
+   "id": "8fc1e651-b1e9-4914-94a8-db3e88bd1309",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La política europea y estudios de la sociedad pertenecen a ciencias sociales."
+  },
+  {
+   "id": "91215ed9-da12-4069-b615-b0f9f52c2131",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La oceanografía es un ejemplo explícito de ciencias naturales en la guía."
+  },
+  {
+   "id": "91ad99bd-bc8a-4163-b0ba-d1bbd475046d",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La ciencia de datos y la inteligencia artificial van en ingeniería y tecnología (Adaptación 1)."
+  },
+  {
+   "id": "92a4c9ac-4cc4-417e-86f6-e7b8885187c7",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Es un programa general de ayuda financiera estudiantil sin disciplina específica (Regla 5)."
+  },
+  {
+   "id": "92caa5be-274a-4a8a-aeee-e23b5b0686b6",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La salud y bienestar forman parte de ciencias médicas y de la salud."
+  },
+  {
+   "id": "9330ccf8-4a0d-494e-9dda-e97ef2e68284",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Es un programa de becas de doctorado general que no nombra ninguna disciplina en su título (Regla 5)."
+  },
+  {
+   "id": "934363a3-db89-4c52-a641-9b27cf48f24f",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La economía de la globalización e integración pertenece a ciencias sociales."
+  },
+  {
+   "id": "938d2347-db3d-4db6-9589-423783b69eb9",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Centrado en regulación jurídica y legal tech, correspondiente al área de Derecho en ciencias sociales (Regla 4)."
+  },
+  {
+   "id": "93b281b8-7a3b-42a0-93bc-590678117d82",
+   "fields": [
+    "natural_sciences",
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina biología molecular (ciencias naturales) y biomedicina (ciencias médicas)."
+  },
+  {
+   "id": "946d7335-a9ad-4dd5-b65b-9c8bb8c661c9",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Los estudios de seguridad, inteligencia y estrategia están clasificados en ciencias sociales (sección 4)."
+  },
+  {
+   "id": "94a6ec2a-6a70-4c63-a828-2cedeb9aab3e",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina química (ciencias naturales) e inteligencia artificial / quimioinformática (ingeniería)."
+  },
+  {
+   "id": "9898b9b3-122a-4ac6-8e78-f903801038f1",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Las ciencias actuariales y financieras pertenecen a economía y empresa dentro de ciencias sociales."
+  },
+  {
+   "id": "98c9c209-093c-400b-a2fd-435d344b63e0",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Liderazgo y estudios interculturales pertenecen a ciencias sociales; lo digital es el contexto (Regla 4)."
+  },
+  {
+   "id": "994d455f-2cc7-4d0d-bad6-2f1d9593561b",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina ingeniería (tecnología) y geología (ciencias naturales)."
+  },
+  {
+   "id": "99aa97a3-42cb-4054-8876-a14a63944199",
+   "fields": [
+    "humanities",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina museos y patrimonio cultural (humanidades) con educación (ciencias sociales)."
+  },
+  {
+   "id": "99cdc344-6966-42f8-9de2-94c1e46daa9d",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La inteligencia artificial está clasificada en ingeniería y tecnología (Adaptación 1)."
+  },
+  {
+   "id": "99e41852-cc70-4f82-adc1-40280a3b1cd8",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La interpretación musical pertenece al área de artes y humanidades."
+  },
+  {
+   "id": "99f6f378-babe-4408-91db-1a44894ab164",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La arquitectura está clasificada dentro de ingeniería y tecnología según la sección 4 de la guía."
+  },
+  {
+   "id": "9b075997-3673-4007-bafa-ca54e2037563",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Es una beca de investigación postdoctoral abierta sin disciplina especificada en el texto (Regla 5)."
+  },
+  {
+   "id": "9b1a6107-ef97-4eae-a363-a8a1550aba9b",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "El Derecho Constitucional forma parte de la disciplina de Derecho en ciencias sociales."
+  },
+  {
+   "id": "9b7617ea-83da-4a29-b847-3ec4b2acc3ec",
+   "fields": [
+    "agricultural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La ciencia y desarrollo de alimentos corresponde a ciencias agrícolas y veterinarias (Adaptación 2)."
+  },
+  {
+   "id": "9bdb3a8c-a919-45b1-ab57-9a6693e7b527",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "El desarrollo internacional pertenece al área de ciencias sociales (cooperación y desarrollo)."
+  },
+  {
+   "id": "9c3b95f8-fe8f-4730-8e07-6c0861f4c1b5",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La enfermería de urgencias pertenece a ciencias médicas y de la salud (se ignora el patrocinador)."
+  },
+  {
+   "id": "9ca0f1b9-9df8-43bc-bed4-8c4bfd229378",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La disciplina estudiada es Educación (ciencias sociales); las TIC son el medio/herramienta (Regla 4)."
+  },
+  {
+   "id": "9d26c522-ab40-4d6a-8574-3fc79cf3b0d8",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La mecatrónica es un ejemplo explícito de ingeniería y tecnología en la guía."
+  },
+  {
+   "id": "9e38e0f1-166c-4eab-a33c-908f21e8e54f",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La astrofísica forma parte de la física dentro de ciencias naturales."
+  },
+  {
+   "id": "9e4a4007-3cca-419b-8838-52e20bc7d4da",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La nanomedicina y liberación de fármacos corresponde a biomedicina/farmacia en ciencias médicas."
+  },
+  {
+   "id": "9f1eb8dc-6289-42f5-bfcf-ca2d18ff75e6",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "El análisis económico pertenece a ciencias sociales."
+  }
+ ]
+}

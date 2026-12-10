@@ -1,0 +1,501 @@
+{
+ "model": "gemini-3.6-flash",
+ "modelVersion": "gemini-3.6-flash",
+ "itemsPerRequest": 25,
+ "temperature": 0,
+ "guideVersion": "1.0",
+ "createdAt": "2026-12-10T09:38:53-0500",
+ "usage": [
+  {
+   "promptTokenCount": 4084,
+   "candidatesTokenCount": 2522,
+   "totalTokenCount": 12135,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 4084
+    }
+   ],
+   "thoughtsTokenCount": 5529,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 4180,
+   "candidatesTokenCount": 1737,
+   "totalTokenCount": 9823,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 4180
+    }
+   ],
+   "thoughtsTokenCount": 3906,
+   "serviceTier": "standard"
+  }
+ ],
+ "labels": [
+  {
+   "id": "b8fba935-69b4-4483-bf3a-199e329ecb3f",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La ciencia e ingeniería de materiales se clasifica en ingeniería y tecnología según la guía."
+  },
+  {
+   "id": "b90d88fb-92d4-4288-98ff-8f295d787f01",
+   "fields": [
+    "engineering",
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina neurociencia (ciencias médicas) y tecnología/ingeniería aplicadas."
+  },
+  {
+   "id": "b9a8b212-8d44-4ef4-b67f-4c0cfb9fdbe8",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ingeniería de la energía pertenece a ingeniería y tecnología; se ignora la fundación patrocinadora."
+  },
+  {
+   "id": "ba154fb9-6c1a-4b40-bdd3-5f6b6d47eb6d",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Automática y robótica forman parte de ingeniería y tecnología."
+  },
+  {
+   "id": "ba4556a4-ac4a-460b-be83-a40999732ea6",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Las aplicaciones nucleares y tecnología de la energía pertenecen a ingeniería y tecnología."
+  },
+  {
+   "id": "ba729375-cf75-4319-a1b8-afd38ad204b8",
+   "fields": [
+    "engineering",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Gestión del riesgo de inundaciones combina ingeniería de aguas/ambiental y gestión de riesgos."
+  },
+  {
+   "id": "baeb666d-d4a8-4bcb-94b1-0372f6d7ea2a",
+   "fields": [
+    "humanities",
+    "social_sciences"
+   ],
+   "doubt": true,
+   "note": "Diseño va en humanidades; 'Care' abarca atención social y cuidados (ciencias sociales / médicas).",
+   "reason": "Combina diseño (humanidades) con estudios de cuidado y bienestar social (ciencias sociales)."
+  },
+  {
+   "id": "bb3ea915-c2a9-49f9-b84b-bf27caee92d9",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Las relaciones internacionales están explícitamente dentro de ciencias sociales."
+  },
+  {
+   "id": "bbed85b7-2a75-41ee-8247-3023ef76b61e",
+   "fields": [
+    "natural_sciences",
+    "agricultural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina cambio global/ciencias de la tierra (ciencias naturales) y edafología/suelos (ciencias agrícolas)."
+  },
+  {
+   "id": "bc179125-9057-4eab-8bd3-76dc4577d90d",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": true,
+   "note": "La Klassik Stiftung Weimar está dedicada a las artes y humanidades, aunque el título no nombra explícitamente la disciplina.",
+   "reason": "Regla 2: por conocimiento de la institución se asigna humanidades pero se marca duda al no explicitar la disciplina en el título."
+  },
+  {
+   "id": "bc27b5fb-87b6-43c9-b627-3fb94c62ae36",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Aguas subterráneas (hidrogeología) y cambio global corresponden a ciencias naturales."
+  },
+  {
+   "id": "bc6bc997-2199-4ab9-b301-310d69e868fe",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Las artes escénicas (Performing Arts) están dentro de humanidades y artes."
+  },
+  {
+   "id": "bcdccdb7-b877-4ad1-be0b-b9616820093f",
+   "fields": [
+    "natural_sciences",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Protección del clima combina ciencias del clima (naturales) y políticas/gestión ambiental (sociales)."
+  },
+  {
+   "id": "bd4d9fc7-1e19-4639-b182-05b323d7426f",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Tecnología de la imagen (Imaging science & engineering) pertenece a ingeniería y tecnología."
+  },
+  {
+   "id": "bd831533-239e-47ca-be32-e8c8afcabf4c",
+   "fields": [
+    "social_sciences",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina cooperación para el desarrollo (ciencias sociales) con tecnologías aplicadas (ingeniería)."
+  },
+  {
+   "id": "bd8b8088-aeb4-403d-8965-b85fc3b1fcc3",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Gobernanza, administración y gestión deportiva están clasificadas en ciencias sociales."
+  },
+  {
+   "id": "be4c2715-e35b-4317-a371-c6421ecef4b1",
+   "fields": [
+    "engineering",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina ingeniería hídrica (ingeniería) con ciencias espaciales y ordenación territorial (ciencias sociales)."
+  },
+  {
+   "id": "bedb73b3-3ab2-4af7-8fb4-ec7a4bd3664a",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Los estudios de género pertenecen al ámbito de las ciencias sociales (sociología)."
+  },
+  {
+   "id": "bfb706b4-d3bf-4f75-b309-7ef1d03d249b",
+   "fields": [
+    "agricultural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Pesca y acuicultura pertenecen explícitamente a ciencias agrícolas y veterinarias."
+  },
+  {
+   "id": "c0536c5b-30ba-42bd-a8ce-bfdd11644ca5",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Las políticas económicas están clasificadas en ciencias sociales."
+  },
+  {
+   "id": "c06e5202-8652-4861-bfee-ce285aca293e",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Convocatoria general de investigación sin especificar disciplina en el título o institución."
+  },
+  {
+   "id": "c095787b-a2c3-4c51-8d7f-bed6ded1d07b",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La neurociencia clínica orientada a la salud está en ciencias médicas y de la salud."
+  },
+  {
+   "id": "c0d83131-6c35-45e7-bd39-a3450b451182",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La geografía humana y la agenda territorial/urbanismo pertenecen a ciencias sociales."
+  },
+  {
+   "id": "c14dc301-0279-43b4-8447-5d733ebdf6d7",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Los estudios culturales y filológicos (German Studies) están en humanidades y artes."
+  },
+  {
+   "id": "c1ac7edf-0311-493c-a439-cb54b4969289",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La ingeniería circular pertenece al área de ingeniería y tecnología."
+  },
+  {
+   "id": "c1d93b67-3bf7-4ff6-bff4-c98d1c75e693",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "No nombra ninguna disciplina ni grupo de disciplinas; aplica la regla 5 (Cualquier área)."
+  },
+  {
+   "id": "c294e0a0-8f2d-4689-9554-e2808d42bdc2",
+   "fields": [
+    "engineering",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina ingeniería ambiental (ingeniería y tecnología) con cooperación internacional (ciencias sociales)."
+  },
+  {
+   "id": "c2c34b01-a2e3-48c0-a4c0-c1f5a7126986",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "doubt": true,
+   "note": "El título menciona ciencias naturales, técnicas y agrícolas/forestales, pero el límite es de dos áreas.",
+   "reason": "Menciona tres áreas académicas explícitas; se eligen las dos primeras y se marca duda."
+  },
+  {
+   "id": "c2e5c4df-185f-4ed2-b31e-2e296a8fabee",
+   "fields": [
+    "social_sciences",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Combina Derecho (ciencias sociales) con datos e inteligencia artificial (ingeniería y tecnología por la adaptación 1)."
+  },
+  {
+   "id": "c3d58180-89a4-459e-96c5-603e5e8665c2",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La química pertenece a ciencias naturales y su aplicación industrial a ingeniería y tecnología."
+  },
+  {
+   "id": "c440a577-fd46-4864-91d4-5e4d78980dfa",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Programa de doctorado sin especificación de área o disciplina (regla 5)."
+  },
+  {
+   "id": "c46d1692-3100-4342-9644-7852d526d16a",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Integración de chips semiconductores pertenece al área de ingeniería y tecnología."
+  },
+  {
+   "id": "c563229e-b98b-4d37-900c-08a4ffcd97e7",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La propiedad intelectual es una rama del Derecho, clasificada en ciencias sociales."
+  },
+  {
+   "id": "c5ea8e7a-525f-408b-8bea-eeb7193e507e",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La biodiversidad animal y la genómica son disciplinas de las ciencias naturales."
+  },
+  {
+   "id": "c5fbcbae-5af9-44f9-b436-172965ce266a",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Ignora la fundación entre paréntesis (regla 1); combina tecnologías de información (ingeniería) y geografía/ciencias de la tierra (ciencias naturales)."
+  },
+  {
+   "id": "c630ee31-40c0-47f1-ba1a-228f83dccc1a",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Los estudios de género y ciudadanía pertenecen a las ciencias sociales."
+  },
+  {
+   "id": "c6637a0f-7617-4706-958a-48c92fcd12df",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "El emprendimiento es un área de gestión y empresa, dentro de ciencias sociales."
+  },
+  {
+   "id": "c72650db-0c77-4dbf-afb6-5f6a7264c58e",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Políticas públicas y gobernanza corresponden a ciencia política y ciencias sociales."
+  },
+  {
+   "id": "c8370701-113d-4869-a1d5-288dab860211",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "El desarrollo de proyectos audiovisuales pertenece al área de artes e industria cinematográfica (humanidades)."
+  },
+  {
+   "id": "c85e0fc4-1cf6-44e2-8f62-666aaab806b9",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Convocatoria general de estancias de investigación sin especificación de área (regla 5)."
+  },
+  {
+   "id": "c9ba7854-f827-4450-87b5-1f7cb79e9f8d",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "El procesamiento de minerales y metales es una especialidad de la ingeniería y tecnología."
+  },
+  {
+   "id": "cb02e9cc-f711-4601-9847-f87a2c1e7c42",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Estudios de género y desarrollo profesional están encuadrados en ciencias sociales."
+  },
+  {
+   "id": "cc80c4c7-6abf-49f8-9cbd-95fb794394f1",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La cooperación internacional y las políticas públicas corresponden a ciencias sociales."
+  },
+  {
+   "id": "ccf15cbf-ca79-45aa-8656-f7116a1dc15d",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Las energías renovables y la construcción sostenible pertenecen a ingeniería y tecnología."
+  },
+  {
+   "id": "ccfea97f-7369-43cd-a192-17e9e2f67147",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Dirigido expresamente a la disciplina de ingeniería."
+  },
+  {
+   "id": "cd50d7f9-8669-4631-aed3-483e36a22281",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Programa de movilidad de investigación general sin disciplina especificada (regla 5)."
+  },
+  {
+   "id": "cd52bc9e-7a13-4683-8205-fd5238af77ed",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La institución nombra la disciplina 'European History' (regla 2), que corresponde a humanidades."
+  },
+  {
+   "id": "cf788f07-a7f6-47b2-ab40-7478692d00e6",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La arqueología se clasifica dentro de humanidades e historia."
+  },
+  {
+   "id": "cf94352b-fe46-494f-b550-4778fe137703",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "El periodismo forma parte de las ciencias sociales."
+  },
+  {
+   "id": "d0893055-49a3-4a2b-b012-7571096c7161",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La geología pertenece a ciencias naturales y su aplicación a recursos minerales y energéticos al ámbito de ingeniería."
+  }
+ ]
+}

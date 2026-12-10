@@ -104,6 +104,10 @@ export const envSchema = z
     EMBEDDINGS_ALLOW_REMOTE: z.enum(['true', 'false']).default('true').transform((value) => value === 'true'),
     /** Minutes between runs of the job that computes the vectors. */
     EMBEDDINGS_REFRESH_MINUTES: positiveInt(10),
+    /** Academic-field classifier job (add-clasificacion-areas); off in the e2e tests. */
+    FIELD_CLASSIFICATION_ENABLED: z.enum(['true', 'false']).default('true').transform((value) => value === 'true'),
+    /** Minutes between runs of the job that classifies the academic fields. */
+    FIELD_CLASSIFICATION_INTERVAL_MINUTES: positiveInt(60),
 
     /** Images and CVs on Cloudinary (ADR-017); without them uploads answer 503. */
     CLOUDINARY_CLOUD_NAME: optionalNonEmpty,

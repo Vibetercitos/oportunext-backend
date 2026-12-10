@@ -1,0 +1,318 @@
+{
+ "model": "gemini-3.6-flash",
+ "modelVersion": "gemini-3.6-flash",
+ "itemsPerRequest": 25,
+ "temperature": 0,
+ "guideVersion": "1.0",
+ "createdAt": "2026-12-10T09:43:06-0500",
+ "usage": [
+  {
+   "promptTokenCount": 4109,
+   "candidatesTokenCount": 2704,
+   "totalTokenCount": 14083,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 4109
+    }
+   ],
+   "thoughtsTokenCount": 7270,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 2559,
+   "candidatesTokenCount": 523,
+   "totalTokenCount": 4064,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2559
+    }
+   ],
+   "thoughtsTokenCount": 982,
+   "serviceTier": "standard"
+  }
+ ],
+ "labels": [
+  {
+   "id": "f0adeed9-c736-4155-95dd-9f479d77d1f1",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y 2: La investigación en cáncer pertenece a ciencias médicas y de la salud."
+  },
+  {
+   "id": "f0f1bb26-c1f1-4c9e-b338-0c394337a5ba",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Tabla sección 4: Hacienda pública, administración financiera y tributaria van en ciencias sociales."
+  },
+  {
+   "id": "f1177e05-1ba3-4214-b58c-c7181ad3e863",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla sección 2: Derecho y economía forman parte de las ciencias sociales."
+  },
+  {
+   "id": "f11e5380-678e-4b73-aea8-98da3a6690fa",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla sección 4: Políticas públicas e iniciativas comunitarias corresponden a ciencias sociales."
+  },
+  {
+   "id": "f29efdc5-47b2-4418-a937-e5a9373819d0",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 4 y tabla sección 2: Periodismo y comunicación se clasifican en ciencias sociales."
+  },
+  {
+   "id": "f2ee9f4d-082c-4b48-be77-23d62287dc01",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1: Banca, finanzas y regulación financiera están en ciencias sociales."
+  },
+  {
+   "id": "f3743204-ad0d-4e85-be64-0f2cf8e63ca8",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina la física de aceleradores y láseres (ciencias naturales) con su desarrollo tecnológico (ingeniería)."
+  },
+  {
+   "id": "f450bc99-0592-426c-8f59-dcb964767d82",
+   "fields": [
+    "agricultural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla sección 2: Sanidad vegetal y sistemas de cultivo pertenecen a ciencias agrícolas."
+  },
+  {
+   "id": "f49ec413-519d-41de-bb5f-b2e405d1c6a8",
+   "fields": [
+    "humanities",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Ética pertenece a humanidades e integridad/gobernanza deportiva a ciencias sociales."
+  },
+  {
+   "id": "f4ef3309-69a1-404f-ae23-9713d9d1d286",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Tabla sección 2: Psicología no clínica y ciencias de la educación están integradas en ciencias sociales."
+  },
+  {
+   "id": "f617907e-c877-4747-9925-781291926999",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Tabla sección 4: Construcción y diseño sostenible del entorno construido corresponden a ingeniería."
+  },
+  {
+   "id": "f7006e02-6ac5-4382-9fe6-007044d3b850",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Tabla sección 2: Robótica forma parte del área de ingeniería y tecnología."
+  },
+  {
+   "id": "f7747f5a-a9af-40a5-8672-9bef2a7a7f51",
+   "fields": [
+    "any_field"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 5: Programa doctoral general que no especifica disciplina en el texto."
+  },
+  {
+   "id": "f7832979-cce4-4d13-9154-bd8da2379a84",
+   "fields": [
+    "natural_sciences",
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: La fotónica abarca la óptica física (ciencias naturales) y sus aplicaciones tecnológicas (ingeniería)."
+  },
+  {
+   "id": "f9d93a57-7e42-4043-b67c-8a49975287be",
+   "fields": [
+    "engineering"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla sección 4: Ingeniería ambiental va en ingeniería; el patrocinador entre paréntesis se ignora."
+  },
+  {
+   "id": "f9e9fd73-5aa1-4f6c-9415-9681df1f0e23",
+   "fields": [
+    "natural_sciences",
+    "agricultural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3: Combina la biología marina (ciencias naturales) con el aprovechamiento de recursos acuáticos y acuicultura (ciencias agrícolas)."
+  },
+  {
+   "id": "faa9d344-a797-468b-bf23-b3c24871775a",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3 y adaptación 1: Realidad extendida y procesado de imágenes corresponden a informática/ingeniería, combinado con óptica (ciencias naturales)."
+  },
+  {
+   "id": "faf47fa3-0536-44aa-95b6-0c7686039ae1",
+   "fields": [
+    "natural_sciences",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3 y tabla sección 4: Combina climatología (ciencias naturales) y urbanismo/sostenibilidad urbana (ciencias sociales)."
+  },
+  {
+   "id": "fb2ed1f3-9fa7-4b8c-9f51-72a462f25f40",
+   "fields": [
+    "humanities",
+    "social_sciences"
+   ],
+   "doubt": true,
+   "note": "Hannah Arendt remite a filosofía política y teoría social, pero en el texto solo figura como nombre propio de la beca.",
+   "reason": "Regla 2: Se marca duda al inferir la disciplina por el nombre propio de Hannah Arendt (filosofía/ciencia política)."
+  },
+  {
+   "id": "fb9cb361-8955-47dc-bf63-1fb7ae0640e6",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 4: La disciplina es la transformación empresarial (ciencias sociales); la IA es el medio/herramienta."
+  },
+  {
+   "id": "fbd1faee-d617-443b-9a47-6df2dbac1c44",
+   "fields": [
+    "medical_sciences",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 3 y tabla sección 4: La ciberterapia pertenece a ciencias médicas (salud clínica) y el comportamiento a ciencias sociales."
+  },
+  {
+   "id": "fbd27e0a-a44f-4791-8cb3-4d79eeea6baf",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Tabla sección 4: La gestión de biodiversidad y ecosistemas se clasifica en ciencias naturales."
+  },
+  {
+   "id": "fd149e9a-4091-4367-8623-e44aaef181cc",
+   "fields": [
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Tabla sección 4: La ecología y la restauración de ecosistemas corresponden a ciencias naturales."
+  },
+  {
+   "id": "fda7e0e9-6b7b-4222-a146-9c906250bc7e",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Regla 1 y tabla sección 2: Las ciencias de la visión pertenecen a ciencias médicas y de la salud."
+  },
+  {
+   "id": "fdaa37db-6397-4e98-bd89-3e108c8a2c1d",
+   "fields": [
+    "humanities"
+   ],
+   "doubt": true,
+   "note": "La Herzog August Bibliothek está especializada en historia y estudios culturales, pero el título solo especifica becas doctorales.",
+   "reason": "Regla 2: Se asigna humanidades por conocimiento externo de la institución pero se marca duda por no constar explícitamente en el texto."
+  },
+  {
+   "id": "fdb6f118-8cf1-46b7-9484-009838c8522a",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Disciplina explícita en el título perteneciente a ciencias médicas y de la salud (Salud Pública)."
+  },
+  {
+   "id": "fe042983-e86e-412d-93f5-0c2aca071217",
+   "fields": [
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Los estudios globales forman parte de las ciencias sociales (relaciones internacionales y ciencia política)."
+  },
+  {
+   "id": "fe2c7bb9-c43c-47df-a398-182f4074f7af",
+   "fields": [
+    "humanities",
+    "social_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "Los estudios de área interdisciplinares abarcan historia/cultura (humanidades) y sociedad/política (ciencias sociales)."
+  },
+  {
+   "id": "ff390c53-6951-4fa7-a1a9-39d1c509962c",
+   "fields": [
+    "medical_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "La inmunología y la investigación biomédica corresponden a ciencias médicas y de la salud."
+  },
+  {
+   "id": "ffb66d20-8a9b-49da-a947-f3b978991737",
+   "fields": [
+    "engineering",
+    "natural_sciences"
+   ],
+   "doubt": false,
+   "note": "",
+   "reason": "El programa combina tecnologías digitales (informática/ingeniería) y sostenibilidad ambiental (ciencias naturales)."
+  }
+ ]
+}
