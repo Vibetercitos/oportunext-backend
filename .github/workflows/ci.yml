@@ -98,6 +98,10 @@ jobs:
       - name: Evaluación de la búsqueda semántica (MRR@10)
         run: npm run eval:search
 
+      # Usa el mismo modelo en caché; no necesita la base de datos.
+      - name: Evaluación del clasificador de áreas (F1 macro)
+        run: npm run eval:fields
+
       - name: Build
         run: npm run build
 
