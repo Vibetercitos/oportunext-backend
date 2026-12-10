@@ -18,7 +18,7 @@ El contexto de producto completo — hipótesis, alcance del MVP, flujos, criter
   |---|---|
   | `identity` | Cuentas, organizaciones (con sus archivos), sesión (JWT + refresh cookie HttpOnly) y roles |
   | `profile` | Perfil del voluntario y sus archivos (foto, banner, galería y CV) |
-  | `opportunity` | Catálogo de convocatorias propias (`native`) y externas (`external`), búsqueda full-text |
+  | `opportunity` | Catálogo de convocatorias propias (`native`) y externas (`external`), búsqueda full-text y semántica (embeddings) |
   | `application` | Postulaciones y su seguimiento; escribe el outbox de notificaciones |
   | `moderation` | Denuncias y bajas del administrador (sin moderación previa) |
   | `recommendation` | Recomendador por contenido con TF-IDF, sin LLM |
@@ -70,6 +70,7 @@ Los ADR viven en el repo privado `oportunext-arquitectura`, que la revisión aut
 | ADR-022 | Control de deriva: `npm run lint:arch`, `src/architecture.spec.ts` y `/arch-review` (sección de arriba). |
 | ADR-023 | Las fuentes oficiales son adaptadores de `OpportunitySource`; la ingesta escribe solo por `ExternalOpportunityCatalogPort`, y una fuente que falla o vuelve vacía no retira su catálogo. |
 | ADR-024 | Las métricas (RF-11) se registran como eventos y se consultan por rango de fechas. |
+| ADR-025 | Búsqueda semántica: `multilingual-e5-small` (Transformers.js, ONNX) en el proceso del API detrás de `EmbeddingPort`, cargado solo con `EMBEDDINGS_PROVIDER=transformers`. Es la única excepción a "ningún modelo en la petición" (ADR-018): vectorizar la consulta, con tiempo límite y vuelta a full-text si falla. Los vectores de las convocatorias los calcula un job fuera de la petición y se guardan en `opportunity_embeddings` con pgvector. La fusión con full-text es RRF; el umbral se calibra con `npm run eval:search`. |
 
 ## Idioma del código
 
