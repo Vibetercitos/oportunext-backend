@@ -25,7 +25,7 @@ Es la técnica 2 del documento [técnicas de IA sostenibles](https://github.com/
 - **Base de datos:** extensión `vector` (pgvector 0.8.7, ya disponible en el Postgres de Railway) y una tabla `opportunity_embeddings`, con su migración.
 - **Imagen Docker:** `node:24-alpine` → `node:24-slim`, porque ONNX Runtime para Node necesita glibc.
 - **Dependencia nueva:** `@huggingface/transformers`, unos 474 MB en `node_modules`, más un modelo de 128 MB.
-- **Costo:** unos 450 MB más de RAM en el proceso que carga el modelo, es decir, unos USD 4,5 al mes. Ver `design.md` para las opciones.
+- **Costo (medido en Railway development):** de 0,4 a 0,65 GB más de RAM en el backend, es decir, **USD 4–7 al mes**. La CPU de las búsquedas cuesta centavos. Ver `design.md`, sección "Costo medido".
 - **Arquitectura:** hace falta un ADR nuevo (ADR-025) en `oportunext-arquitectura`, porque el ADR-018 prohíbe ejecutar modelos durante la petición y la búsqueda semántica tiene que vectorizar la consulta en ese momento.
 - **CI y local:** la imagen de Postgres pasa de `postgres:16-alpine` a `pgvector/pgvector:pg16`.
 - **Frontend:** sin cambios de contrato. Opcionalmente, mostrar "Ordenado por relevancia".

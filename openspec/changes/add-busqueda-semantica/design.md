@@ -116,9 +116,23 @@ Cómo leerlo:
 - `MIN_MRR_AT_10` queda en 0,90 (lo medido, redondeado hacia abajo a 0,05).
 - **Un texto por llamada al modelo.** Dentro de un lote, el relleno (*padding*) cambia el vector del modelo cuantizado: el vector de una convocatoria dependía de con cuáles caía en el lote. Una primera medición daba 0,960 porque vectorizaba las 40 consultas juntas, algo que una búsqueda real nunca hace. Ahora el job y la evaluación vectorizan un texto por llamada, igual que la consulta en producción.
 
+## Costo medido (Railway development, 10/12/2026)
+
+Tarifas de Railway ([pricing/plans](https://docs.railway.com/pricing/plans)): **USD 10 por GB de RAM al mes** y **USD 20 por vCPU al mes**, cobradas por minuto según el uso real, no según el límite del servicio. Los builds y las imágenes no se cobran.
+
+| Concepto | Medido | Costo al mes |
+|---|---|---|
+| RAM del backend en reposo | 0,5–0,78 GB, frente a ~0,12 GB sin el modelo: **+0,4–0,65 GB** | **USD 4–6,5** |
+| Picos de RAM con carga | hasta 1,2 GB, solo mientras dura la carga | centavos |
+| CPU por búsqueda nueva | ~6,7 ms de vCPU (150 por segundo saturan 1 vCPU) | ~USD 0,05 por millón de búsquedas |
+| CPU del job | 14 s para 494 convocatorias; después, solo lo que cambia | centavos |
+| `notification-worker` e `ingestion-cron` | usan la misma imagen, pero sin `EMBEDDINGS_PROVIDER` no cargan el modelo | USD 0 |
+
+**Total: USD 4–7 al mes**, casi todo por la RAM fija del modelo. Con el plan Hobby (USD 5 de uso incluidos), el proyecto pasa a pagar uso extra. Antes de medir, la estimación era de USD 4,5.
+
 ## Riesgos y preguntas abiertas
 
-1. **Costo recurrente** de USD 4,5–5 al mes, por encima del plan Hobby. → Lo decide el equipo.
+1. **Costo recurrente** de USD 4–7 al mes (ver "Costo medido"), por encima del plan Hobby. → Lo decide el equipo.
 2. **Dependencia pesada:** `@huggingface/transformers` (474 MB en `node_modules`). Para achicarla, se puede usar `onnxruntime-node` y el tokenizador directamente (pendiente en la prueba técnica). Se propone empezar con Transformers.js y medir la imagen.
 3. **ADR-018 frente a la vectorización en la petición** → ADR-025 en `oportunext-arquitectura`, y una fila nueva en la tabla de ADR de `CLAUDE.md`.
 4. **Medición en Railway amd64** (RAM y latencia reales): sigue pendiente. Se hace en el entorno `development`, nunca en producción, sin la intervención del equipo.
