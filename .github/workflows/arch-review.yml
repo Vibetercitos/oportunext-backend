@@ -64,6 +64,9 @@ jobs:
       - name: Install dependencies
         if: steps.token.outputs.present == 'true'
         run: npm ci
+        env:
+          # Solo los binarios de CPU de ONNX Runtime, sin descargar CUDA.
+          ONNXRUNTIME_NODE_INSTALL: skip
 
       - name: Architecture review
         if: steps.token.outputs.present == 'true'
