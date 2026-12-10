@@ -27,6 +27,7 @@ import {
   OpportunityImageOrmEntity,
   OpportunityOrmEntity,
 } from './opportunity.orm.entity.js';
+import { whereVisible } from './opportunity-visibility.js';
 
 /** Same expression as the GiST index of AddOpportunitySearch. */
 const POINT = 'll_to_earth(o.latitude::float8, o.longitude::float8)';
@@ -187,14 +188,8 @@ export class TypeOrmOpportunitySearch extends OpportunitySearchPort {
             .andWhere(`i.kind = 'cover'`)
             .limit(1),
         'cover_public_id',
-      )
-      .where(`o.status = 'published'`)
-      // External ones without a deadline stay until their source drops them.
-      .andWhere(
-        `(o.end_date >= :today OR (o.origin = 'external' AND o.end_date IS NULL))`,
-        { today },
-      )
-      .andWhere(`(o.origin = 'external' OR org.is_active = true)`);
+      );
+    whereVisible(builder, today);
     if (from) {
       builder
         .addSelect(
